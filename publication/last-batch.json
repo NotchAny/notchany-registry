@@ -1,32 +1,13 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
-    "decision_id": "d11b0f99-e263-42e5-9af0-953ef56daa6c",
-    "requests": [
-      {
-        "repository": "NotchAny/notchany-registry",
-        "pr_number": 82,
-        "head_sha": "4e50d55b009cc582106f7fc462f0b635a6631e11",
-        "base_sha": "544fb33bf144d36476c66730b8f0f7cd283b35c3",
-        "package_id": "glzlaohuai/json-tool",
-        "operation": "create",
-        "actor_github_user_id": "2596885",
-        "reviews": []
-      }
-    ],
+    "candidate_commit": "b2fabfaaa2123f2f48081f18769477cd022b3ed6",
+    "decision_id": "f318a1e5-bd5e-4f29-8267-718224d7ba37",
+    "signature_only": true,
+    "requests": [],
     "artifacts": {
-      "history/v1/glzlaohuai/json-tool.json": "a2413f0b7b6f71e11c5ca4a18a00cd084618adbdfdfaec9fb63ba4f7ad5bd84a",
-      "index/v1/index.json": "417944f0ddb9e3de196fa2dc1ff620769fda1fc8e5b45d8fb61fa4a9ed330e36",
-      "index/v2/index.json": "ab151cebd4fb29959c8c39105400f439d830a011e795c5e251de09f7e25d4b6b",
-      "published/glzlaohuai/json-tool/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
-      "published/glzlaohuai/json-tool/icon.png": "89b977d449b36ec603566835977324cacc1fb7c0c048b1f08382b4ed64bff0b6",
-      "published/glzlaohuai/json-tool/manifest.json": "4ec69368e3955257f474c9f81453a793dd14e9f45dcdd19049fd3ddcf573c6b7",
-      "published/glzlaohuai/json-tool/package.notchany.json": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
-      "published/glzlaohuai/json-tool/screenshots/1.jpg": "f257d0b855f090b5b454ffc3edcfe8710db10aaf1479ef00b74e28222cfe7c79",
-      "published/glzlaohuai/json-tool/screenshots/zh-Hans/1.jpg": "114f35af2e081cdd4f4ad7e2214f6d4b02c14c3f82cb98fcdaf800edb0ec7e3b",
-      "published/state.json": "8ac6af9d8872ac00b694c84a36b49cba3775191ab1e10fbe021de0ce3a367602"
+      "index/v2/index.json.sig": "8a5a307faea93c5b1e704506ebe67540cd0c7589413eab0f40bfe3906276e56b"
     }
   },
-  "signature": "fa165dbc8e772686661b30eafea2a1c7b75208a3e858f443bb65ffbf8bd66dd4"
+  "signature": "5f0bdc1320e41702f7579856736b5a9e7be945b952a9cd7fb7b276920e8c03ce"
 }
