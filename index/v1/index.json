@@ -1,7 +1,121 @@
 {
   "index_schema": 1,
-  "generated_at": "2026-10-03T15:44:06Z",
+  "generated_at": "2026-11-24T11:29:28Z",
   "packages": [
+    {
+      "names": {
+        "en": "Android & iOS Devices",
+        "zh-Hans": "Android / iOS 设备"
+      },
+      "summaries": {
+        "en": "Android & iOS device panel: screenshots, recording, clipboard sync and specs",
+        "zh-Hans": "列出已连接的 Android 与 iOS 设备：一键截图、录屏、剪贴板互传，查看硬件详情与电池健康"
+      },
+      "descriptions": {
+        "en": "Lists Android devices connected over ADB (USB, Wi-Fi or emulator) and iPhones/iPads connected over USB, with name, OS version, connection type and battery. One click takes a screenshot or starts and stops a screen recording; files are saved to your Mac (your macOS screenshot folder by default) and screenshots are also copied to the clipboard. Android: the clipboard button sends text to the phone's clipboard or pulls the phone's clipboard onto your Mac, with nothing installed on the phone; recording runs on the phone, survives unplugging, and stops and saves automatically at a configurable limit. iPhone/iPad: screenshots and recordings (with device audio) are captured like QuickTime does — the first use compiles a small helper with the Xcode command line tools and asks for camera access, because macOS treats the iOS screen as a camera. Click a device for a detail page: Android shows live CPU, GPU, memory and battery stats plus full specs (SoC and core clusters, GPU and graphics APIs, RAM and storage, display, battery health, build, kernel); iOS shows live battery, power, battery health and storage plus chip, RAM, storage, resolution, battery capacity and cycles, OS build, serial and UDID. Android needs adb (Android platform-tools); iOS devices just need to trust this Mac.",
+        "zh-Hans": "列出通过 ADB 连接的 Android 设备（USB、Wi-Fi 或模拟器）和通过 USB 连接的 iPhone / iPad，显示名称、系统版本、连接方式和电量。一键截图或开始/停止录屏，文件保存到 Mac（默认跟随 macOS 截图位置），截图同时复制到剪贴板。Android：剪贴板按钮可把文本写入手机剪贴板，或把手机剪贴板读到 Mac，无需在手机上安装 App；录屏在手机端运行，拔线不中断，到达可设置的最长时长后自动停止并保存。iPhone / iPad：截图与录屏（含手机声音）与 QuickTime 同一通道，首次使用会用 Xcode 命令行工具编译一个小助手并请求摄像头权限（macOS 把 iOS 屏幕当作摄像头管理）。点击设备进入详情页：Android 实时查看 CPU、GPU、内存与电池，以及 SoC 与核心簇、GPU 与图形 API、内存与存储、屏幕、电池健康、系统版本与内核等完整规格；iOS 实时查看电量、功率、电池健康与存储，以及芯片、内存、存储、分辨率、电池容量与循环次数、系统版本、序列号和 UDID。Android 需要 adb（Android platform-tools）；iOS 设备只需信任这台 Mac。"
+      },
+      "default_locale": "en",
+      "version": "1.2.0",
+      "tags": [
+        "android",
+        "ios",
+        "developer-tools",
+        "screen-recording",
+        "device-info"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/android-devices",
+      "path": "published/glzlaohuai/android-devices/package.notchany.json",
+      "icon_path": "published/glzlaohuai/android-devices/icon.png",
+      "id": "notchany.custom.shell.24a20183-e067-47bb-92b3-090d1f02c04d",
+      "kind": "widget",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 8,
+      "sha256": "ad0a6587fad1faae7c41bfa13d454594fb5133b0c2a4b095a39064d9edf33664",
+      "size_bytes": 491637,
+      "requires": [
+        "adb"
+      ],
+      "has_parameters": true,
+      "has_notification": true,
+      "has_text_input": true,
+      "interpreter": "python",
+      "screenshots": [
+        "published/glzlaohuai/android-devices/screenshots/1.png",
+        "published/glzlaohuai/android-devices/screenshots/2.png",
+        "published/glzlaohuai/android-devices/screenshots/3.png",
+        "published/glzlaohuai/android-devices/screenshots/4.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/android-devices/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/android-devices/screenshots/zh-Hans/2.png",
+          "published/glzlaohuai/android-devices/screenshots/zh-Hans/3.png"
+        ]
+      },
+      "published_at": "2026-11-18T07:27:52Z",
+      "updated_at": "2026-11-20T09:20:39Z"
+    },
+    {
+      "names": {
+        "en": "Install APK",
+        "zh-Hans": "安装 APK"
+      },
+      "summaries": {
+        "en": "Drop an APK or APKM, choose an Android device, and install it through ADB.",
+        "zh-Hans": "拖入 APK 或 APKM，选择 Android 设备并自动完成 ADB 安装。"
+      },
+      "descriptions": {
+        "en": "Drop a single APK or APKM file onto the NotchAny notch to install it on a connected Android device. APKM split bundles are extracted and installed with `adb install-multiple`; single APKs use `adb install -r` so existing apps can be replaced. The action reads the base APK manifest to detect `debuggable` and `testOnly`; debug or test packages require confirmation before `-t` is used. When multiple eligible devices are connected, a target picker appears. Offline and unauthorized devices are excluded. Requires `adb` from Android Platform Tools. Device selection and debug confirmation now appear in the notch. Cancelling or timing out stops the installation. Requires NotchAny 1.0.19 or later.",
+        "zh-Hans": "把单个 APK 或 APKM 文件拖入 NotchAny 刘海，即可安装到已连接的 Android 设备。APKM 分包会自动解包并通过 `adb install-multiple` 安装；单个 APK 使用 `adb install -r`，支持覆盖安装。动作会读取 base APK 的 Manifest，识别 `debuggable` 和 `testOnly`；遇到调试或测试包时先请求确认，再追加 `-t`。连接多台可用设备时会显示目标选择框，并过滤 offline 或 unauthorized 设备。依赖 Android Platform Tools 中的 `adb`。 设备选择与调试安装确认均在刘海内完成；取消或超时即停止安装。需要 NotchAny 1.0.19 或更高版本。"
+      },
+      "default_locale": "en",
+      "version": "1.0.2",
+      "tags": [
+        "android",
+        "adb",
+        "developer-tools",
+        "apk",
+        "apkm"
+      ],
+      "license": "MIT",
+      "min_app_version": "1.0.19",
+      "package_id": "glzlaohuai/apk-installer",
+      "path": "published/glzlaohuai/apk-installer/package.notchany.json",
+      "icon_path": "published/glzlaohuai/apk-installer/icon.png",
+      "id": "notchany.custom.shell.3dd2da74-c280-40d4-bafb-80a3d07c625c",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "f8a6a653f7537260c71787d31eb9f44faa542210dbe5b9d4af76b0d4618003be",
+      "size_bytes": 20422,
+      "requires": [
+        "adb"
+      ],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "count": "single",
+        "extensions": [
+          "apk",
+          "apkm"
+        ]
+      },
+      "interpreter": "python",
+      "screenshots": [
+        "published/glzlaohuai/apk-installer/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/apk-installer/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-09T09:20:25Z",
+      "updated_at": "2026-11-03T07:52:00Z"
+    },
     {
       "names": {
         "zh-Hans": "剪贴板/文件到备忘录"
@@ -10,10 +124,10 @@
         "zh-Hans": "将剪贴板文本或拖入的文本文件写入 macOS 备忘录"
       },
       "descriptions": {
-        "zh-Hans": "支持两种输入方式：\n\n- 点击按钮：读取当前文本剪贴板，先展示内容预览，用户确认后写入 macOS 备忘录。\n- 拖入文件：读取单个文本文件的内容并直接创建备忘录。\n\n写入时会保留换行并转义 HTML 特殊字符。首次使用时，macOS 可能要求允许 NotchAny 控制“备忘录”。"
+        "zh-Hans": "支持两种输入方式：\n\n- 点击按钮：读取当前文本剪贴板，先展示内容预览，用户确认后写入 macOS 备忘录。\n- 拖入文件：读取单个文本文件的内容并直接创建备忘录。\n\n写入时会保留换行并转义 HTML 特殊字符。首次使用时，macOS 可能要求允许 NotchAny 控制“备忘录”。 剪贴板预览与确认在刘海内完成，预览和写入复用同一份文本快照。取消或超时不会写入。需要 NotchAny 1.0.19 或更高版本。"
       },
       "default_locale": "zh-Hans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "productivity",
         "notes",
@@ -21,6 +135,7 @@
         "text"
       ],
       "license": "MIT",
+      "min_app_version": "1.0.19",
       "package_id": "glzlaohuai/clipboard-file-to-notes",
       "path": "published/glzlaohuai/clipboard-file-to-notes/package.notchany.json",
       "icon_path": "published/glzlaohuai/clipboard-file-to-notes/icon.png",
@@ -29,8 +144,8 @@
       "action_kind": "shell",
       "input_kind": "both",
       "envelope_version": 9,
-      "sha256": "55322c50b319624cf5d854184d1513b047aa7d0c429c1444dba9348bb116dc45",
-      "size_bytes": 5076,
+      "sha256": "c5ae73ab02aeb10184d0ec5937d0167543570a3ff32124227aafb32c06208450",
+      "size_bytes": 6925,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -57,7 +172,54 @@
         "published/glzlaohuai/clipboard-file-to-notes/screenshots/1.png"
       ],
       "published_at": "2026-09-30T14:18:30Z",
-      "updated_at": "2026-09-30T14:18:30Z"
+      "updated_at": "2026-11-03T07:59:04Z"
+    },
+    {
+      "names": {
+        "en": "Clipboard to Base64",
+        "zh-Hans": "剪贴板文本转 Base64"
+      },
+      "summaries": {
+        "en": "Convert clipboard text to Base64 and copy the result in one click.",
+        "zh-Hans": "一键将剪贴板文本转换为 Base64，并复制编码结果。"
+      },
+      "descriptions": {
+        "en": "Convert the current clipboard text to a single-line Base64 value with one click.\n\n- Reads text directly from the clipboard\n- Copies the encoded result back to the clipboard\n- Runs locally using macOS system tools\n- No file drop or external service required",
+        "zh-Hans": "点击一次，将当前剪贴板中的文本转换为单行 Base64。\n\n- 直接读取剪贴板文本\n- 自动将编码结果复制回剪贴板\n- 使用 macOS 系统工具在本地运行\n- 无需拖入文件或调用外部服务"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [
+        "clipboard",
+        "base64",
+        "developer-tools",
+        "productivity"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/clipboard-to-base64",
+      "path": "published/glzlaohuai/clipboard-to-base64/package.notchany.json",
+      "icon_path": "published/glzlaohuai/clipboard-to-base64/icon.png",
+      "id": "notchany.custom.shell.4dae2a9d-efb1-487a-977c-cac766bfc0df",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 2,
+      "sha256": "e8a7e0d355f6ae8709d1113e00ef07a8849fe890336a546c83f2ea66185dbb4d",
+      "size_bytes": 67595,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/clipboard-to-base64/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/clipboard-to-base64/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-09T10:12:03Z",
+      "updated_at": "2026-10-09T10:12:03Z"
     },
     {
       "names": {
@@ -68,13 +230,18 @@
         "en": "Pick text from clipboard history and save it as md, json, html, or txt.",
         "zh-Hans": "从剪贴板历史里选一段文本，存成 md、json、html 或 txt 文件。"
       },
+      "descriptions": {
+        "en": "Save text from clipboard history to a local file, preserving quick save and the list or compact layout. History selection uses the native notch picker with no default selection. Cancelling or timing out saves nothing. A successful save uses one NotchAny execution result. Requires NotchAny 1.0.19 or later.",
+        "zh-Hans": "将剪贴板历史中的文本保存为本地文件，保留快速保存及列表／紧凑布局。历史选择在刘海内完成，不默认选中；取消或超时不保存。保存完成统一使用一份 NotchAny 执行结果提示。需要 NotchAny 1.0.19 或更高版本。"
+      },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "tags": [
         "clipboard",
         "productivity"
       ],
       "license": "MIT",
+      "min_app_version": "1.0.19",
       "package_id": "glzlaohuai/clipboard-to-file",
       "path": "published/glzlaohuai/clipboard-to-file/package.notchany.json",
       "icon_path": "published/glzlaohuai/clipboard-to-file/icon.png",
@@ -83,8 +250,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 4,
-      "sha256": "3f42ca43c8038b702108745ed632c68216845801f2bfec2f110d69f59500498e",
-      "size_bytes": 32521,
+      "sha256": "f3cca91c3bb341457bcf126e95994ee724872161f21315544b778dd8c8b418ec",
+      "size_bytes": 30928,
       "requires": [],
       "has_parameters": true,
       "has_notification": false,
@@ -98,7 +265,61 @@
         ]
       },
       "published_at": "2026-10-01T03:57:41Z",
-      "updated_at": "2026-10-01T03:57:41Z"
+      "updated_at": "2026-11-03T08:03:28Z"
+    },
+    {
+      "names": {
+        "en": "Copy Full Path",
+        "zh-Hans": "复制完整路径"
+      },
+      "summaries": {
+        "en": "Copy full paths from dropped files and folders to the clipboard.",
+        "zh-Hans": "将拖入的文件和文件夹完整路径复制到剪贴板。"
+      },
+      "descriptions": {
+        "en": "Drop one or more files or folders onto NotchAny to copy their absolute paths to the clipboard. Multiple paths are separated by newlines. Supports all file types and folders.",
+        "zh-Hans": "将一个或多个文件、文件夹拖入 NotchAny，即可把它们的绝对路径复制到剪贴板。多个路径按行分隔，支持所有文件类型和文件夹。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [],
+      "license": "MIT",
+      "package_id": "glzlaohuai/copy-full-path",
+      "path": "published/glzlaohuai/copy-full-path/package.notchany.json",
+      "icon_path": "published/glzlaohuai/copy-full-path/icon.png",
+      "id": "notchany.custom.shell.copy-full-path",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "8b2666d5bb7ee67f885d2338c49a280c7b296ac0b96d7b880b28befd833cf0fa",
+      "size_bytes": 1416,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "kinds": [
+          "image",
+          "video",
+          "audio",
+          "pdf",
+          "text",
+          "archive",
+          "folder",
+          "other"
+        ]
+      },
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/copy-full-path/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/copy-full-path/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-10T08:48:03Z",
+      "updated_at": "2026-10-10T08:48:03Z"
     },
     {
       "names": {
@@ -110,7 +331,7 @@
         "zh-Hans": "拖入文件即转为 Base64：单文件复制到剪贴板，多文件生成 .b64.txt。"
       },
       "default_locale": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tags": [],
       "license": "MIT",
       "package_id": "glzlaohuai/file-to-base64",
@@ -121,8 +342,8 @@
       "action_kind": "shell",
       "input_kind": "filesOnly",
       "envelope_version": 9,
-      "sha256": "dacc0ef1761ea78d140f385b60913299b9408ed9944c985e2009440b7efecd8a",
-      "size_bytes": 2005,
+      "sha256": "77af6506a28e0d4a885432572bf1951b2e9641f3b1a5011c8d2932aa484b824e",
+      "size_bytes": 2003,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -137,7 +358,206 @@
         ]
       },
       "published_at": "2026-10-03T14:13:49Z",
-      "updated_at": "2026-10-03T15:44:06Z"
+      "updated_at": "2026-10-03T16:00:30Z"
+    },
+    {
+      "names": {
+        "en": "Grand Fireworks",
+        "zh-Hans": "盛大烟花"
+      },
+      "summaries": {
+        "en": "Launch a vivid, dense fullscreen fireworks show with one click",
+        "zh-Hans": "点击即播放绚丽、密集的全屏烟花秀"
+      },
+      "descriptions": {
+        "en": "Click the action to launch an approximately 10-second fullscreen fireworks show.\\n\\nThe sequence combines flowers, butterflies, hearts, stars, geometric patterns, willows, palms, and crackling bursts with layered particles, launch trails, flashes, and haze. Device pixel ratio and particle counts are capped to preserve the grand scale while reducing performance pressure, and the action supports repeated triggering.",
+        "zh-Hans": "点击动作即可播放约 10 秒的全屏烟花秀。\\n\\n包含花朵、蝴蝶、爱心、星形、几何、柳条、棕榈和爆裂等多种造型，以多层粒子、升空轨迹、闪光与烟雾组成密集高潮。动画限制设备像素比与粒子总量，在保持规模感的同时降低性能压力，并支持重复点击触发。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [
+        "fireworks",
+        "celebration",
+        "fullscreen",
+        "visual-effects"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/grand-fireworks",
+      "path": "published/glzlaohuai/grand-fireworks/package.notchany.json",
+      "icon_path": "published/glzlaohuai/grand-fireworks/icon.png",
+      "id": "notchany.custom.shell.2b3b4d7f-e1f4-4010-b2b5-323696b55864",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 10,
+      "sha256": "b01ce3735b394af6158f284abd7bc5e90f166905193c99ab836fed0551059e43",
+      "size_bytes": 592793,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "has_fullscreen_effect": true,
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/grand-fireworks/screenshots/1.png",
+        "published/glzlaohuai/grand-fireworks/screenshots/2.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/grand-fireworks/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/grand-fireworks/screenshots/zh-Hans/2.png"
+        ]
+      },
+      "published_at": "2026-10-22T06:54:52Z",
+      "updated_at": "2026-10-22T06:54:52Z"
+    },
+    {
+      "names": {
+        "en": "JSON Tool",
+        "zh-Hans": "JSON 工具"
+      },
+      "summaries": {
+        "en": "Read clipboard JSON into a native window to format, browse, edit and copy it",
+        "zh-Hans": "点击读取剪贴板 JSON，在原生窗口中格式化、树形查看、编辑与复制"
+      },
+      "descriptions": {
+        "en": "A tray button that opens a native macOS window (AppKit, compiled locally on first click) with the JSON currently on your clipboard. Left pane: editor with line numbers, syntax colors and live validation that points at the exact line/column of an error. Right pane: collapsible tree, double-click a row to copy its value, selection shows the JSON path. Toolbar: read clipboard, format, minify, indent 2/4/Tab, sort keys, copy all, clear. Lenient parsing extracts JSON embedded in logs, drops trailing commas and unwraps escaped JSON strings; key order, big integers and decimals are preserved. Follows system light/dark mode; UI in English or Simplified Chinese following the NotchAny interface language. Requires Xcode Command Line Tools for the one-time compile.",
+        "zh-Hans": "托盘按钮，点击后把剪贴板里的 JSON 载入一个原生 macOS 窗口（AppKit，首次点击时本机编译一次）。左侧编辑器带行号、语法着色和实时校验，出错时精确指出行列；右侧树形视图可逐层折叠，双击复制值，选中行显示 JSON 路径。工具栏：读取剪贴板、格式化、压缩、缩进 2/4/Tab、键名排序、复制全部、清空。容错解析：自动提取日志中夹带的 JSON、去掉多余尾逗号、解开转义过的 JSON 字符串；保留原始键顺序，大整数与小数不丢精度。跟随系统深浅色，界面语言随 NotchAny 设置切换中英文。一次性编译需要 Xcode Command Line Tools。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [
+        "json",
+        "formatter",
+        "viewer",
+        "editor",
+        "clipboard"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/json-tool",
+      "path": "published/glzlaohuai/json-tool/package.notchany.json",
+      "icon_path": "published/glzlaohuai/json-tool/icon.png",
+      "id": "notchany.custom.shell.4b968eb8-3179-4e35-9682-8b8cde46ca88",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 2,
+      "sha256": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
+      "size_bytes": 63062,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/json-tool/screenshots/1.jpg"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/json-tool/screenshots/zh-Hans/1.jpg"
+        ]
+      },
+      "published_at": "2026-11-24T11:29:28Z",
+      "updated_at": "2026-11-24T11:29:28Z"
+    },
+    {
+      "names": {
+        "zh-Hans": "键鼠清洁",
+        "en": "Keyboard & Mouse Cleaning"
+      },
+      "summaries": {
+        "en": "Clean your keyboard and mouse, then unlock without getting stuck.",
+        "zh-Hans": "一键锁住键鼠输入，清洁后自助解锁，避免按键状态残留导致长时间等待。"
+      },
+      "descriptions": {
+        "en": "Temporarily block keyboard input, mouse buttons, dragging, and scrolling while you wipe your keyboard and mouse. Pointer movement stays available so you can click **Finish Cleaning**.\n\nA fullscreen red glow marks the start. Confetti plays after input is restored. Click **Finish Cleaning** when done. Input resumes when held keys and mouse buttons are released, with a maximum wait of about one second if macOS keeps reporting an input as held. During that brief wait, click **Unlock Now** to exit immediately. Emergency exit: **Control + Option + Command + Esc** unlocks immediately without waiting for input-state checks. Input also unlocks automatically after 10 minutes.\n\nEnglish and Simplified Chinese names, feedback, and native cleaning screens follow NotchAny's language. The action uses NotchAny's existing Accessibility authorization when launched through NotchAny. Effects respect NotchAny's fullscreen-effect setting and Reduce Motion.\n\n**Requirements:** macOS 13+, NotchAny with Accessibility permission, and Apple Command Line Tools or Xcode (`swiftc`). If tools are missing, run `xcode-select --install` in Terminal and complete installation. The action bundles its Swift source, compiles a helper locally on first use, and caches it for subsequent runs. It does not download an external helper binary, install a login item, record keyboard contents, or transmit mouse/keyboard input.\n\nHardware power buttons, Touch ID, and macOS-reserved system behavior cannot be guaranteed to be blocked.",
+        "zh-Hans": "擦拭键盘、鼠标时，临时屏蔽键盘输入、鼠标按键、拖拽和滚轮。保留指针移动，以便点击画面中央的“结束清洁”。\n\n开启时显示全屏红光，输入恢复后播放彩纸庆祝。清洁后点击“结束清洁”，松开按键及鼠标按钮即可恢复输入；即使系统误报按键仍被按住，也最多只等约 1 秒。等待时可再次点击“立即解锁”直接退出，结束点击不会穿透至下方应用。紧急解除可按 **Control + Option + Command + Esc**，直接恢复输入，无需等待按键状态检查。10 分钟后仍会自动解除。\n\n动作名称、执行提示和原生清洁画面支持中文与 English，跟随 NotchAny 语言。通过 NotchAny 启动时沿用其辅助功能权限。特效遵循 NotchAny 全屏特效开关与系统“减少动态效果”设置。\n\n**运行要求：** macOS 13 或更新版本、NotchAny 辅助功能权限，以及 Apple 命令行工具或 Xcode（`swiftc`）。缺少工具时，请在终端运行 `xcode-select --install` 并完成安装。动作附带完整 Swift 源码，首次运行在本机编译并缓存，不下载外部辅助程序，不安装登录启动项，不记录或上传键鼠输入。\n\n硬件电源键、Touch ID 和 macOS 保留的系统行为不能保证被屏蔽。"
+      },
+      "default_locale": "en",
+      "version": "1.0.1",
+      "tags": [
+        "utilities",
+        "productivity",
+        "keyboard",
+        "mouse"
+      ],
+      "license": "MIT",
+      "min_app_version": "1.0.16",
+      "package_id": "glzlaohuai/keyboard-mouse-cleaning",
+      "path": "published/glzlaohuai/keyboard-mouse-cleaning/package.notchany.json",
+      "icon_path": "published/glzlaohuai/keyboard-mouse-cleaning/icon.png",
+      "id": "notchany.custom.open.keyboard-mouse-cleaning",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 4,
+      "sha256": "7227460c2c5dc91b5807e14923d41ff33715595f759efa954c8f3156b775f754",
+      "size_bytes": 34196,
+      "requires": [
+        "swiftc"
+      ],
+      "has_parameters": false,
+      "has_notification": false,
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/keyboard-mouse-cleaning/screenshots/1.png",
+        "published/glzlaohuai/keyboard-mouse-cleaning/screenshots/2.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/keyboard-mouse-cleaning/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/keyboard-mouse-cleaning/screenshots/zh-Hans/2.png"
+        ]
+      },
+      "published_at": "2026-10-26T04:09:36Z",
+      "updated_at": "2026-11-10T09:44:20Z"
+    },
+    {
+      "names": {
+        "en": "Menu Bar Control Center",
+        "zh-Hans": "菜单栏控制中心"
+      },
+      "summaries": {
+        "en": "Mirror and click third-party macOS menu bar items from the notch.",
+        "zh-Hans": "在刘海中镜像并点击第三方 macOS 菜单栏状态项。"
+      },
+      "descriptions": {
+        "en": "Mirror non-system menu bar status items inside NotchAny. It preserves the live order and visual appearance, supports standard clicks, adapts from one row to multi-row layouts, and refreshes on workspace events with a polling fallback.\n\nRequires Accessibility and Screen Recording permissions. All processing stays on your Mac. Explicit click failures and permission explanations use native notch alerts. Background refresh stays silent, keeping errors inline. Successful menu opening adds no prompt. Requires NotchAny 1.0.19 or later.",
+        "zh-Hans": "在 NotchAny 刘海中镜像非系统菜单栏状态项，保留实时顺序和图标外观，支持标准单击，并会根据组件尺寸从单行自动调整为多行布局。应用启动、退出、唤醒和空间切换会触发刷新，同时保留低频轮询兜底。\n\n需要辅助功能与屏幕录制权限，所有处理均在本机完成。 主动点击失败与权限说明使用原生刘海提示；后台刷新错误保留在组件内，成功打开菜单时不额外提示。需要 NotchAny 1.0.19 或更高版本。"
+      },
+      "default_locale": "en",
+      "version": "1.0.2",
+      "tags": [],
+      "license": "MIT",
+      "min_app_version": "1.0.19",
+      "package_id": "glzlaohuai/menu-bar-mirror",
+      "path": "published/glzlaohuai/menu-bar-mirror/package.notchany.json",
+      "icon_path": "published/glzlaohuai/menu-bar-mirror/icon.png",
+      "id": "notchany.custom.shell.menu-bar-mirror",
+      "kind": "widget",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 4,
+      "sha256": "83b038e2c0bbd0484a53e53be69129a28ff88f3553421612a034df4c615159ca",
+      "size_bytes": 47106,
+      "requires": [
+        "swiftc"
+      ],
+      "has_parameters": false,
+      "has_notification": false,
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/menu-bar-mirror/screenshots/1.png",
+        "published/glzlaohuai/menu-bar-mirror/screenshots/2.png",
+        "published/glzlaohuai/menu-bar-mirror/screenshots/3.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/menu-bar-mirror/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/menu-bar-mirror/screenshots/zh-Hans/2.png",
+          "published/glzlaohuai/menu-bar-mirror/screenshots/zh-Hans/3.png"
+        ]
+      },
+      "published_at": "2026-10-22T08:39:19Z",
+      "updated_at": "2026-11-03T08:07:55Z"
     },
     {
       "names": {
@@ -149,16 +569,17 @@
         "zh-Hans": "刘海屏网易云音乐播放器：封面、同步歌词与播放控制。"
       },
       "descriptions": {
-        "en": "Shows the current NetEase Cloud Music track in the notch tray: album art, scrolling lyrics, progress, and previous / play-pause / next controls. Optional online lyrics. Requires NetEase Cloud Music and macOS Automation permission.",
-        "zh-Hans": "在刘海托盘显示网易云当前曲目：封面、滚动歌词、进度条和上一曲/播放暂停/下一曲。可选在线歌词。需要已安装网易云音乐并授予自动化权限。"
+        "en": "Shows the current NetEase Cloud Music track in the notch tray: album art, scrolling lyrics, progress, and previous / play-pause / next controls. Optional online lyrics. Requires NetEase Cloud Music and macOS Automation permission. Failed explicit controls now show a native notch alert, including control errors previously hidden by a normal playback refresh. Permission explanations appear only after a click; background refresh stays silent and pauses automatic retries while permission is required. Lyrics and playback notifications keep their existing behavior. Requires NotchAny 1.0.19 or later.",
+        "zh-Hans": "在刘海托盘显示网易云当前曲目：封面、滚动歌词、进度条和上一曲/播放暂停/下一曲。可选在线歌词。需要已安装网易云音乐并授予自动化权限。 主动控制失败时显示原生刘海提示，不再用正常播放状态掩盖操作错误。点击权限入口后在刘海中说明授权路径；后台刷新保持静默，缺少权限时暂停自动重试。歌词与播放通知沿用现有机制。需要 NotchAny 1.0.19 或更高版本。"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "music",
         "player"
       ],
       "license": "MIT",
+      "min_app_version": "1.0.19",
       "package_id": "glzlaohuai/netease-cloud-music",
       "path": "published/glzlaohuai/netease-cloud-music/package.notchany.json",
       "icon_path": "published/glzlaohuai/netease-cloud-music/icon.png",
@@ -167,8 +588,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 6,
-      "sha256": "a97db306f53bad6ea146fef42ff08b093ec60a86f4efea7644aab89e2f31d663",
-      "size_bytes": 232304,
+      "sha256": "8c089d1184b79db906dc3ea8a87c439f8b8909b797432af4bf00bfdcc072c5a6",
+      "size_bytes": 234443,
       "requires": [],
       "has_parameters": true,
       "has_notification": true,
@@ -182,7 +603,351 @@
         ]
       },
       "published_at": "2026-10-01T12:59:27Z",
-      "updated_at": "2026-10-01T12:59:27Z"
+      "updated_at": "2026-11-03T08:14:14Z"
+    },
+    {
+      "names": {
+        "zh-Hans": "彩虹屁发射器"
+      },
+      "summaries": {
+        "zh-Hans": "点击生成彩虹屁，并随机播放烟花、彩虹等全屏庆祝特效"
+      },
+      "descriptions": {
+        "zh-Hans": "点击组件即可领取一条彩虹屁，并随机播放全屏庆祝特效。\n\n功能包括：\n- 内置热血、温柔、离谱、江湖和职场五种夸赞风格\n- 支持 OpenAI 兼容的 Chat Completions 接口\n- 可编辑 AI 提示词模板，支持 `{name}` 和 `{style}` 变量\n- 内置 AI 配置连通性测试，明确显示成功与错误原因\n- 随机播放烟花、彩纸、彩虹、霓虹、金光和激光效果\n- AI 请求失败时自动回退到内置词库\n\nAPI Key 作为普通参数保存在动作配置中，请仅在自己的设备上使用可信密钥。 主动测试 AI 连接时，成功只显示一次刘海短提示，失败通过刘海提示完整说明原因，保留当前夸赞正文。后台刷新不弹提示。需要 NotchAny 1.0.19 或更高版本。"
+      },
+      "default_locale": "zh-Hans",
+      "version": "1.0.1",
+      "tags": [
+        "entertainment",
+        "ai",
+        "widget",
+        "fullscreen-effect"
+      ],
+      "license": "MIT",
+      "min_app_version": "1.0.19",
+      "package_id": "glzlaohuai/rainbow-praise",
+      "path": "published/glzlaohuai/rainbow-praise/package.notchany.json",
+      "icon_path": "published/glzlaohuai/rainbow-praise/icon.png",
+      "id": "notchany.custom.shell.f630a297-de0e-4f85-b5cc-a573b81f443f",
+      "kind": "widget",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 10,
+      "sha256": "53e9b2e9e0ea550a86a7117bc585f648d5a5c70288bf94653bd38a7b9e5b81af",
+      "size_bytes": 26080,
+      "requires": [],
+      "has_parameters": true,
+      "has_notification": false,
+      "has_fullscreen_effect": true,
+      "interpreter": "python",
+      "screenshots": [
+        "published/glzlaohuai/rainbow-praise/screenshots/1.png"
+      ],
+      "published_at": "2026-10-09T04:14:15Z",
+      "updated_at": "2026-11-03T08:10:54Z"
+    },
+    {
+      "names": {
+        "en": "Screenshot Markup",
+        "zh-Hans": "截图标注"
+      },
+      "summaries": {
+        "en": "Capture and annotate screenshots in a native macOS editor.",
+        "zh-Hans": "使用原生 macOS 编辑器截图、标注并保护敏感信息。"
+      },
+      "descriptions": {
+        "en": "Capture a screen region or open an image in a native macOS editor.\n\nUse a contextual inspector that shows only the settings for the active tool or selected object. Add text with optional custom backgrounds, five speech-bubble styles, arrows, shapes, highlights, magnifiers, mosaic, strong blur, privacy redaction, adjustable watermarks, preset frames, and stickers. Copy the finished image or export it as PNG. No browser or external service is used.",
+        "zh-Hans": "截取屏幕区域或打开图片，在原生 macOS 编辑器中完成标注。\n\n右侧上下文属性面板只显示当前工具或已选对象可用的设置。支持可关闭或自定义颜色的文字背景、5 种对话气泡、箭头、图形、高亮、圈选放大、马赛克、强模糊、隐私遮盖、可调透明度和角度的水印、预设边框和贴纸。完成后可复制图片或导出 PNG，全程不使用浏览器或外部服务。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [],
+      "license": "MIT",
+      "package_id": "glzlaohuai/screenshot-markup-editor",
+      "path": "published/glzlaohuai/screenshot-markup-editor/package.notchany.json",
+      "icon_path": "published/glzlaohuai/screenshot-markup-editor/icon.png",
+      "id": "notchany.custom.shell.screenshot-markup-editor",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "both",
+      "envelope_version": 9,
+      "sha256": "3be3fb73dd9aa180fa3c6abe3ff36a42a68de4301f9fd28ed5a8e9282a132aad",
+      "size_bytes": 2401452,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "count": "single",
+        "kinds": [
+          "image"
+        ]
+      },
+      "interpreter": "python",
+      "screenshots": [
+        "published/glzlaohuai/screenshot-markup-editor/screenshots/1.png",
+        "published/glzlaohuai/screenshot-markup-editor/screenshots/2.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/screenshot-markup-editor/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/screenshot-markup-editor/screenshots/zh-Hans/2.png"
+        ]
+      },
+      "published_at": "2026-10-23T08:49:58Z",
+      "updated_at": "2026-10-23T08:49:58Z"
+    },
+    {
+      "names": {
+        "en": "Sign PDF",
+        "zh-Hans": "PDF 手写签名"
+      },
+      "summaries": {
+        "en": "Create a safe PDF copy and open it in Preview for handwritten signing.",
+        "zh-Hans": "创建 PDF 副本并在“预览”中打开，用触控板或 iPhone 手写签名。"
+      },
+      "descriptions": {
+        "en": "Drop a single PDF onto NotchAny. The action creates a non-destructive copy next to the original and opens the copy in macOS Preview. Use Preview's Markup > Signature tool with a trackpad, camera, or iPhone/iPad, then save normally.\n\nExisting files are never overwritten. If a signature copy already exists, the action creates a numbered copy automatically.",
+        "zh-Hans": "将单个 PDF 拖入 NotchAny。动作会在原文件旁创建一份不覆盖原件的副本，并使用 macOS“预览”打开。通过“标记”>“签名”，可使用触控板、摄像头或 iPhone/iPad 创建手写签名，完成后正常保存。\n\n动作不会覆盖已有文件；如果签名副本已经存在，会自动创建带序号的新副本。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [],
+      "license": "MIT",
+      "package_id": "glzlaohuai/sign-pdf",
+      "path": "published/glzlaohuai/sign-pdf/package.notchany.json",
+      "icon_path": "published/glzlaohuai/sign-pdf/icon.png",
+      "id": "notchany.custom.shell.pdf-signature-copy",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "26a97da0602c2dabe2ffa5ee14789f65cfe94eaee3e7371595bce5b567bf6ffe",
+      "size_bytes": 2419,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "count": "single",
+        "extensions": [
+          "pdf"
+        ],
+        "kinds": [
+          "pdf"
+        ],
+        "types": [
+          "com.adobe.pdf"
+        ]
+      },
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/sign-pdf/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/sign-pdf/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-09T09:22:41Z",
+      "updated_at": "2026-10-09T09:22:41Z"
+    },
+    {
+      "names": {
+        "en": "System Status",
+        "zh-Hans": "系统状态"
+      },
+      "summaries": {
+        "en": "Live CPU, memory, battery, disk, and network status at a glance.",
+        "zh-Hans": "一眼查看 CPU、内存、电池、磁盘与网络实时状态。"
+      },
+      "descriptions": {
+        "en": "A compact macOS status dashboard for the NotchAny tray. Monitor CPU and memory usage, battery charge state, health, cycles and temperature, system disk capacity and read/write throughput, plus network upload/download rates and Wi-Fi or wired connectivity.",
+        "zh-Hans": "适用于 NotchAny 托盘的紧凑型 macOS 状态面板。实时监控 CPU 与内存占用、电池充放电状态、健康度、循环次数和温度、系统盘容量与读写速度，以及网络上下行和 Wi-Fi/有线连接。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [
+        "system",
+        "monitoring",
+        "battery"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/system-status",
+      "path": "published/glzlaohuai/system-status/package.notchany.json",
+      "icon_path": "published/glzlaohuai/system-status/icon.png",
+      "id": "notchany.custom.shell.395ca661-73e3-4755-8824-a8fcaf9344f1",
+      "kind": "widget",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 4,
+      "sha256": "2e630a816181b44fbf542fc5a7f938c168b6553af288f66850a386e611ed39c9",
+      "size_bytes": 28470,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "interpreter": "python",
+      "screenshots": [
+        "published/glzlaohuai/system-status/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/system-status/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-07T04:58:10Z",
+      "updated_at": "2026-10-07T04:58:10Z"
+    },
+    {
+      "names": {
+        "zh-Hans": "Word ↔ PDF 互转"
+      },
+      "summaries": {
+        "zh-Hans": "拖放 DOC、DOCX 或 PDF，快速完成 Word 与 PDF 双向转换"
+      },
+      "descriptions": {
+        "zh-Hans": "将 Word 与 PDF 文件直接拖到 NotchAny，即可在原文件夹中完成格式转换。\n\n- 支持 DOC、DOCX 转 PDF\n- 支持 PDF 转 DOCX，并逐页保留图表、表格、图片与原始排版\n- 能识别部分以 `.doc` 扩展名保存的网页封装文档\n- 批量拖入多个文件时可连续处理\n- 文件名冲突时自动添加数字后缀，不覆盖原文件\n\nPDF 转 DOCX 采用逐页高清图片嵌入，以版式保真为优先，因此页面内文字和图表不能直接编辑。\n\n依赖：LibreOffice、Poppler、Python 3。"
+      },
+      "default_locale": "zh-Hans",
+      "version": "1.0.0",
+      "tags": [
+        "pdf",
+        "word",
+        "documents",
+        "conversion",
+        "productivity"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/word-pdf-converter",
+      "path": "published/glzlaohuai/word-pdf-converter/package.notchany.json",
+      "icon_path": "published/glzlaohuai/word-pdf-converter/icon.png",
+      "id": "notchany.custom.shell.word-pdf-converter",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "86c23b834da1cf9085b6a1c64c5b69720add5c0324a787cd6bf619b4786cae68",
+      "size_bytes": 377869,
+      "requires": [
+        "soffice",
+        "python3",
+        "pdftoppm",
+        "pdfinfo"
+      ],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "extensions": [
+          "doc",
+          "docx",
+          "pdf"
+        ]
+      },
+      "dependency_hints": {
+        "pdfinfo": {
+          "brew": "poppler"
+        },
+        "pdftoppm": {
+          "brew": "poppler"
+        },
+        "python3": {
+          "brew": "python"
+        }
+      },
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/word-pdf-converter/screenshots/1.png"
+      ],
+      "published_at": "2026-10-20T07:24:09Z",
+      "updated_at": "2026-10-20T07:24:09Z"
+    },
+    {
+      "names": {
+        "en": "File to Base64",
+        "zh-Hans": "文件转 Base64"
+      },
+      "summaries": {
+        "en": "Drop files to convert to Base64 — a single file is copied to clipboard.",
+        "zh-Hans": "拖入文件即转为 Base64：单文件复制到剪贴板，多文件生成 .b64.txt。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [],
+      "license": "MIT",
+      "derived_from": {
+        "package_id": "glzlaohuai/file-to-base64",
+        "sha256": "dacc0ef1761ea78d140f385b60913299b9408ed9944c985e2009440b7efecd8a",
+        "version": "1.0.1"
+      },
+      "package_id": "itsveryfun/file-to-base64-custom",
+      "path": "published/itsveryfun/file-to-base64-custom/package.notchany.json",
+      "icon_path": "published/itsveryfun/file-to-base64-custom/icon.png",
+      "id": "notchany.custom.shell.247a5a6e-f5b2-42cc-8d5b-5cd61697e40a",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "8f53bc6f3e3b07eaf3317018ed541ca1202e8427514a9f9e05217032cc121d1a",
+      "size_bytes": 2005,
+      "requires": [],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {},
+      "interpreter": "shell",
+      "screenshots": [
+        "published/itsveryfun/file-to-base64-custom/screenshots/1.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/itsveryfun/file-to-base64-custom/screenshots/zh-Hans/1.png"
+        ]
+      },
+      "published_at": "2026-10-03T16:10:22Z",
+      "updated_at": "2026-10-03T16:10:22Z"
+    },
+    {
+      "names": {
+        "en": "Seven-Day Weather",
+        "zh-Hans": "七日天气"
+      },
+      "summaries": {
+        "en": "Weather with today/week views, AQI, wind, sun times, and smart refresh.",
+        "zh-Hans": "支持当天/一周、空气质量、风力、日出日落与智能刷新的天气组件"
+      },
+      "descriptions": {
+        "en": "Automatically locates via public IP and shows either today's weather or a seven-day forecast.\n\nIncludes high and low temperatures, rain chance, sunrise and sunset, wind force and direction, and daily forecast US AQI. Rain, sun times, wind, and air quality can each be hidden independently.\n\nChoose a 1, 3, 6, or 12-hour refresh interval, or refresh on the next local calendar day. Persistent caching avoids unnecessary upstream requests, manual refresh has a five-minute cooldown, and stale cached weather remains available during temporary outages.",
+        "zh-Hans": "根据公网 IP 自动定位，可选择突出显示当天信息，或查看完整七日天气预报。\n\n显示高低温、降雨概率、日出日落、风力风向和每日预测美国 AQI。降雨、日出日落、风力和空气质量均可独立关闭。\n\n支持 1、3、6、12 小时刷新，或在所在地进入下一个自然日后刷新。持久缓存会避免不必要的上游请求，手动刷新设有五分钟冷却，上游临时不可用时仍会展示缓存天气。"
+      },
+      "default_locale": "en",
+      "version": "1.1.0",
+      "tags": [
+        "weather",
+        "forecast",
+        "widget",
+        "utility",
+        "air-quality"
+      ],
+      "license": "MIT",
+      "package_id": "itsveryfun/seven-day-weather",
+      "path": "published/itsveryfun/seven-day-weather/package.notchany.json",
+      "icon_path": "published/itsveryfun/seven-day-weather/icon.png",
+      "id": "notchany.custom.shell.7474a4a6-7bcb-4d62-b925-b3c4ee586bd8",
+      "kind": "widget",
+      "action_kind": "shell",
+      "input_kind": "none",
+      "envelope_version": 4,
+      "sha256": "f21c36f54a001b02c496c0f8f805850acd347fdae1cd5c9386e2de89134136f8",
+      "size_bytes": 38933,
+      "requires": [],
+      "has_parameters": true,
+      "has_notification": false,
+      "interpreter": "python",
+      "screenshots": [
+        "published/itsveryfun/seven-day-weather/screenshots/1.png",
+        "published/itsveryfun/seven-day-weather/screenshots/2.png",
+        "published/itsveryfun/seven-day-weather/screenshots/3.png",
+        "published/itsveryfun/seven-day-weather/screenshots/4.png"
+      ],
+      "published_at": "2026-10-04T15:02:20Z",
+      "updated_at": "2026-10-04T15:59:24Z"
     }
   ]
 }

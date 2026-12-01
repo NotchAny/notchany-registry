@@ -1,28 +1,32 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "5395ad9fab7a0e10fe02ecf9b7f725d191ea1ef8",
-    "decision_id": "b994557d-8798-47a9-8b39-3e03e916c78d",
+    "candidate_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
+    "decision_id": "d11b0f99-e263-42e5-9af0-953ef56daa6c",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 19,
-        "head_sha": "7d59c00e9cc96297d99e1b9e1395904615dcf004",
-        "base_sha": "d1b282f5afa448f0c13abac32b7ebcc37cbe10c3",
-        "package_id": "glzlaohuai/file-to-base64",
-        "operation": "update",
+        "pr_number": 82,
+        "head_sha": "4e50d55b009cc582106f7fc462f0b635a6631e11",
+        "base_sha": "544fb33bf144d36476c66730b8f0f7cd283b35c3",
+        "package_id": "glzlaohuai/json-tool",
+        "operation": "create",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/file-to-base64.json": "1b44f8cf4632f53106289c363890122f4f11917f39c9ea85d92001705b2f65dd",
-      "index/v1/index.json": "f769419e4cd2cf27ebac233d8631e7cebd7abfc6723a4722634f2b7134fedf26",
-      "index/v2/index.json": "d5294abb4ba54b68eb5632a92bf4604d5a76e2f34c846f9c58c7040b3cd0dc53",
-      "published/glzlaohuai/file-to-base64/manifest.json": "f8b97962a09dce9463cbbce4864d748abdd17c4132b65c30b794e53b232a81b1",
-      "published/glzlaohuai/file-to-base64/package.notchany.json": "dacc0ef1761ea78d140f385b60913299b9408ed9944c985e2009440b7efecd8a",
-      "published/state.json": "7346d438afc02791a0e349fd8fb62e4c0608dd1620848fcc00942fa30d0ee734"
+      "history/v1/glzlaohuai/json-tool.json": "a2413f0b7b6f71e11c5ca4a18a00cd084618adbdfdfaec9fb63ba4f7ad5bd84a",
+      "index/v1/index.json": "417944f0ddb9e3de196fa2dc1ff620769fda1fc8e5b45d8fb61fa4a9ed330e36",
+      "index/v2/index.json": "ab151cebd4fb29959c8c39105400f439d830a011e795c5e251de09f7e25d4b6b",
+      "published/glzlaohuai/json-tool/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
+      "published/glzlaohuai/json-tool/icon.png": "89b977d449b36ec603566835977324cacc1fb7c0c048b1f08382b4ed64bff0b6",
+      "published/glzlaohuai/json-tool/manifest.json": "4ec69368e3955257f474c9f81453a793dd14e9f45dcdd19049fd3ddcf573c6b7",
+      "published/glzlaohuai/json-tool/package.notchany.json": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
+      "published/glzlaohuai/json-tool/screenshots/1.jpg": "f257d0b855f090b5b454ffc3edcfe8710db10aaf1479ef00b74e28222cfe7c79",
+      "published/glzlaohuai/json-tool/screenshots/zh-Hans/1.jpg": "114f35af2e081cdd4f4ad7e2214f6d4b02c14c3f82cb98fcdaf800edb0ec7e3b",
+      "published/state.json": "8ac6af9d8872ac00b694c84a36b49cba3775191ab1e10fbe021de0ce3a367602"
     }
   },
-  "signature": "c945c84bedafadcebe097ab7bc96ab2445abc70fd94f7f9d8da64e90e0aa895e"
+  "signature": "fa165dbc8e772686661b30eafea2a1c7b75208a3e858f443bb65ffbf8bd66dd4"
 }

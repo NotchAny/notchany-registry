@@ -3,20 +3,20 @@
   "packages": {
     "glzlaohuai/clipboard-file-to-notes": {
       "active": true,
-      "tree_hash": "6edd9c6064de3870b2016ad9ddd25e15965a303bb524d330f06f6880c81cf0b4",
-      "source_commit": "9d870737f30930278c64ba25852cb1f06295a4e7",
+      "tree_hash": "7f388cacc3c037d3b189738c77921c2d07278f175627326cd7a12bf6a18c5635",
+      "source_commit": "7b9018ea41bcae00873f5ed4ef3ea0cbde7e48ce",
       "first_published_at": "2026-09-30T14:18:30Z",
       "release": {
-        "version": "1.0.0",
-        "sha256": "55322c50b319624cf5d854184d1513b047aa7d0c429c1444dba9348bb116dc45",
-        "source_commit": "9d870737f30930278c64ba25852cb1f06295a4e7",
-        "merged_at": "2026-09-30T14:18:30Z",
-        "published_at": "2026-09-30T14:18:30Z",
+        "version": "1.0.1",
+        "sha256": "c5ae73ab02aeb10184d0ec5937d0167543570a3ff32124227aafb32c06208450",
+        "source_commit": "7b9018ea41bcae00873f5ed4ef3ea0cbde7e48ce",
+        "merged_at": "2026-11-03T07:59:05Z",
+        "published_at": "2026-11-03T07:59:04Z",
         "pr": {
-          "number": 4,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/4",
-          "title": "新增 clipboard-file-to-notes v1.0.0",
-          "body": "首个版本：支持点击读取剪贴板并确认写入，以及拖入单个文本文件直接写入 macOS 备忘录。",
+          "number": 64,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/64",
+          "title": "剪贴板／文件到备忘录 1.0.1：刘海预览与确认",
+          "body": "将剪贴板预览与写入确认迁入原生刘海。先读取一次文本并存入本次执行的私有临时目录，预览与最终写入复用同一快照，确认期间剪贴板变化不会更换写入内容。取消、超时、接口错误和无效回复均停止写入。文件输入继续直接写入，保留文本解码、换行、HTML 转义和自动化权限说明。\n\n最低版本为 NotchAny 1.0.19，总超时调整为 240 秒。沿用原包 ID、动作 ID 与中文语言设置；截图来自新版 App 实际渲染的刘海确认界面，使用样本文本，未创建真实备忘录。\n\n验证：6 项隔离测试覆盖取消、超时、严格布尔确认、接口错误、多行及特殊字符快照、1200 字预览和文件直写分支；AppleScript 编译、CLI 包校验通过。测试拦截备忘录写入，未改动用户剪贴板。真实备忘录创建、系统授权、全屏／Space 和多显示器未在本轮自动验证。\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -40,20 +40,20 @@
     },
     "glzlaohuai/clipboard-to-file": {
       "active": true,
-      "tree_hash": "eee05b2ef176df81b3041becebccfef421eb42e2e1a0553b7bc8baf5274a34cb",
-      "source_commit": "2329796062843445dfbe4f30b37252079bc6bdc7",
+      "tree_hash": "444d4aed3cdd8784bf1cfea6dd4006c5190da4e517bb468d916612c72006d065",
+      "source_commit": "747479c52cba3c20d7547a389b6865bf0a650d58",
       "first_published_at": "2026-10-01T03:57:41Z",
       "release": {
-        "version": "1.0.0",
-        "sha256": "3f42ca43c8038b702108745ed632c68216845801f2bfec2f110d69f59500498e",
-        "source_commit": "2329796062843445dfbe4f30b37252079bc6bdc7",
-        "merged_at": "2026-10-01T03:57:41Z",
-        "published_at": "2026-10-01T03:57:41Z",
+        "version": "1.0.2",
+        "sha256": "f3cca91c3bb341457bcf126e95994ee724872161f21315544b778dd8c8b418ec",
+        "source_commit": "747479c52cba3c20d7547a389b6865bf0a650d58",
+        "merged_at": "2026-11-03T08:03:29Z",
+        "published_at": "2026-11-03T08:03:28Z",
         "pr": {
-          "number": 9,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/9",
-          "title": "Clipboard to File",
-          "body": "Save clipboard history items as files with auto format detection.\n\nPackage: `glzlaohuai/clipboard-to-file`",
+          "number": 66,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/66",
+          "title": "Clipboard to File 1.0.2: correct screenshot locales",
+          "body": "Correct the English and Simplified Chinese screenshot groups for Clipboard to File. Both images come from successful App widget tests with sample history; no personal clipboard data is used. The Store's primary locale is English, while the action's fallback language is Chinese, so Store screenshot grouping must use the manifest locale.\n\nNative selection and execution behavior are unchanged from 1.0.1. CLI package validation passed. The six earlier widget tests covered English, Chinese, fallback French and both layouts.\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -72,20 +72,57 @@
     },
     "glzlaohuai/netease-cloud-music": {
       "active": true,
-      "tree_hash": "8ce3891e80534b63ed1215be03c03837405c2f9994dae0f97dddbf985b8eac51",
-      "source_commit": "4e9b5944f4c43fab5c9244537737c1328b713a91",
+      "tree_hash": "fd06d3bfd7ef3e23e7bdadc9506601c2c884104b3760acb6aabe6bedadfa950a",
+      "source_commit": "2e6360b08194408c414e47c54f6329d1d476490b",
       "first_published_at": "2026-10-01T12:59:27Z",
       "release": {
-        "version": "1.0.0",
-        "sha256": "a97db306f53bad6ea146fef42ff08b093ec60a86f4efea7644aab89e2f31d663",
-        "source_commit": "4e9b5944f4c43fab5c9244537737c1328b713a91",
-        "merged_at": "2026-10-01T12:59:27Z",
-        "published_at": "2026-10-01T12:59:27Z",
+        "version": "1.0.1",
+        "sha256": "8c089d1184b79db906dc3ea8a87c439f8b8909b797432af4bf00bfdcc072c5a6",
+        "source_commit": "2e6360b08194408c414e47c54f6329d1d476490b",
+        "merged_at": "2026-11-03T08:14:15Z",
+        "published_at": "2026-11-03T08:14:14Z",
         "pr": {
-          "number": 12,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/12",
-          "title": "Add NetEase Cloud Music widget",
-          "body": "Publish NetEase Cloud Music now-playing widget (glzlaohuai/netease-cloud-music v1.0.0).",
+          "number": 72,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/72",
+          "title": "NetEase Cloud Music 1.0.1: native control failure feedback",
+          "body": "Show native notch feedback when an explicit playback control or launch fails. Previously some menu-control failures were followed by an ordinary playback refresh, which made the failed command look successful; those commands now return a failed execution. The widget reports the error once and clears its busy state for retry.\n\nKeep recoverable not-running/permission overlays. Clicking the permission entry explains the macOS Automation/Accessibility path in the notch; cancelling stops the retry. Background refresh remains silent and pauses automatic retries while permission is required. Lyrics, playback notifications and successful controls keep their existing behavior. Requires NotchAny 1.0.19; package/action IDs and English/Chinese languages are preserved. Screenshots use the App's actual widget renderer with sample playback data.\n\nValidation: two isolated Python tests cover all three failed controls, permission failures and unavailable-app controls before any media reads. Three JavaScript tests cover explicit errors, silent polling, permission/not-running feedback and retry after rejected transport. Nine App widget tests cover English, Chinese, fallback French, successful controls, errors and permission entry clicks. CLI and registry content checks passed. All playback results were mocked: no music app was launched, no playback was controlled and no lyrics network request was sent. Real system authorization and full-screen/Space/multiple-monitor behavior were not exercised.\n",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/file-to-base64": {
+      "active": true,
+      "tree_hash": "f59a34184cd756532ae59a411544c8564c87d669d7572b307bfdf5df89d8bef8",
+      "source_commit": "fec7a55632c91af58c9e589bfcfc1c2d3073c08c",
+      "first_published_at": "2026-10-03T14:13:49Z",
+      "release": {
+        "version": "1.0.2",
+        "sha256": "77af6506a28e0d4a885432572bf1951b2e9641f3b1a5011c8d2932aa484b824e",
+        "source_commit": "fec7a55632c91af58c9e589bfcfc1c2d3073c08c",
+        "merged_at": "2026-10-03T16:00:30Z",
+        "published_at": "2026-10-03T16:00:30Z",
+        "pr": {
+          "number": 23,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/23",
+          "title": "test",
+          "body": "",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -102,22 +139,485 @@
         "approved_by": []
       }
     },
-    "glzlaohuai/file-to-base64": {
+    "itsveryfun/file-to-base64-custom": {
       "active": true,
-      "tree_hash": "482e671e6417314aaa5b7c345644843da6db2384c8223d54675468c4c6493aa1",
-      "source_commit": "5395ad9fab7a0e10fe02ecf9b7f725d191ea1ef8",
-      "first_published_at": "2026-10-03T14:13:49Z",
+      "tree_hash": "661196617cbc19dc8d96b0623714c27e33ddb950b0720b934dcaef8e4aac7bee",
+      "source_commit": "4eb69643e56eb2646fadcc577e3fc202194fe552",
+      "first_published_at": "2026-10-03T16:10:22Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "8f53bc6f3e3b07eaf3317018ed541ca1202e8427514a9f9e05217032cc121d1a",
+        "source_commit": "4eb69643e56eb2646fadcc577e3fc202194fe552",
+        "merged_at": "2026-10-03T16:10:22Z",
+        "published_at": "2026-10-03T16:10:22Z",
+        "derived_from": {
+          "package_id": "glzlaohuai/file-to-base64",
+          "sha256": "dacc0ef1761ea78d140f385b60913299b9408ed9944c985e2009440b7efecd8a",
+          "version": "1.0.1"
+        },
+        "pr": {
+          "number": 25,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/25",
+          "title": "test",
+          "body": "",
+          "author": {
+            "github_user_id": "189571424",
+            "login": "itsveryfun",
+            "avatar_url": "https://avatars.githubusercontent.com/u/189571424?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "189571424",
+            "login": "itsveryfun",
+            "avatar_url": "https://avatars.githubusercontent.com/u/189571424?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "itsveryfun/seven-day-weather": {
+      "active": true,
+      "tree_hash": "2a6cc094b78b465c6cb1054223ba16bc619207097ab00988b0c15a783de94f21",
+      "source_commit": "90e0c7e7bc9779c5d5226f40584389ec34fbf3c8",
+      "first_published_at": "2026-10-04T15:02:20Z",
+      "release": {
+        "version": "1.1.0",
+        "sha256": "f21c36f54a001b02c496c0f8f805850acd347fdae1cd5c9386e2de89134136f8",
+        "source_commit": "90e0c7e7bc9779c5d5226f40584389ec34fbf3c8",
+        "merged_at": "2026-10-04T15:59:24Z",
+        "published_at": "2026-10-04T15:59:24Z",
+        "pr": {
+          "number": 29,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/29",
+          "title": "更新 seven-day-weather 至 v1.1.0",
+          "body": "新增当天与一周两种显示模式，并为当天视图提供重点布局。\n\n- 新增日出日落、风力风向与空气质量，并支持独立显示开关\n- 新增中英文界面、名称、参数标签与商店文案\n- 新增 1/3/6/12 小时及自然日刷新策略\n- 使用持久缓存、五分钟手动刷新冷却和失败时缓存回退，减少上游请求\n- 默认尺寸调整为 8×3，重新生成当天和一周的中英文商店截图",
+          "author": {
+            "github_user_id": "189571424",
+            "login": "itsveryfun",
+            "avatar_url": "https://avatars.githubusercontent.com/u/189571424?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "189571424",
+            "login": "itsveryfun",
+            "avatar_url": "https://avatars.githubusercontent.com/u/189571424?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/system-status": {
+      "active": true,
+      "tree_hash": "c5cafc5f5365a54f2067a16348c57c610e20b4243b531726ccb4d56faa80dc97",
+      "source_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03",
+      "first_published_at": "2026-10-07T04:58:10Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "2e630a816181b44fbf542fc5a7f938c168b6553af288f66850a386e611ed39c9",
+        "source_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03",
+        "merged_at": "2026-10-07T04:58:10Z",
+        "published_at": "2026-10-07T04:58:10Z",
+        "pr": {
+          "number": 31,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/31",
+          "title": "Add system-status widget",
+          "body": "Adds a bilingual compact system status widget powered entirely by built-in macOS tools.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/rainbow-praise": {
+      "active": true,
+      "tree_hash": "25f03dcb0428a6d3c2ed8eea37ddf9b93a453e570c047279ac6846880821275b",
+      "source_commit": "3a170cc362246fa653a96760bfd4a41f14617a6a",
+      "first_published_at": "2026-10-09T04:14:15Z",
       "release": {
         "version": "1.0.1",
-        "sha256": "dacc0ef1761ea78d140f385b60913299b9408ed9944c985e2009440b7efecd8a",
-        "source_commit": "5395ad9fab7a0e10fe02ecf9b7f725d191ea1ef8",
-        "merged_at": "2026-10-03T15:44:07Z",
-        "published_at": "2026-10-03T15:44:06Z",
+        "sha256": "53e9b2e9e0ea550a86a7117bc585f648d5a5c70288bf94653bd38a7b9e5b81af",
+        "source_commit": "3a170cc362246fa653a96760bfd4a41f14617a6a",
+        "merged_at": "2026-11-03T08:10:54Z",
+        "published_at": "2026-11-03T08:10:54Z",
         "pr": {
-          "number": 19,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/19",
-          "title": "重新生成市场索引",
-          "body": "重新生成市场索引",
+          "number": 70,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/70",
+          "title": "彩虹屁发射器 1.0.1：刘海连接反馈并保留夸赞正文",
+          "body": "AI 连接测试不再把错误或模型信息写进夸赞正文。测试成功显示一次原生刘海短提示；失败通过刘海提示展示原因，当前夸赞继续保留。测试改由点击处理函数调用数据源并主动反馈，避免与执行结果重复；后台渲染不发起提示，测试失败后可重试。\n\n最低版本为 NotchAny 1.0.19，保留原包与动作 ID、现有中文语言和效果。商店截图由 App 实际渲染样本夸赞。\n\n验证：Python 测试覆盖成功／失败诊断载荷；两项 JavaScript 测试覆盖正文保留、一次性反馈、后台渲染静默、网络异常后恢复。4 次 App Widget 测试覆盖中文及未配置语言回落、正常与失败状态和测试按钮；CLI 包校验、仓库内容检查通过。全部使用模拟 AI 返回，没有读取密钥或请求第三方 API；真实 AI 服务与全屏／Space、多屏未在本轮验证。\n",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/apk-installer": {
+      "active": true,
+      "tree_hash": "bcf63fd9798330756792608b5d5c205ffd8646bd10b9796fff44cc8c7684062f",
+      "source_commit": "7bf0f40c4c10d81620f339eb8d99e8a78ff70a97",
+      "first_published_at": "2026-10-09T09:20:25Z",
+      "release": {
+        "version": "1.0.2",
+        "sha256": "f8a6a653f7537260c71787d31eb9f44faa542210dbe5b9d4af76b0d4618003be",
+        "source_commit": "7bf0f40c4c10d81620f339eb8d99e8a78ff70a97",
+        "merged_at": "2026-11-03T07:52:01Z",
+        "published_at": "2026-11-03T07:52:00Z",
+        "pr": {
+          "number": 60,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/60",
+          "title": "Install APK 1.0.2: native notch selection and confirmation",
+          "body": "Move multi-device selection and debug/test APK confirmation into NotchAny's native notch interface. Device serials identify selections; cancellation, timeout, malformed replies, and unknown IDs cannot continue to installation. Single-device release installation keeps its direct path.\n\nRequires NotchAny 1.0.19. The 600-second action budget covers two 120-second interactions and the existing 240-second ADB timeout. English and Chinese marketplace screenshots now show the actual native picker rendered by 1.0.19 with sample emulator entries.\n\nValidation: six isolated Python tests cover stable IDs, cancellation/timeout without installation, exact boolean confirmation, malformed replies, and ADB target/test flags; CLI package validation passed. No APK was installed during validation. Physical Android devices, full-screen/Space transitions, and multiple monitors were not exercised.\n",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/sign-pdf": {
+      "active": true,
+      "tree_hash": "02352ea0b3d76b5de2ff9b2634bd186e710cf1147ca94c6b26fb7ea576375503",
+      "source_commit": "f35c6ca1cb4513ee2db6d9bb4934472e3cd8a567",
+      "first_published_at": "2026-10-09T09:22:41Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "26a97da0602c2dabe2ffa5ee14789f65cfe94eaee3e7371595bce5b567bf6ffe",
+        "source_commit": "f35c6ca1cb4513ee2db6d9bb4934472e3cd8a567",
+        "merged_at": "2026-10-09T09:22:42Z",
+        "published_at": "2026-10-09T09:22:41Z",
+        "pr": {
+          "number": 38,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/38",
+          "title": "新增 sign-pdf v1.0.0",
+          "body": "Adds a bilingual PDF signing action that preserves the original, creates a localized signature copy, and opens it in macOS Preview for handwritten signing.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/clipboard-to-base64": {
+      "active": true,
+      "tree_hash": "59f19a229f3f2f3a1eea4a606d585b47c4b506f1e18ed7a6dbe9bc23388d572c",
+      "source_commit": "682b8304086b7988db8e68af0726c1912fafac9c",
+      "first_published_at": "2026-10-09T10:12:03Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "e8a7e0d355f6ae8709d1113e00ef07a8849fe890336a546c83f2ea66185dbb4d",
+        "source_commit": "682b8304086b7988db8e68af0726c1912fafac9c",
+        "merged_at": "2026-10-09T10:12:03Z",
+        "published_at": "2026-10-09T10:12:03Z",
+        "pr": {
+          "number": 40,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/40",
+          "title": "Add Clipboard to Base64 v1.0.0",
+          "body": "Add a bilingual one-click action that converts clipboard text to Base64 and copies the encoded result back to the clipboard. Includes English and Simplified Chinese Store metadata and screenshots.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/copy-full-path": {
+      "active": true,
+      "tree_hash": "b05b5a2c38305db7c18c025dc3b9c7dfa10bb705249cc0b3db57007c9f5ff9a6",
+      "source_commit": "60f907e5ad65270eba6ee95f59f260f893c8c5fe",
+      "first_published_at": "2026-10-10T08:48:03Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "8b2666d5bb7ee67f885d2338c49a280c7b296ac0b96d7b880b28befd833cf0fa",
+        "source_commit": "60f907e5ad65270eba6ee95f59f260f893c8c5fe",
+        "merged_at": "2026-10-10T08:48:04Z",
+        "published_at": "2026-10-10T08:48:03Z",
+        "pr": {
+          "number": 42,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/42",
+          "title": "新增 copy-full-path v1.0.0",
+          "body": "Initial release of Copy Full Path. Supports single or multiple files and folders, copies absolute paths to the clipboard, and includes English and Simplified Chinese localization.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/word-pdf-converter": {
+      "active": true,
+      "tree_hash": "beca5166f28030870241bbbded64517239199af13ebd4bfa85e1cc9fc466221f",
+      "source_commit": "87f2c4419a1ba3bcb765c05f7541c00c28db892c",
+      "first_published_at": "2026-10-20T07:24:09Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "86c23b834da1cf9085b6a1c64c5b69720add5c0324a787cd6bf619b4786cae68",
+        "source_commit": "87f2c4419a1ba3bcb765c05f7541c00c28db892c",
+        "merged_at": "2026-10-20T07:24:10Z",
+        "published_at": "2026-10-20T07:24:09Z",
+        "pr": {
+          "number": 46,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/46",
+          "title": "新增 word-pdf-converter v1.0.0",
+          "body": "首次发布 Word ↔ PDF 互转动作。\n\n- 支持 DOC、DOCX、PDF 拖放转换\n- PDF 转 DOCX 保留图表、表格、图片与分页\n- 修复伪 DOC 网页封装文件的转换问题\n- 自动处理同名输出文件\n- 使用 Python 标准库生成 DOCX，无额外 Python 包依赖",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/grand-fireworks": {
+      "active": true,
+      "tree_hash": "7546e7de70e8249dcae350786be9980930c7335c058a9b7013e83214bca8514b",
+      "source_commit": "7b80f848dbbd6e368dd0265d67211fa0a083a2d3",
+      "first_published_at": "2026-10-22T06:54:52Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "b01ce3735b394af6158f284abd7bc5e90f166905193c99ab836fed0551059e43",
+        "source_commit": "7b80f848dbbd6e368dd0265d67211fa0a083a2d3",
+        "merged_at": "2026-10-22T06:54:53Z",
+        "published_at": "2026-10-22T06:54:52Z",
+        "pr": {
+          "number": 48,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/48",
+          "title": "Add Grand Fireworks v1.0.0",
+          "body": "Initial release: adds a one-click fullscreen fireworks show with flowers, butterflies, hearts, stars, geometric patterns, willows, palms, and crackling bursts. Performance and repeat triggering have been optimized.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/menu-bar-mirror": {
+      "active": true,
+      "tree_hash": "b3b85beaa608c4bffb13b56be535ddffc2cd3f57604304cb512bd1c7ce0c8347",
+      "source_commit": "581915241d7304a88dbb2ca07eecf0c15f252b53",
+      "first_published_at": "2026-10-22T08:39:19Z",
+      "release": {
+        "version": "1.0.2",
+        "sha256": "83b038e2c0bbd0484a53e53be69129a28ff88f3553421612a034df4c615159ca",
+        "source_commit": "581915241d7304a88dbb2ca07eecf0c15f252b53",
+        "merged_at": "2026-11-03T08:07:56Z",
+        "published_at": "2026-11-03T08:07:55Z",
+        "pr": {
+          "number": 68,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/68",
+          "title": "Menu Bar Mirror 1.0.2: native feedback and permission explanations",
+          "body": "Replace the widget's custom toasts with native notch alerts for explicit menu-click failures and permission explanations. Background refresh remains silent and keeps errors inline; successful menu opening adds no feedback that could cover the opened menu. Dismissing the explanation stops the permission request. macOS continues to grant all system permissions.\n\nReserve space for the refresh button beside the permission row: the Chinese grant button was partially covered at the default size. English/Chinese screenshots use the actual App widget renderer with a permission fixture. Existing layout and menu-icon reconciliation remain intact. Requires NotchAny 1.0.19.\n\nValidation: three JavaScript tests cover click errors, transport rejection/busy reset, silent refresh/state updates and cancelled explanations. Three App widget tests cover English, Chinese and fallback French, including the grant button hit target. CLI and registry content checks passed. No third-party menu was clicked and no system permission was requested during testing. Real menus, system permission approval and multi-display/Space behavior remain manual checks.\n",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/screenshot-markup-editor": {
+      "active": true,
+      "tree_hash": "8663f39434537d5c0d7ebf2593401bf7b840c513c4e12ac352fca2f70e4ff7e9",
+      "source_commit": "94995b5959af50227f23938b73a99e63ba7081c5",
+      "first_published_at": "2026-10-23T08:49:58Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "3be3fb73dd9aa180fa3c6abe3ff36a42a68de4301f9fd28ed5a8e9282a132aad",
+        "source_commit": "94995b5959af50227f23938b73a99e63ba7081c5",
+        "merged_at": "2026-10-23T08:49:58Z",
+        "published_at": "2026-10-23T08:49:58Z",
+        "pr": {
+          "number": 54,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/54",
+          "title": "Add screenshot-markup-editor v1.0.0",
+          "body": "Initial release of the native screenshot capture and annotation editor with complete English and Simplified Chinese support, contextual tool settings, speech-bubble presets, customizable text backgrounds, and adjustable watermarks.",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/keyboard-mouse-cleaning": {
+      "active": true,
+      "tree_hash": "b0d4703398776954d96fc063ccaa86f552f97c693be5d81c26de013f2d90707f",
+      "source_commit": "9b56805f90be3f60c7be664b6b6475a877bb6703",
+      "first_published_at": "2026-10-26T04:09:36Z",
+      "release": {
+        "version": "1.0.1",
+        "sha256": "7227460c2c5dc91b5807e14923d41ff33715595f759efa954c8f3156b775f754",
+        "source_commit": "9b56805f90be3f60c7be664b6b6475a877bb6703",
+        "merged_at": "2026-11-10T09:44:21Z",
+        "published_at": "2026-11-10T09:44:20Z",
+        "pr": {
+          "number": 74,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/74",
+          "title": "修复键鼠清洁解锁卡住的问题（v1.0.1）",
+          "body": "点击“结束清洁”后，旧版会持续等待系统报告所有按键和鼠标按钮已松开。状态残留时，普通结束和紧急快捷键都可能一直等到 10 分钟倒计时结束。\n\n本次更新将松键等待限制为约 1 秒，等待时可再次点击“立即解锁”直接退出；Control + Option + Command + Esc 与显式解锁请求立即恢复输入。补充独立的 unlock / stop 事件，关闭状态调用不会重新开启清洁。更新中英文操作说明和清洁画面截图。\n\n验证：17 项输入过滤检查、16 项解锁回归检查通过；真实按钮点击、紧急快捷键和 CLI 解锁测试通过，中英文原生界面截图已复核。外接多显示器、Space 切换和全屏应用尚未复验。\n\n",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/android-devices": {
+      "active": true,
+      "tree_hash": "1e07d13c9a0e1263464c0db99e3ca5b886246c79049d63fa632f176be547177f",
+      "source_commit": "5309c7f81ad2ba4255617697fdb723a55f2f2245",
+      "first_published_at": "2026-11-18T07:27:52Z",
+      "release": {
+        "version": "1.2.0",
+        "sha256": "ad0a6587fad1faae7c41bfa13d454594fb5133b0c2a4b095a39064d9edf33664",
+        "source_commit": "5309c7f81ad2ba4255617697fdb723a55f2f2245",
+        "merged_at": "2026-11-20T09:20:39Z",
+        "published_at": "2026-11-20T09:20:39Z",
+        "pr": {
+          "number": 80,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/80",
+          "title": "更新 android-devices v1.2.0：支持 USB 连接的 iPhone / iPad",
+          "body": "Add support for USB-connected iPhone and iPad alongside Android devices.\n\n- iOS devices appear in the same list (name, model, iOS/iPadOS version, battery) via macOS's built-in usbmuxd; no libimobiledevice or extra tools needed. Untrusted devices show a \"tap Trust\" hint\n- iOS detail page: live battery / power / battery health / storage tiles plus chip, cores, RAM, storage, resolution, battery capacity & cycles, charger, OS build, serial and UDID\n- iOS screenshot and screen recording (.mov with device audio) through CoreMediaIO, same as QuickTime. A small Swift helper is compiled once with the Xcode command line tools and asks for camera access under its own name (\"NotchAny iOS Screen\")\n- adb missing or stopped no longer blanks the widget; iOS devices still show, with a start-adb button at the bottom\n- New icon; renamed to \"Android & iOS Devices\"\n- Clipboard sync stays Android-only (iOS has no host-side clipboard access)",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    },
+    "glzlaohuai/json-tool": {
+      "active": true,
+      "tree_hash": "303e64fc003bdb92ab16b8b6aee32a04126c9c842aa557b4a8b15dfaf3727853",
+      "source_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
+      "first_published_at": "2026-11-24T11:29:28Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
+        "source_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
+        "merged_at": "2026-11-24T11:29:29Z",
+        "published_at": "2026-11-24T11:29:28Z",
+        "pr": {
+          "number": 82,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/82",
+          "title": "Add glzlaohuai/json-tool 1.0.0",
+          "body": "Native JSON formatter / tree viewer / editor opened from a tray button. Reads the clipboard, compiles a small AppKit app locally on first use (Swift source embedded in the action script, ad-hoc signed), English + Simplified Chinese.",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -155,6 +655,122 @@
     {
       "id": "b994557d-8798-47a9-8b39-3e03e916c78d",
       "candidate_commit": "5395ad9fab7a0e10fe02ecf9b7f725d191ea1ef8"
+    },
+    {
+      "id": "a5eb4341-5326-4e51-827b-be3f0f834e99",
+      "candidate_commit": "fec7a55632c91af58c9e589bfcfc1c2d3073c08c"
+    },
+    {
+      "id": "ebc211e2-d1aa-4d6f-bbc0-0fd3c97c8904",
+      "candidate_commit": "4eb69643e56eb2646fadcc577e3fc202194fe552"
+    },
+    {
+      "id": "c5efdd43-a713-45b4-ab40-9007af035156",
+      "candidate_commit": "804abb103a2fb24db0ae1d6d9c548d3dbc3b7d5b"
+    },
+    {
+      "id": "c038e46c-6587-44c4-ac13-6d880f479000",
+      "candidate_commit": "90e0c7e7bc9779c5d5226f40584389ec34fbf3c8"
+    },
+    {
+      "id": "88bfa157-d10c-44f5-9b51-4def882555c3",
+      "candidate_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03"
+    },
+    {
+      "id": "e4629fc0-df8a-42dc-96f2-75f95db09187",
+      "candidate_commit": "35477f4ddf4e41834251ef146b814f222a2f260c"
+    },
+    {
+      "id": "4570490b-4800-4a10-8c68-367cc71910a6",
+      "candidate_commit": "f3afb4566588d2f3816aa0a7c25a2313498d8fac"
+    },
+    {
+      "id": "09490c58-c57d-46d0-9701-9323e0c4d05f",
+      "candidate_commit": "f35c6ca1cb4513ee2db6d9bb4934472e3cd8a567"
+    },
+    {
+      "id": "cd4a4ae9-a221-4e3e-81e8-60fd0cbe742c",
+      "candidate_commit": "682b8304086b7988db8e68af0726c1912fafac9c"
+    },
+    {
+      "id": "239725b9-4143-4c65-bb98-2ecb8eef10e4",
+      "candidate_commit": "60f907e5ad65270eba6ee95f59f260f893c8c5fe"
+    },
+    {
+      "id": "b7e2210e-bb15-4e37-8d9d-d489a39e5a19",
+      "candidate_commit": "df8a31f8f70b4cfe3d2d3222dfa7a140d0b0b837"
+    },
+    {
+      "id": "e0e0a265-cc6d-40fc-b817-52517703fdb1",
+      "candidate_commit": "87f2c4419a1ba3bcb765c05f7541c00c28db892c"
+    },
+    {
+      "id": "4705c85f-9172-4ce7-83e3-d0e23b9eb101",
+      "candidate_commit": "7b80f848dbbd6e368dd0265d67211fa0a083a2d3"
+    },
+    {
+      "id": "0757f89f-145b-48ce-8187-a153eb1b1b14",
+      "candidate_commit": "b4b44d3b11a4f0d8039612d19130600e375c087a"
+    },
+    {
+      "id": "903983fd-d60f-4fe7-9660-2124686a80c2",
+      "candidate_commit": "027fb5b41d5e1e17f600a9b979a3a55e3d389c5f"
+    },
+    {
+      "id": "931b391a-1236-46ad-833f-0a93968aad10",
+      "candidate_commit": "94995b5959af50227f23938b73a99e63ba7081c5"
+    },
+    {
+      "id": "121a51fb-66e4-41f4-9fc3-21b817b56061",
+      "candidate_commit": "48373dfcfcefe423db5bb52c1897fe0dc253dc79"
+    },
+    {
+      "id": "a582f4c2-2889-4829-99b2-7af8b7755c39",
+      "candidate_commit": "7bf0f40c4c10d81620f339eb8d99e8a78ff70a97"
+    },
+    {
+      "id": "f518a4ba-41cd-4432-81fb-bda266ef6a64",
+      "candidate_commit": "ed5530b09e074efe53e2887925c2bfd43c6c1088"
+    },
+    {
+      "id": "133b5316-236c-4547-b8ff-827b4911b6e8",
+      "candidate_commit": "7b9018ea41bcae00873f5ed4ef3ea0cbde7e48ce"
+    },
+    {
+      "id": "366adf31-c63d-40d8-8f8c-608ccc04b78c",
+      "candidate_commit": "747479c52cba3c20d7547a389b6865bf0a650d58"
+    },
+    {
+      "id": "6459ce29-9ff2-4502-9d12-92997ca4ba1f",
+      "candidate_commit": "581915241d7304a88dbb2ca07eecf0c15f252b53"
+    },
+    {
+      "id": "593a70dc-c05b-4c41-8ca2-e0340418873b",
+      "candidate_commit": "3a170cc362246fa653a96760bfd4a41f14617a6a"
+    },
+    {
+      "id": "6ffda95d-bd28-4703-bab2-96f0cc061d75",
+      "candidate_commit": "2e6360b08194408c414e47c54f6329d1d476490b"
+    },
+    {
+      "id": "cfef03ce-6251-4b30-adb4-201923714890",
+      "candidate_commit": "9b56805f90be3f60c7be664b6b6475a877bb6703"
+    },
+    {
+      "id": "72bb62b4-d186-44e3-805d-bac77a4b680e",
+      "candidate_commit": "a6dc954e36e0b540f8da4108625327d60195048f"
+    },
+    {
+      "id": "e420c2ec-7dd8-47aa-8926-41f9861f05dc",
+      "candidate_commit": "30ace3faf7ee387286b48ebc652f4fb194c5febb"
+    },
+    {
+      "id": "e1f5f97b-2d78-4330-a8c5-b07746359035",
+      "candidate_commit": "5309c7f81ad2ba4255617697fdb723a55f2f2245"
+    },
+    {
+      "id": "d11b0f99-e263-42e5-9af0-953ef56daa6c",
+      "candidate_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6"
     }
   ]
 }
