@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { github, pages, pullRequest } from "./github-pr.mjs";
 import { git, hash, verifyPublishedIndex } from "./publication-lib.mjs";
 import { verifyBatch } from "./publication-batch.mjs";
+import { verifyIndexSignatureFile } from "./index-signature.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { REGISTRY_REPOSITORY } from "./registry-repo.mjs";
 
@@ -34,14 +35,22 @@ try {
     artifacts[path] = contents === null ? null : hash(contents);
   }
   const batch = verifyBatch(document, process.env.MARKET_INTERNAL_HMAC_SECRET, artifacts);
+  // 「仅签名」批次：没有包要授权，产物只能是 v2 签名本身；其余校验（索引一致、签名由 CI 密钥签出）照常。
+  const signatureOnly = batch.signature_only === true;
+  if (signatureOnly && (batch.requests.length || JSON.stringify(Object.keys(artifacts)) !== JSON.stringify(["index/v2/index.json.sig"]))) {
+    throw new Error("Signature-only publication may only carry index/v2/index.json.sig");
+  }
   for (const version of [1, 2]) verifyPublishedIndex(JSON.parse(readFileSync(join(candidate, `index/v${version}/index.json`))), candidate);
+  // 镜像分发只认这份签名；缺失或不是 CI 自己的密钥签出就不得合入。
+  verifyIndexSignatureFile(join(candidate, "index/v2/index.json"));
   const requests = [];
   for (const original of batch.requests) {
     const current = await pullRequest(original.pr_number);
     if (!current.pr.merged_at || current.pr.head.sha !== original.head_sha || current.evaluation.package_id !== original.package_id) throw new Error("Source PR changed");
     requests.push({ ...current.evaluation, operation: original.operation });
   }
-  const authorize = () => signedMarketPost("/internal/market/publication-validate", { decision_id: batch.decision_id, requests });
+  const authorize = signatureOnly ? async () => {}
+    : () => signedMarketPost("/internal/market/publication-validate", { decision_id: batch.decision_id, requests });
   await authorize();
   const freshPR = await github(`/pulls/${number}`);
   if (freshPR.head.sha !== head || freshPR.base.sha !== main) throw new Error("Publication PR changed");
@@ -56,9 +65,11 @@ try {
     await authorize();
     const merged = await github(`/pulls/${number}/merge`, { method: "PUT", body: JSON.stringify({ sha: head, merge_method: "squash" }) });
     if (!merged.merged) throw new Error("GitHub refused publication merge");
-    await signedMarketPost("/internal/market/publication-complete", { decision_id: batch.decision_id, public_commit: merged.sha });
-    await github("/actions/workflows/reconcile-market.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
-    await dispatchSiteDeploy();
+    if (!signatureOnly) {
+      await signedMarketPost("/internal/market/publication-complete", { decision_id: batch.decision_id, public_commit: merged.sha });
+      await github("/actions/workflows/reconcile-market.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
+      await dispatchSiteDeploy();
+    }
     console.log(`Published ${merged.sha}`);
   }
 } catch (error) {

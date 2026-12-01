@@ -3,18 +3,24 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, mkdtempSync
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import { git, tree, treeHash, hash, writeTree, readState, pendingPackages } from "./publication-lib.mjs";
 import { pages, pullRequest } from "./github-pr.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { snapshotGitHubUser, versionContributors } from "./history-lib.mjs";
 import { sealBatch, artifactChanges } from "./publication-batch.mjs";
+import { verifyIndexSignatureFile, writeIndexSignature } from "./index-signature.mjs";
 
 const commit = git("rev-parse","HEAD").toString().trim();
 const state = readState();
 const ids = new Set(git("ls-tree","-r","--name-only",commit,"--","packages").toString().split("\n").filter(Boolean).map(p => p.split("/").slice(1,3).join("/")));
 const trees = Object.fromEntries([...ids].map(id => [id,tree(commit,`packages/${id}`)]));
 const pending = pendingPackages(trees,state);
-if (!pending.length) { console.log("No unpublished changes"); process.exit(0); }
+// 没有待发布的包时，只要线上 v2 签名缺失或已失效（首次启用签名、密钥轮换），就走「仅签名」发布：
+// 快照、索引、历史全部不变，批次只带 index.json.sig，不经 Market 授权（没有包要授权），合入前仍验签。
+const signatureOnly = !pending.length;
+if (signatureOnly && (!process.env.MARKET_INDEX_SIGNING_KEY || indexSignatureCurrent())) { console.log("No unpublished changes"); process.exit(0); }
+if (signatureOnly) console.log("Index signature missing or stale; publishing signature only");
 const snapshots = [];
 for (const id of pending) {
   const changedCommit = git("log","-1","--format=%H",commit,"--",`packages/${id}`).toString().trim();
@@ -69,23 +75,42 @@ try {
     fresh.evaluation.operation = old.evaluation.operation;
     requests.push(fresh.evaluation);
   }
-  const prepared = await signedMarketPost("/internal/market/publication-prepare", { candidate_commit: commit, requests });
-  prepared.decisions.forEach((decision,i) => {
-    if (state.packages[requests[i].package_id].active) state.packages[requests[i].package_id].release.approved_by = decision.approved_by;
-  });
-  state.decisions.push({ id: prepared.decision_id, candidate_commit: commit });
+  let decisionID;
+  if (signatureOnly) {
+    decisionID = crypto.randomUUID();
+  } else {
+    const prepared = await signedMarketPost("/internal/market/publication-prepare", { candidate_commit: commit, requests });
+    prepared.decisions.forEach((decision,i) => {
+      if (state.packages[requests[i].package_id].active) state.packages[requests[i].package_id].release.approved_by = decision.approved_by;
+    });
+    state.decisions.push({ id: prepared.decision_id, candidate_commit: commit });
+    decisionID = prepared.decision_id;
+  }
   mkdirSync(join(staging,"published"),{ recursive: true });
   writeFileSync(join(staging,"published/state.json"),JSON.stringify(state,null,2)+"\n");
   // 仅修改本地生成目录；workflow 以一次提交公开，推送竞争直接失败。
   rmSync("published", { recursive: true });
   execFileSync("cp",["-R",join(staging,"published"),"published"]);
-  execFileSync(process.execPath,[resolve("scripts/build-index.mjs")],{ stdio: "inherit" });
-  execFileSync(process.execPath,[resolve("scripts/build-history.mjs")],{ stdio: "inherit" });
-  const batch = sealBatch({ schema: 1, candidate_commit: commit, decision_id: prepared.decision_id,
-    requests, artifacts: artifactChanges(commit) }, process.env.MARKET_INTERNAL_HMAC_SECRET);
+  if (signatureOnly) {
+    // 不重建索引：generated_at 取 HEAD 时间，重建会连带改动 v1/v2；只给线上这份 v2 补签名。
+    writeIndexSignature(resolve("index/v2/index.json"));
+  } else {
+    execFileSync(process.execPath,[resolve("scripts/build-index.mjs")],{ stdio: "inherit" });
+    execFileSync(process.execPath,[resolve("scripts/build-history.mjs")],{ stdio: "inherit" });
+  }
+  const artifacts = artifactChanges(commit);
+  if (signatureOnly && JSON.stringify(Object.keys(artifacts)) !== JSON.stringify(["index/v2/index.json.sig"])) {
+    throw new Error(`Signature-only publication must not change other artifacts: ${Object.keys(artifacts).join(", ")}`);
+  }
+  const batch = sealBatch({ schema: 1, candidate_commit: commit, decision_id: decisionID, ...(signatureOnly && { signature_only: true }),
+    requests, artifacts }, process.env.MARKET_INTERNAL_HMAC_SECRET);
   mkdirSync("publication", { recursive: true });
   writeFileSync("publication/last-batch.json", JSON.stringify(batch, null, 2) + "\n");
 } finally { rmSync(staging,{ recursive: true, force: true }); }
+
+function indexSignatureCurrent() {
+  try { verifyIndexSignatureFile("index/v2/index.json"); return true; } catch { return false; }
+}
 
 function compareVersion(a,b) {
   for (let i=0;i<3;i++) { const diff = BigInt(a.split(".")[i])-BigInt(b.split(".")[i]); if (diff) return diff > 0n ? 1 : -1; }

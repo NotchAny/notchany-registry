@@ -32,4 +32,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           MARKET_API_BASE: ${{ vars.MARKET_API_BASE }}
           MARKET_INTERNAL_HMAC_SECRET: ${{ secrets.MARKET_INTERNAL_HMAC_SECRET }}
+          MARKET_INDEX_SIGNING_KEY: ${{ secrets.MARKET_INDEX_SIGNING_KEY }}
+          MARKET_INDEX_SIGNING_KEY_ID: ${{ vars.MARKET_INDEX_SIGNING_KEY_ID }}
           SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}

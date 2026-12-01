@@ -38,6 +38,9 @@ jobs:
           GITHUB_ACTOR_ID: ${{ github.actor_id }}
           MARKET_API_BASE: ${{ vars.MARKET_API_BASE }}
           MARKET_INTERNAL_HMAC_SECRET: ${{ secrets.MARKET_INTERNAL_HMAC_SECRET }}
+          MARKET_INDEX_SIGNING_KEY: ${{ secrets.MARKET_INDEX_SIGNING_KEY }}
+          MARKET_INDEX_SIGNING_KEY_ID: ${{ vars.MARKET_INDEX_SIGNING_KEY_ID }}
+          MARKET_INDEX_SIGNING_REQUIRED: "1"
 
       - name: 创建受控发布 PR 并调度合入前检查
         run: node scripts/open-publication-pr.mjs

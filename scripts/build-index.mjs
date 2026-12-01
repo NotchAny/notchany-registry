@@ -20,6 +20,7 @@ import {
 import { join } from "node:path";
 import process from "node:process";
 import { verifyPublished } from "./publication-lib.mjs";
+import { writeIndexSignature } from "./index-signature.mjs";
 
 const ROOT = process.cwd();
 const PACKAGES_DIR = join(ROOT, "published");
@@ -176,4 +177,6 @@ mkdirSync(join(ROOT, "index", "v1"), { recursive: true });
 mkdirSync(join(ROOT, "index", "v2"), { recursive: true });
 writeFileSync(V1_INDEX_PATH, JSON.stringify(index, null, 2) + "\n");
 writeFileSync(V2_INDEX_PATH, JSON.stringify(v2Index, null, 2) + "\n");
-console.log(`已生成 index/v1 与 index/v2（${entries.length} 个包，generated_at=${index.generated_at}）`);
+// v2 签名随索引一起入库：App 经镜像读索引时验签，经 raw 读时仍以 git 为真源。
+const signed = writeIndexSignature(V2_INDEX_PATH);
+console.log(`已生成 index/v1 与 index/v2（${entries.length} 个包，generated_at=${index.generated_at}，${signed ? "已签名" : "未签名"}）`);

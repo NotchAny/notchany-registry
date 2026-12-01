@@ -168,6 +168,7 @@ npm run reconcile:market
 | `publication/` | 签名发布清单（首次发布后生成） |
 | `index/v1/index.json` | 静态索引（CI 生成，勿手改） |
 | `index/v2/index.json` | 带 `history_path` 的静态索引（CI 生成，勿手改） |
+| `index/v2/index.json.sig` | v2 索引的 Ed25519 签名（CI 生成）；App 经 `market.notchany.com` 镜像读索引时验签 |
 | `history/v1/` | 每包只读版本历史与贡献者快照（CI 生成，勿手改） |
 | `schema/manifest.schema.json` | manifest 的 JSON Schema（draft-07） |
 | `scripts/check-pr.mjs` | PR / 本地校验脚本（Node ≥18，零依赖） |
