@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, cpSync, writeFileSync, readFileSync, rmSync, ex
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
+import { generateKeyPairSync } from "node:crypto";
 import { hash, treeHash } from "../scripts/publication-lib.mjs";
 import { REGISTRY_REPOSITORY } from "../scripts/registry-repo.mjs";
 
@@ -70,11 +71,13 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
       if(path.endsWith("/pulls/42/commits")) return Response.json([{author:profile}]);
       if(path.endsWith("/pulls/42")) return Response.json(pr(42));
       if(path.endsWith("/pulls/99")) return Response.json(pr(99));
+      if(path.endsWith("/pulls/100")) return Response.json(pr(100));
       throw Error("Unexpected request "+path);
     };
   `);
   const env = { ...process.env, NODE_OPTIONS: `--import=${preload}`, MARKET_API_BASE: "https://market.test", MARKET_INTERNAL_HMAC_SECRET: "drill-secret",
-    GITHUB_TOKEN: "drill-token", DRILL_STATE: statePath, DRILL_LOG: logPath, PR_NUMBER: "99", MERGE_PUBLICATION: "1" };
+    GITHUB_TOKEN: "drill-token", DRILL_STATE: statePath, DRILL_LOG: logPath, PR_NUMBER: "99", MERGE_PUBLICATION: "1",
+    MARKET_INDEX_SIGNING_KEY: generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" }), MARKET_INDEX_SIGNING_KEY_ID: "market-index-drill" };
   const run = file => spawnSync(process.execPath, [`scripts/${file}`], { cwd: repo, env, encoding: "utf8" });
   assert.notEqual(run("publish-approved.mjs").status, 0);
   assert.equal(readFileSync(join(repo, "index/v1/index.json"), "utf8"), oldIndex);
@@ -105,4 +108,33 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
   const index = JSON.parse(readFileSync(join(repo, "index/v1/index.json")));
   assert.equal(index.packages[0].version, "1.1.0");
   assert.equal(index.packages[0].path, "published/alice/example/package.notchany.json");
+  // 发布快照必须带上 v2 签名，否则镜像分发会整体退回 raw。
+  assert.ok(existsSync(join(repo, "index/v2/index.json.sig")));
+
+  // 仅签名发布：签名有效时无事可做；签名缺失时只带 .sig 发一批，不经 Market 授权，合入后不调度对账与官网。
+  git("switch", "main"); git("merge", "--ff-only", "codex/publish-drill"); git("push", "origin", "main");
+  assert.match(run("publish-approved.mjs").stdout, /No unpublished changes/);
+  rmSync(join(repo, "index/v2/index.json.sig"));
+  git("add", "."); git("commit", "-m", "drop signature"); git("push", "origin", "main");
+  state.candidate = git("rev-parse", "HEAD"); save();
+  const internalCalls = () => readFileSync(logPath, "utf8").trim().split("\n").map(JSON.parse).filter(entry => entry.path.startsWith("/internal/")).length;
+  const internalBefore = internalCalls();
+  const signatureOnly = run("publish-approved.mjs");
+  assert.equal(signatureOnly.status, 0, signatureOnly.stderr);
+  assert.match(signatureOnly.stdout, /publishing signature only/);
+  const batch = JSON.parse(readFileSync(join(repo, "publication/last-batch.json"))).payload;
+  assert.equal(batch.signature_only, true);
+  assert.deepEqual(batch.requests, []);
+  assert.deepEqual(Object.keys(batch.artifacts), ["index/v2/index.json.sig"]);
+  assert.equal(internalCalls(), internalBefore);
+  git("switch", "-c", "codex/publish-signature"); git("add", "."); git("commit", "-m", "generated signature");
+  state.head = git("rev-parse", "HEAD"); save();
+  git("push", "origin", `${state.head}:refs/pull/100/head`);
+  const validated = spawnSync(process.execPath, ["scripts/validate-publication.mjs"], { cwd: repo, env: { ...env, PR_NUMBER: "100" }, encoding: "utf8" });
+  assert.equal(validated.status, 0, validated.stderr);
+  assert.equal(internalCalls(), internalBefore);
+  const tail = readFileSync(logPath, "utf8").trim().split("\n").map(JSON.parse);
+  assert.equal(tail.filter(entry => entry.path.endsWith("/pulls/100/merge")).length, 1);
+  assert.equal(tail.filter(entry => entry.path.includes("/notchany-site/")).length, 1);
+  assert.equal(tail.filter(entry => entry.path.endsWith("/reconcile-market.yml/dispatches")).length, 1);
 });

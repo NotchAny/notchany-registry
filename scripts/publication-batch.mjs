@@ -18,7 +18,7 @@ export function verifyBatch(document, secret, artifacts) {
   const expected = sealBatch(payload, secret).signature;
   if (!timingSafeEqual(Buffer.from(expected, "hex"), Buffer.from(document.signature, "hex"))) throw new Error("Release signature mismatch");
   for (const [path, digest] of Object.entries(artifacts)) {
-    if (!/^(published\/|index\/v[12]\/index.json$|history\/v1\/)/.test(path) || path.split("/").some(part => !part || part === "." || part === "..")
+    if (!/^(published\/|index\/v[12]\/index.json$|index\/v2\/index.json.sig$|history\/v1\/)/.test(path) || path.split("/").some(part => !part || part === "." || part === "..")
       || (digest !== null && !/^[a-f0-9]{64}$/.test(digest))) throw new Error("Unapproved release path");
   }
   if (JSON.stringify(canonical(artifacts)) !== JSON.stringify(canonical(payload.artifacts))) throw new Error("Release artifact inventory or hash mismatch");
