@@ -1,13 +1,29 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "b2fabfaaa2123f2f48081f18769477cd022b3ed6",
-    "decision_id": "f318a1e5-bd5e-4f29-8267-718224d7ba37",
-    "signature_only": true,
-    "requests": [],
+    "candidate_commit": "2f28924ce6b3a5f3fb43c22d93f2b1aff70c5546",
+    "decision_id": "6446aeeb-cf98-43e3-abe5-2ba4e6331aaf",
+    "requests": [
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 86,
+        "head_sha": "07be4ff12c4b2ed143f204fb391259fafaa880b8",
+        "base_sha": "e3b258c43912c75abd10d8b9e377279d4e0a0d3d",
+        "package_id": "glzlaohuai/json-tool",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      }
+    ],
     "artifacts": {
-      "index/v2/index.json.sig": "8a5a307faea93c5b1e704506ebe67540cd0c7589413eab0f40bfe3906276e56b"
+      "history/v1/glzlaohuai/json-tool.json": "f25dc111663d267b56b7665a313bb2539d98cfccfc2f4bf626d025253fda8643",
+      "index/v1/index.json": "985e8b1d30a826836436365126eb6c847c9200929a4fe5e17eb5de1f456e48b7",
+      "index/v2/index.json": "1fa2f4c7716907b0053a511390e72d7b646ddec7279df2e048390fb61490e28d",
+      "index/v2/index.json.sig": "1efa03672bcdf7f8c41bd53d6ebb3618ee85375537ceadfda3c1a542d2b34d81",
+      "published/glzlaohuai/json-tool/manifest.json": "5cf12e1e064aba7884b26e89ab1aacf1ede03e33a8c45799f698cc59eefaf845",
+      "published/glzlaohuai/json-tool/package.notchany.json": "f64c60c2541081e694e704dfc7d3d834788bc72eba56fb68de2c062e554141e2",
+      "published/state.json": "40e1ac08755250b4c35ad5489b68e851741fe59c0a1e56845a08141c72a70598"
     }
   },
-  "signature": "5f0bdc1320e41702f7579856736b5a9e7be945b952a9cd7fb7b276920e8c03ce"
+  "signature": "52d2d1e250796fea9c6b63e21774775dc3a11a9189e39787760220a2c462eeb9"
 }

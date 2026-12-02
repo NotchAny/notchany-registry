@@ -604,20 +604,20 @@
     },
     "glzlaohuai/json-tool": {
       "active": true,
-      "tree_hash": "303e64fc003bdb92ab16b8b6aee32a04126c9c842aa557b4a8b15dfaf3727853",
-      "source_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
+      "tree_hash": "3e6a4c29f55e89b6b6cd0e4aa62f6dd0b83e2173c347e9e2bc551b58c5e84b18",
+      "source_commit": "2f28924ce6b3a5f3fb43c22d93f2b1aff70c5546",
       "first_published_at": "2026-11-24T11:29:28Z",
       "release": {
-        "version": "1.0.0",
-        "sha256": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
-        "source_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6",
-        "merged_at": "2026-11-24T11:29:29Z",
-        "published_at": "2026-11-24T11:29:28Z",
+        "version": "1.0.1",
+        "sha256": "f64c60c2541081e694e704dfc7d3d834788bc72eba56fb68de2c062e554141e2",
+        "source_commit": "2f28924ce6b3a5f3fb43c22d93f2b1aff70c5546",
+        "merged_at": "2026-12-02T03:48:59Z",
+        "published_at": "2026-12-02T03:48:58Z",
         "pr": {
-          "number": 82,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/82",
-          "title": "Add glzlaohuai/json-tool 1.0.0",
-          "body": "Native JSON formatter / tree viewer / editor opened from a tray button. Reads the clipboard, compiles a small AppKit app locally on first use (Swift source embedded in the action script, ad-hoc signed), English + Simplified Chinese.",
+          "number": 86,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/86",
+          "title": "Update glzlaohuai/json-tool to 1.0.1: add tree copy context menu",
+          "body": "Right-clicking a JSON tree row now opens a native menu with Copy Key and Copy Value, in English or Simplified Chinese. The menu targets the clicked node; array keys copy their index, the root has Copy Key disabled, and blank space has no menu. String values copy their original text, while containers copy complete formatted JSON.\n\nValidation: compiled with swiftc, ran the existing parser self-test, and verified the native context menu, both actions, the root disabled state, and clipboard output on macOS.",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -771,6 +771,10 @@
     {
       "id": "d11b0f99-e263-42e5-9af0-953ef56daa6c",
       "candidate_commit": "7edce4e88472cb8e9238b1c6af391b51b5bd23e6"
+    },
+    {
+      "id": "6446aeeb-cf98-43e3-abe5-2ba4e6331aaf",
+      "candidate_commit": "2f28924ce6b3a5f3fb43c22d93f2b1aff70c5546"
     }
   ]
 }
