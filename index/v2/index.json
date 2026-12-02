@@ -1,6 +1,6 @@
 {
   "index_schema": 2,
-  "generated_at": "2026-11-24T11:29:28Z",
+  "generated_at": "2026-12-02T03:48:58Z",
   "packages": [
     {
       "names": {
@@ -432,7 +432,7 @@
         "zh-Hans": "托盘按钮，点击后把剪贴板里的 JSON 载入一个原生 macOS 窗口（AppKit，首次点击时本机编译一次）。左侧编辑器带行号、语法着色和实时校验，出错时精确指出行列；右侧树形视图可逐层折叠，双击复制值，选中行显示 JSON 路径。工具栏：读取剪贴板、格式化、压缩、缩进 2/4/Tab、键名排序、复制全部、清空。容错解析：自动提取日志中夹带的 JSON、去掉多余尾逗号、解开转义过的 JSON 字符串；保留原始键顺序，大整数与小数不丢精度。跟随系统深浅色，界面语言随 NotchAny 设置切换中英文。一次性编译需要 Xcode Command Line Tools。"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "json",
         "formatter",
@@ -449,8 +449,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 2,
-      "sha256": "c3a27df6f9599e13accfd5e4931892977524a12305db13e88f65396b4b77dcd9",
-      "size_bytes": 63062,
+      "sha256": "f64c60c2541081e694e704dfc7d3d834788bc72eba56fb68de2c062e554141e2",
+      "size_bytes": 64821,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -464,7 +464,7 @@
         ]
       },
       "published_at": "2026-11-24T11:29:28Z",
-      "updated_at": "2026-11-24T11:29:28Z",
+      "updated_at": "2026-12-02T03:48:58Z",
       "history_path": "history/v1/glzlaohuai/json-tool.json"
     },
     {
