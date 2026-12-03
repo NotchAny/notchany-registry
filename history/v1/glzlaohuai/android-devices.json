@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/android-devices",
   "releases": [
     {
+      "version": "1.2.1",
+      "sha256": "9a7fcb9a7d10408617a969582076d4e1ff9a8e59bd2e0b042df2c3877fdd7903",
+      "source_commit": "48bd80616967b243f2cd31ce9d99ca4fce2ed98d",
+      "merged_at": "2026-12-03T18:17:46Z",
+      "published_at": "2026-12-03T18:17:46Z",
+      "pr": {
+        "number": 88,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/88",
+        "title": "更新 android-devices v1.2.1：设备详情页与品牌 Logo",
+        "body": "Refresh the device details panel with Overview, Hardware, Battery and System tabs, readable specification rows and compact layouts for the existing tray sizes.\n\n- Add 47 embedded brand and chipset marks covering 35 Android device brands, including a dedicated Snapdragon mark.\n- Read ro.product.brand alongside the manufacturer and model so iQOO, Redmi, POCO and realme can show their own logos even when the model is an internal code.\n- Show chipset vendors, retain hardware identifiers and preserve the existing screenshot, recording, clipboard and copy actions.\n- Keep English and Simplified Chinese text and preserve existing user settings.\n\nValidation: native widget preview checks passed for seven Android sample scenarios, the connected iPhone, English/Chinese text and locale fallback. Reviewed all 47 logos and checked narrow layouts, tab navigation, JavaScript syntax, Python syntax and the Android brand/battery probe. The contribution sandbox test also passed without console or runtime errors.\n\nAndroid screenshots use demonstration data. Published screenshots contain no personal names, serial numbers, UDIDs or network addresses.\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.2.0",
       "sha256": "ad0a6587fad1faae7c41bfa13d454594fb5133b0c2a4b095a39064d9edf33664",
       "source_commit": "5309c7f81ad2ba4255617697fdb723a55f2f2245",
