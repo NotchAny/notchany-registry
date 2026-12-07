@@ -1,0 +1,39 @@
+{
+  "history_schema": 1,
+  "package_id": "glzlaohuai/pdf-editor",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "sha256": "cce3a0b89b8fa3b983f90b3c83a35ea0e2c655034b12f4efa300256c7890a50e",
+      "source_commit": "a11a919b8a64f89928d87ce610488d4e86a9adea",
+      "merged_at": "2026-12-07T03:19:26Z",
+      "published_at": "2026-12-07T03:19:25Z",
+      "pr": {
+        "number": 90,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/90",
+        "title": "新增 pdf-editor v1.0.0",
+        "body": "Initial release of a native PDF content editor: click text to edit it in place, add text, erase areas and insert images, then save a copy with the replaced content removed from the file. English and Simplified Chinese.",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    }
+  ],
+  "contributors": [
+    {
+      "github_user_id": "2596885",
+      "login": "glzlaohuai",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+    }
+  ]
+}

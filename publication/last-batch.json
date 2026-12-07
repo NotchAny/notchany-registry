@@ -1,36 +1,35 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "48bd80616967b243f2cd31ce9d99ca4fce2ed98d",
-    "decision_id": "d8a291df-dc18-4a2d-9a34-67d580a6f2ad",
+    "candidate_commit": "a11a919b8a64f89928d87ce610488d4e86a9adea",
+    "decision_id": "8e8f2309-0a2e-4780-b35e-4388c9789683",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 88,
-        "head_sha": "2e3c7c4aab2c2a77506c1cc9a604a5e67fea6333",
-        "base_sha": "e830514e2cc26dd46ab20b780d131f2ebc80c10c",
-        "package_id": "glzlaohuai/android-devices",
-        "operation": "update",
+        "pr_number": 90,
+        "head_sha": "6f008bc452435951304822e893fd4db1eaa992d5",
+        "base_sha": "422cd4cd31a1b61cfdddae691e749d4956ada0a0",
+        "package_id": "glzlaohuai/pdf-editor",
+        "operation": "create",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/android-devices.json": "8ed50f9c87327eb30befb14c72f828d4c612815f2d04d4be8900dd448c78f699",
-      "index/v1/index.json": "a2d6fb5969dd1e906aab22b34d5966275848886f6b51ad565c9429ad09803252",
-      "index/v2/index.json": "605029c5b4215b30488a55649cd933ec85e95a98387accb09bc2032ce902750d",
-      "index/v2/index.json.sig": "ddc171d1172e8c6dc7050e6a0a144505bc619647310a6acb7e722ced35a3cb4d",
-      "published/glzlaohuai/android-devices/manifest.json": "b9297da23a913675e5cbf6030d756f8abb4a837d8cb28b4b9bb0f6f3236493cf",
-      "published/glzlaohuai/android-devices/package.notchany.json": "9a7fcb9a7d10408617a969582076d4e1ff9a8e59bd2e0b042df2c3877fdd7903",
-      "published/glzlaohuai/android-devices/screenshots/1.png": "dd74bdd59a9e2f9bf197168060a6cb1f4d2677ef8cc8c1e1c410f027fbb5a898",
-      "published/glzlaohuai/android-devices/screenshots/2.png": "5b9892f9dbae40c9be0b49b77a6448f6a3fd094a0d63414c1f95e3ef2ce64295",
-      "published/glzlaohuai/android-devices/screenshots/3.png": "9055a4cee39bf1cebf4fbf254a0afd1b602a0459c317ac9cff6129de49480f3b",
-      "published/glzlaohuai/android-devices/screenshots/4.png": "b94a5fc4e656da74d790d9b41819ba57a9742987f45dcd085d92a7fc7bd3abdd",
-      "published/glzlaohuai/android-devices/screenshots/zh-Hans/1.png": "26974abd2564aae2f479adde2c9b06ad32e9b2a5eec49cca68abf366597958d3",
-      "published/glzlaohuai/android-devices/screenshots/zh-Hans/2.png": "939c55ac6cde905e475500f358d46cb92074a2b0f905dea872b552f437500a36",
-      "published/glzlaohuai/android-devices/screenshots/zh-Hans/3.png": "a62ac8c2142b723fd15303969c0c1c4a9a6b08dbdea39b00d1eaa66563029b3a",
-      "published/state.json": "f39d10b0dee91b9358c6d0f309588cf34872696dfad9638e3253d2fe71430594"
+      "history/v1/glzlaohuai/pdf-editor.json": "b6839a10ee565f9b168886252f8eab204a2f8653f8845c81126aeff2935b7452",
+      "index/v1/index.json": "a6766fd0937c970b163717d05681fe0661612c26b868689d3f179ee28d72d0a4",
+      "index/v2/index.json": "b4f0eee24a69197b414d2f6fcda80fcac0aa4149e5a5322daf7c535f99712575",
+      "index/v2/index.json.sig": "59b9b3ae6c139d181317504437b56fbb1beef1ecced009115ecf546706a08511",
+      "published/glzlaohuai/pdf-editor/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
+      "published/glzlaohuai/pdf-editor/icon.png": "c2fd79354da550ab3fd7e95b156b577e088fef057be999ddafbe9759ed8463a5",
+      "published/glzlaohuai/pdf-editor/manifest.json": "c73ee6b5339eb27473a912465d5fa05064ee78d3cabf9922e7b79e459dc138b0",
+      "published/glzlaohuai/pdf-editor/package.notchany.json": "cce3a0b89b8fa3b983f90b3c83a35ea0e2c655034b12f4efa300256c7890a50e",
+      "published/glzlaohuai/pdf-editor/screenshots/1.png": "1898a7800badce5eeaabbc35194cbabae7e9550f4fa09af04acf1b20981efba0",
+      "published/glzlaohuai/pdf-editor/screenshots/2.png": "545435a9e8845b93bd9a9db1f9fe8fe86f8b0f3087550e818399445b3c07cca7",
+      "published/glzlaohuai/pdf-editor/screenshots/zh-Hans/1.png": "9e9745e1cd18d2c406a242288da6c13cee153b5d27fca01cd8f3c0f04fc52b62",
+      "published/glzlaohuai/pdf-editor/screenshots/zh-Hans/2.png": "fa2ed1a32c8cdaddb0fc320d72ade1e0ea1ea4b0c499abac315da6fbf1cb7047",
+      "published/state.json": "8d813c3a2c5a3bb7700478b48a48b6bc6a4fe6a0263748b27e7cfee98fe16694"
     }
   },
-  "signature": "9dee422e9f860ed12960825634127c32db613f1b666075dd5f6d9aa69074c34f"
+  "signature": "01085889db4595f7c9171db5f950dc276943dd23d1828c5005f07dbd543da13d"
 }

@@ -1,6 +1,6 @@
 {
   "index_schema": 2,
-  "generated_at": "2026-12-03T18:17:46Z",
+  "generated_at": "2026-12-07T03:19:25Z",
   "packages": [
     {
       "names": {
@@ -616,6 +616,63 @@
       "published_at": "2026-10-01T12:59:27Z",
       "updated_at": "2026-11-03T08:14:14Z",
       "history_path": "history/v1/glzlaohuai/netease-cloud-music.json"
+    },
+    {
+      "names": {
+        "en": "PDF Editor",
+        "zh-Hans": "PDF 编辑"
+      },
+      "summaries": {
+        "en": "Edit text inside a PDF in place, add text and images, erase, and save a copy.",
+        "zh-Hans": "点击 PDF 里的文字直接修改，还能加字、擦除、插入图片，保存为副本。"
+      },
+      "descriptions": {
+        "en": "Drop a PDF onto NotchAny to open it in a native macOS editor and change what is written inside it. Click any line of text to edit it in place, with the font, size and colour matched to the original, or click an empty area to add new text. You can also erase an area, insert and resize images, and move or delete anything you changed, with undo and redo.\n\nSaving writes a copy named “<name>-edited.pdf” and never touches the original. Replaced text is removed from the file rather than covered up, new text stays selectable and searchable, and links and bookmarks are kept.\n\nGood to know: editing works line by line and does not reflow paragraphs. If a font used in the document is not installed, a similar one is used. Scanned, image-only pages have no text to click. The editor uses only AppKit and PDFKit and is compiled on first use, which takes about ten seconds and needs the Xcode Command Line Tools. Developed and tested on macOS 26.",
+        "zh-Hans": "把 PDF 拖到 NotchAny，在原生 macOS 编辑器里直接修改其中的内容。点击任意一行文字即可原位编辑，字体、字号和颜色会自动匹配原文；点击空白处可以添加新文字。还可以擦除一块区域、插入并缩放图片，移动或删除改动过的内容，支持撤销和重做。\n\n保存时会另存为「原文件名-编辑.pdf」，不会改动原文件。被替换的文字会从文件中真正移除，而不是盖住；新文字可以选中和搜索；链接和书签会保留。\n\n使用须知：按行编辑，不会整段重排；文档用到的字体本机没有安装时，会换用相近的字体；扫描件（纯图片页面）没有可点击的文字。编辑器只使用系统自带的 AppKit 和 PDFKit，首次使用时需要编译，约十秒，并且需要安装 Xcode 命令行工具。在 macOS 26 上开发并测试。"
+      },
+      "default_locale": "en",
+      "version": "1.0.0",
+      "tags": [
+        "pdf",
+        "editor",
+        "documents",
+        "productivity"
+      ],
+      "license": "MIT",
+      "package_id": "glzlaohuai/pdf-editor",
+      "path": "published/glzlaohuai/pdf-editor/package.notchany.json",
+      "icon_path": "published/glzlaohuai/pdf-editor/icon.png",
+      "id": "notchany.custom.shell.pdf-content-editor",
+      "kind": "action",
+      "action_kind": "shell",
+      "input_kind": "filesOnly",
+      "envelope_version": 9,
+      "sha256": "cce3a0b89b8fa3b983f90b3c83a35ea0e2c655034b12f4efa300256c7890a50e",
+      "size_bytes": 1059475,
+      "requires": [
+        "swiftc"
+      ],
+      "has_parameters": false,
+      "has_notification": false,
+      "accepts": {
+        "kinds": [
+          "pdf"
+        ]
+      },
+      "interpreter": "shell",
+      "screenshots": [
+        "published/glzlaohuai/pdf-editor/screenshots/1.png",
+        "published/glzlaohuai/pdf-editor/screenshots/2.png"
+      ],
+      "localized_screenshots": {
+        "zh-Hans": [
+          "published/glzlaohuai/pdf-editor/screenshots/zh-Hans/1.png",
+          "published/glzlaohuai/pdf-editor/screenshots/zh-Hans/2.png"
+        ]
+      },
+      "published_at": "2026-12-07T03:19:25Z",
+      "updated_at": "2026-12-07T03:19:25Z",
+      "history_path": "history/v1/glzlaohuai/pdf-editor.json"
     },
     {
       "names": {
