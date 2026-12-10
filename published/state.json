@@ -572,20 +572,20 @@
     },
     "glzlaohuai/android-devices": {
       "active": true,
-      "tree_hash": "2de1c5c248e3403f8049f3895bbfbfc6da0989fa632e1a9a856f63da07b57ad3",
-      "source_commit": "48bd80616967b243f2cd31ce9d99ca4fce2ed98d",
+      "tree_hash": "91c189abe2794d56cc4e2d85c9b0aa91bf3239e8c68b0fae5ba143725814a04b",
+      "source_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
       "first_published_at": "2026-11-18T07:27:52Z",
       "release": {
-        "version": "1.2.1",
-        "sha256": "9a7fcb9a7d10408617a969582076d4e1ff9a8e59bd2e0b042df2c3877fdd7903",
-        "source_commit": "48bd80616967b243f2cd31ce9d99ca4fce2ed98d",
-        "merged_at": "2026-12-03T18:17:46Z",
-        "published_at": "2026-12-03T18:17:46Z",
+        "version": "1.3.0",
+        "sha256": "77f786ec819fe478e24911c605aff1bd54e386d75094babfdf45f9256894bef4",
+        "source_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
+        "merged_at": "2026-12-10T04:21:08Z",
+        "published_at": "2026-12-10T04:21:07Z",
         "pr": {
-          "number": 88,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/88",
-          "title": "更新 android-devices v1.2.1：设备详情页与品牌 Logo",
-          "body": "Refresh the device details panel with Overview, Hardware, Battery and System tabs, readable specification rows and compact layouts for the existing tray sizes.\n\n- Add 47 embedded brand and chipset marks covering 35 Android device brands, including a dedicated Snapdragon mark.\n- Read ro.product.brand alongside the manufacturer and model so iQOO, Redmi, POCO and realme can show their own logos even when the model is an internal code.\n- Show chipset vendors, retain hardware identifiers and preserve the existing screenshot, recording, clipboard and copy actions.\n- Keep English and Simplified Chinese text and preserve existing user settings.\n\nValidation: native widget preview checks passed for seven Android sample scenarios, the connected iPhone, English/Chinese text and locale fallback. Reviewed all 47 logos and checked narrow layouts, tab navigation, JavaScript syntax, Python syntax and the Android brand/battery probe. The contribution sandbox test also passed without console or runtime errors.\n\nAndroid screenshots use demonstration data. Published screenshots contain no personal names, serial numbers, UDIDs or network addresses.\n",
+          "number": 92,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/92",
+          "title": "更新 android-devices v1.3.0：应用详情、APK 提取与卸载",
+          "body": "Adds an Android-only **Apps** tab with the installed app icon, display name, package ID and search. App details show version, SDK requirements, installation/update dates, and APK count and size.\n\n- Export the installed APK to a configurable Mac folder (Downloads by default). Split installs produce a ZIP containing the base APK and all installed splits.\n- Uninstall user-installed apps only after confirmation, scoped to the current Android user. The confirmation names the app and device and warns about data removal. System apps cannot be uninstalled through the widget.\n- Existing iOS and Android device workflows are unchanged.\n\nThe embedded Android metadata helper is built from `NotchAppMetadata.java` with `javac --release 8 -cp android.jar` and `d8 --release --min-api 21 --lib android.jar`. It reads package metadata and static resources locally without installing an app or transferring data off the Mac. The source is included for review.\n\nVerified on a connected Galaxy S23 Ultra: app list, name search, app details, single and split APK exports, and uninstall confirmation/cancel. Uninstall guards were exercised with mocked ADB calls; no apps were removed from the phone. Updated Store screenshots use fictional Android app data and contain no real device identifiers.\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -815,6 +815,10 @@
     {
       "id": "8e8f2309-0a2e-4780-b35e-4388c9789683",
       "candidate_commit": "a11a919b8a64f89928d87ce610488d4e86a9adea"
+    },
+    {
+      "id": "b55ab5c4-566f-494b-9f0f-c4054c4cc9ac",
+      "candidate_commit": "158b6a6b75007ae806182962e9d6166418c54d3e"
     }
   ]
 }

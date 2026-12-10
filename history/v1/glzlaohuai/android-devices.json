@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/android-devices",
   "releases": [
     {
+      "version": "1.3.0",
+      "sha256": "77f786ec819fe478e24911c605aff1bd54e386d75094babfdf45f9256894bef4",
+      "source_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
+      "merged_at": "2026-12-10T04:21:08Z",
+      "published_at": "2026-12-10T04:21:07Z",
+      "pr": {
+        "number": 92,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/92",
+        "title": "更新 android-devices v1.3.0：应用详情、APK 提取与卸载",
+        "body": "Adds an Android-only **Apps** tab with the installed app icon, display name, package ID and search. App details show version, SDK requirements, installation/update dates, and APK count and size.\n\n- Export the installed APK to a configurable Mac folder (Downloads by default). Split installs produce a ZIP containing the base APK and all installed splits.\n- Uninstall user-installed apps only after confirmation, scoped to the current Android user. The confirmation names the app and device and warns about data removal. System apps cannot be uninstalled through the widget.\n- Existing iOS and Android device workflows are unchanged.\n\nThe embedded Android metadata helper is built from `NotchAppMetadata.java` with `javac --release 8 -cp android.jar` and `d8 --release --min-api 21 --lib android.jar`. It reads package metadata and static resources locally without installing an app or transferring data off the Mac. The source is included for review.\n\nVerified on a connected Galaxy S23 Ultra: app list, name search, app details, single and split APK exports, and uninstall confirmation/cancel. Uninstall guards were exercised with mocked ADB calls; no apps were removed from the phone. Updated Store screenshots use fictional Android app data and contain no real device identifiers.\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.2.1",
       "sha256": "9a7fcb9a7d10408617a969582076d4e1ff9a8e59bd2e0b042df2c3877fdd7903",
       "source_commit": "48bd80616967b243f2cd31ce9d99ca4fce2ed98d",
