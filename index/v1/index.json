@@ -1,6 +1,6 @@
 {
   "index_schema": 1,
-  "generated_at": "2026-12-15T07:39:02Z",
+  "generated_at": "2026-12-15T07:44:25Z",
   "packages": [
     {
       "names": {
@@ -189,7 +189,7 @@
         "zh-Hans": "点击一次，将当前剪贴板中的文本转换为单行 Base64。\n\n- 直接读取剪贴板文本\n- 自动将编码结果复制回剪贴板\n- 使用 macOS 系统工具在本地运行\n- 无需拖入文件或调用外部服务"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "clipboard",
         "base64",
@@ -205,8 +205,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 2,
-      "sha256": "e8a7e0d355f6ae8709d1113e00ef07a8849fe890336a546c83f2ea66185dbb4d",
-      "size_bytes": 67595,
+      "sha256": "b596003f2482ce400d8a0d51a56c3b4784bab19e05e2c0370a0016386695bbcc",
+      "size_bytes": 1841,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -220,7 +220,7 @@
         ]
       },
       "published_at": "2026-10-09T10:12:03Z",
-      "updated_at": "2026-10-09T10:12:03Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -236,7 +236,7 @@
         "zh-Hans": "将剪贴板历史中的文本保存为本地文件，保留快速保存及列表／紧凑布局。历史选择在刘海内完成，不默认选中；取消或超时不保存。保存完成统一使用一份 NotchAny 执行结果提示。需要 NotchAny 1.0.19 或更高版本。"
       },
       "default_locale": "en",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "tags": [
         "clipboard",
         "productivity"
@@ -251,8 +251,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 4,
-      "sha256": "f3cca91c3bb341457bcf126e95994ee724872161f21315544b778dd8c8b418ec",
-      "size_bytes": 30928,
+      "sha256": "09157ed06492abf9dda1c095608e106f7cf0f47d3c704ea778e3e7fdc686213d",
+      "size_bytes": 31075,
       "requires": [],
       "has_parameters": true,
       "has_notification": false,
@@ -266,7 +266,7 @@
         ]
       },
       "published_at": "2026-10-01T03:57:41Z",
-      "updated_at": "2026-11-03T08:03:28Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -375,7 +375,7 @@
         "zh-Hans": "点击动作即可播放约 10 秒的全屏烟花秀。\\n\\n包含花朵、蝴蝶、爱心、星形、几何、柳条、棕榈和爆裂等多种造型，以多层粒子、升空轨迹、闪光与烟雾组成密集高潮。动画限制设备像素比与粒子总量，在保持规模感的同时降低性能压力，并支持重复点击触发。"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "fireworks",
         "celebration",
@@ -391,8 +391,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 10,
-      "sha256": "b01ce3735b394af6158f284abd7bc5e90f166905193c99ab836fed0551059e43",
-      "size_bytes": 592793,
+      "sha256": "13ad2ae118be9ce37f213aafc910a41b21e25738ccad8a9e5c6a02e6a5feacda",
+      "size_bytes": 17661,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -409,7 +409,7 @@
         ]
       },
       "published_at": "2026-10-22T06:54:52Z",
-      "updated_at": "2026-10-22T06:54:52Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -525,7 +525,7 @@
         "zh-Hans": "在 NotchAny 刘海中镜像非系统菜单栏状态项，保留实时顺序和图标外观，支持标准单击，并会根据组件尺寸从单行自动调整为多行布局。应用启动、退出、唤醒和空间切换会触发刷新，同时保留低频轮询兜底。\n\n需要辅助功能与屏幕录制权限，所有处理均在本机完成。 主动点击失败与权限说明使用原生刘海提示；后台刷新错误保留在组件内，成功打开菜单时不额外提示。需要 NotchAny 1.0.19 或更高版本。"
       },
       "default_locale": "en",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "tags": [],
       "license": "MIT",
       "min_app_version": "1.0.19",
@@ -537,8 +537,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 4,
-      "sha256": "83b038e2c0bbd0484a53e53be69129a28ff88f3553421612a034df4c615159ca",
-      "size_bytes": 47106,
+      "sha256": "2a5c37e675091ece9c5e16ff72fff5e12cff81b717269e16055b5c14abdba68c",
+      "size_bytes": 47237,
       "requires": [
         "swiftc"
       ],
@@ -558,7 +558,7 @@
         ]
       },
       "published_at": "2026-10-22T08:39:19Z",
-      "updated_at": "2026-11-03T08:07:55Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -574,7 +574,7 @@
         "zh-Hans": "在刘海托盘显示网易云当前曲目：封面、滚动歌词、进度条和上一曲/播放暂停/下一曲。可选在线歌词。需要已安装网易云音乐并授予自动化权限。 主动控制失败时显示原生刘海提示，不再用正常播放状态掩盖操作错误。点击权限入口后在刘海中说明授权路径；后台刷新保持静默，缺少权限时暂停自动重试。歌词与播放通知沿用现有机制。需要 NotchAny 1.0.19 或更高版本。"
       },
       "default_locale": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tags": [
         "music",
         "player"
@@ -589,8 +589,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 6,
-      "sha256": "8c089d1184b79db906dc3ea8a87c439f8b8909b797432af4bf00bfdcc072c5a6",
-      "size_bytes": 234443,
+      "sha256": "0e3c720551470a1b3aef11e7f98bd961c52a8e10d2d0657a1d87010ecd404078",
+      "size_bytes": 234657,
       "requires": [],
       "has_parameters": true,
       "has_notification": true,
@@ -604,7 +604,7 @@
         ]
       },
       "published_at": "2026-10-01T12:59:27Z",
-      "updated_at": "2026-11-03T08:14:14Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -620,7 +620,7 @@
         "zh-Hans": "把 PDF 拖到 NotchAny，在原生 macOS 编辑器里直接修改其中的内容。点击任意一行文字即可原位编辑，字体、字号和颜色会自动匹配原文；点击空白处可以添加新文字。还可以擦除一块区域、插入并缩放图片，移动或删除改动过的内容，支持撤销和重做。\n\n保存时会另存为「原文件名-编辑.pdf」，不会改动原文件。被替换的文字会从文件中真正移除，而不是盖住；新文字可以选中和搜索；链接和书签会保留。\n\n使用须知：按行编辑，不会整段重排；文档用到的字体本机没有安装时，会换用相近的字体；扫描件（纯图片页面）没有可点击的文字。编辑器只使用系统自带的 AppKit 和 PDFKit，首次使用时需要编译，约十秒，并且需要安装 Xcode 命令行工具。在 macOS 26 上开发并测试。"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "pdf",
         "editor",
@@ -636,8 +636,8 @@
       "action_kind": "shell",
       "input_kind": "filesOnly",
       "envelope_version": 9,
-      "sha256": "cce3a0b89b8fa3b983f90b3c83a35ea0e2c655034b12f4efa300256c7890a50e",
-      "size_bytes": 1059475,
+      "sha256": "d2af8098f0bb15f61541cf778ec8e37182277a41de8dbae437d7c00925ef496b",
+      "size_bytes": 639885,
       "requires": [
         "swiftc"
       ],
@@ -660,7 +660,7 @@
         ]
       },
       "published_at": "2026-12-07T03:19:25Z",
-      "updated_at": "2026-12-07T03:19:25Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {
@@ -821,7 +821,7 @@
         "zh-Hans": "适用于 NotchAny 托盘的紧凑型 macOS 状态面板。实时监控 CPU 与内存占用、电池充放电状态、健康度、循环次数和温度、系统盘容量与读写速度，以及网络上下行和 Wi-Fi/有线连接。"
       },
       "default_locale": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tags": [
         "system",
         "monitoring",
@@ -836,8 +836,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 4,
-      "sha256": "2e630a816181b44fbf542fc5a7f938c168b6553af288f66850a386e611ed39c9",
-      "size_bytes": 28470,
+      "sha256": "f0bdf380a190ceef039a4b232fd1c54e394552c9642e956af67188c1a7b950fc",
+      "size_bytes": 28762,
       "requires": [],
       "has_parameters": false,
       "has_notification": false,
@@ -851,7 +851,7 @@
         ]
       },
       "published_at": "2026-10-07T04:58:10Z",
-      "updated_at": "2026-10-07T04:58:10Z"
+      "updated_at": "2026-12-15T07:44:25Z"
     },
     {
       "names": {

@@ -1,29 +1,110 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
-    "decision_id": "7938a3b3-6730-43ba-8098-7de09907db90",
+    "candidate_commit": "1172c3bfdb538675c5ba0edef249acbd03192e5f",
+    "decision_id": "8ff1c756-bba4-4f90-b655-f2fa1b3da23e",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 94,
-        "head_sha": "d02a304a505bc174d4a677e37a126b51600ab375",
-        "base_sha": "b12a1c9023d4ef799a1ee81367bf4b1d1797af15",
-        "package_id": "glzlaohuai/android-devices",
+        "pr_number": 101,
+        "head_sha": "e699bc9a5f7e6d46996302c027170ef8a0b60c46",
+        "base_sha": "5c0c4f5f87df133e9506cdff07bd4aee00421487",
+        "package_id": "glzlaohuai/clipboard-to-base64",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 97,
+        "head_sha": "556b6e43e9bcff1b05b7caef653d77915fda88a3",
+        "base_sha": "145776c3287c32d22365062f60ca172ee6cb50ed",
+        "package_id": "glzlaohuai/clipboard-to-file",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 99,
+        "head_sha": "7f1f5debf0124b84161993af729dbf86939d31a0",
+        "base_sha": "9974e0eb44a1fb8b5af61726caf3a1d56b7226d6",
+        "package_id": "glzlaohuai/grand-fireworks",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 98,
+        "head_sha": "1795d137dca0f389135ed6711cc99afbc8dcad13",
+        "base_sha": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+        "package_id": "glzlaohuai/menu-bar-mirror",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 96,
+        "head_sha": "098dc4b3ed95d0be0558a62b499a77898376c2ed",
+        "base_sha": "ce8311525fd28da558164af75d5235a73b504216",
+        "package_id": "glzlaohuai/netease-cloud-music",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 100,
+        "head_sha": "974edff128ae0d88a147d960580b51b8873f00b0",
+        "base_sha": "01fc568d53545d75ccece9c87f2d7cf20b0ccc99",
+        "package_id": "glzlaohuai/pdf-editor",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 95,
+        "head_sha": "00060a79c0a06ee7066a7e5a28d6199d6d26007d",
+        "base_sha": "77b1a3c86c9bad2ee3b524f92358b6e0ae5cc364",
+        "package_id": "glzlaohuai/system-status",
         "operation": "update",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/android-devices.json": "2df5b275e73f9d226f8ae7a4c2c13536d36c592ae74cd31bdb24ca67084ad515",
-      "index/v1/index.json": "633f4084818528a0bbfc2848d20c139bf1d87cc0f1d23443294048b006e1be0f",
-      "index/v2/index.json": "184886686e34902a1133d3a4c936fb613086a8e081c19177f8c5b6bc10febce8",
-      "index/v2/index.json.sig": "fc767fda42f74db9a98dc90eaf2d909f6f384fdc89305488db637a4d291fc05b",
-      "published/glzlaohuai/android-devices/manifest.json": "5fdd2c13e0414d9d630c56d2bd72423f6f0178a2e9d7e8fb5a4c77b05e0fe490",
-      "published/glzlaohuai/android-devices/package.notchany.json": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
-      "published/state.json": "7eb167fac833fb61d06ef43e81a9e301b187034cf79dc312c37e736b070b7ec2"
+      "history/v1/glzlaohuai/clipboard-to-base64.json": "df6928d005cf4918bd6913942376827fe79ff5942586dc7acc1af3164c98c541",
+      "history/v1/glzlaohuai/clipboard-to-file.json": "bee793e57134304cfa1e9ac59a9328a7ffbef97c7a2b31b3badc8dfabe256b40",
+      "history/v1/glzlaohuai/grand-fireworks.json": "c27389e2dd36cefb45d71a69e1117b3a7bfdc842a18afa4a2f550abe6d850514",
+      "history/v1/glzlaohuai/menu-bar-mirror.json": "942c58fe521725cf9566a428f03bde032090f70f7dae66b78e16fb6a8cf35e01",
+      "history/v1/glzlaohuai/netease-cloud-music.json": "9c202474749a42e313c90e90ee71f0a2f271217e15355e40f257fccf90e4dcbf",
+      "history/v1/glzlaohuai/pdf-editor.json": "5f62801d396e71e98c2e4eb263953dfd9e69127b9dce5862cdc0fe5ff36a3358",
+      "history/v1/glzlaohuai/system-status.json": "4363a6e26abb3b905733acf07508a3bf690e14a619240760fa44297556d34099",
+      "index/v1/index.json": "c885767e55d3ba07cf106d2ca4bec398c29a2c322ed31153cfd2bce4516c4888",
+      "index/v2/index.json": "e8a0238c42912469bf8eedbb09e0c1ac76b2cce12473dfcc1304a48866c69088",
+      "index/v2/index.json.sig": "0f99d54879dcd8e4a9b775e7d16842e1fce021c089079cdf920791df6e5f0930",
+      "published/glzlaohuai/clipboard-to-base64/icon.png": "3ef7710e37b48a98b67e5cecfe42ec8c498d4a275e9d0b3db9a1976ff1091aa6",
+      "published/glzlaohuai/clipboard-to-base64/manifest.json": "65a77e649941e08ecb37cba10891f62aadc36be3049fc717f1649b49145f8b5e",
+      "published/glzlaohuai/clipboard-to-base64/package.notchany.json": "b596003f2482ce400d8a0d51a56c3b4784bab19e05e2c0370a0016386695bbcc",
+      "published/glzlaohuai/clipboard-to-file/manifest.json": "95ffbd91770ce4de7927aea6f4051bc3a1ab604ff9e472c76e762d2de13c3bd7",
+      "published/glzlaohuai/clipboard-to-file/package.notchany.json": "09157ed06492abf9dda1c095608e106f7cf0f47d3c704ea778e3e7fdc686213d",
+      "published/glzlaohuai/grand-fireworks/icon.png": "9a4e39ae59fba675acd6c2d24e9e34df1b01a33ace8d82da0fee5f631fa19334",
+      "published/glzlaohuai/grand-fireworks/manifest.json": "5075c4a6d85e12abe9b25a5248c381acb7ba81f0ae92a84ecb57371cd915d36f",
+      "published/glzlaohuai/grand-fireworks/package.notchany.json": "13ad2ae118be9ce37f213aafc910a41b21e25738ccad8a9e5c6a02e6a5feacda",
+      "published/glzlaohuai/menu-bar-mirror/manifest.json": "93d2a350647a78b27211a6243cd6c0223ac72bb1c34db94b94694dbfb66fd95e",
+      "published/glzlaohuai/menu-bar-mirror/package.notchany.json": "2a5c37e675091ece9c5e16ff72fff5e12cff81b717269e16055b5c14abdba68c",
+      "published/glzlaohuai/netease-cloud-music/manifest.json": "a36b55dd8d1d73e3af0402917c337b1c5e6895b215023ac04e3138f5d374b35a",
+      "published/glzlaohuai/netease-cloud-music/package.notchany.json": "0e3c720551470a1b3aef11e7f98bd961c52a8e10d2d0657a1d87010ecd404078",
+      "published/glzlaohuai/pdf-editor/icon.png": "584ceb2804f8a4cf3afaf4a4e19b452631d4862fd84726a7e9ac25fae120d029",
+      "published/glzlaohuai/pdf-editor/manifest.json": "b642459cfb061bd5fc5ad5311d11e2252ce48b70fddcf4c2a93dd65632f89e27",
+      "published/glzlaohuai/pdf-editor/package.notchany.json": "d2af8098f0bb15f61541cf778ec8e37182277a41de8dbae437d7c00925ef496b",
+      "published/glzlaohuai/system-status/manifest.json": "14f2ba55b74fd51cf2afb307d3ea26bfb78377cda2fc70b8229ca929c5a282ad",
+      "published/glzlaohuai/system-status/package.notchany.json": "f0bdf380a190ceef039a4b232fd1c54e394552c9642e956af67188c1a7b950fc",
+      "published/state.json": "9aef99cd775dec04748606f5c36634ef99aa4ad3fea4806de83adbbbf1006bf9"
     }
   },
-  "signature": "16eee9264cbca56b18060b13419906b796865f4f26019e4ff4e4cf0cb81e2f8f"
+  "signature": "36952787994e9fb20456d3e21d57a7af276288c0e9467f2a9ffa0d9379bf2a5d"
 }

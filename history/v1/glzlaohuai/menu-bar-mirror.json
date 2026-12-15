@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/menu-bar-mirror",
   "releases": [
     {
+      "version": "1.0.3",
+      "sha256": "2a5c37e675091ece9c5e16ff72fff5e12cff81b717269e16055b5c14abdba68c",
+      "source_commit": "1172c3bfdb538675c5ba0edef249acbd03192e5f",
+      "merged_at": "2026-12-15T07:42:32Z",
+      "published_at": "2026-12-15T07:44:25Z",
+      "pr": {
+        "number": 98,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/98",
+        "title": "更新 menu-bar-mirror v1.0.3：跟随 NotchAny 主题色与托盘质感",
+        "body": "面板跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换。\n- 刷新按钮和菜单项按下反馈改用主题色。\n- 权限提示的琥珀色不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.2",
       "sha256": "83b038e2c0bbd0484a53e53be69129a28ff88f3553421612a034df4c615159ca",
       "source_commit": "581915241d7304a88dbb2ca07eecf0c15f252b53",

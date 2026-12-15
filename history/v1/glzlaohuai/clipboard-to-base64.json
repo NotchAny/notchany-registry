@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/clipboard-to-base64",
   "releases": [
     {
+      "version": "1.0.1",
+      "sha256": "b596003f2482ce400d8a0d51a56c3b4784bab19e05e2c0370a0016386695bbcc",
+      "source_commit": "1172c3bfdb538675c5ba0edef249acbd03192e5f",
+      "merged_at": "2026-12-15T07:44:25Z",
+      "published_at": "2026-12-15T07:44:25Z",
+      "pr": {
+        "number": 101,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/101",
+        "title": "更新 clipboard-to-base64 v1.0.1：图标改为跟随主题色的单色符号",
+        "body": "图标从「BASE 64」图片换成 SF Symbols 单色符号 chevron.left.forwardslash.chevron.right（与「文件转 Base64」一致），在托盘和桌面固定项上跟随 NotchAny 主题色。转换功能没有变化。\n\n验证：icon.png 按 App 发布向导同一渲染方式生成；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.0",
       "sha256": "e8a7e0d355f6ae8709d1113e00ef07a8849fe890336a546c83f2ea66185dbb4d",
       "source_commit": "682b8304086b7988db8e68af0726c1912fafac9c",
@@ -34,6 +65,11 @@
       "github_user_id": "2596885",
       "login": "glzlaohuai",
       "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+    },
+    {
+      "github_user_id": "41898282",
+      "login": "github-actions[bot]",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
     }
   ]
 }

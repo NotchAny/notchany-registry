@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/grand-fireworks",
   "releases": [
     {
+      "version": "1.0.1",
+      "sha256": "13ad2ae118be9ce37f213aafc910a41b21e25738ccad8a9e5c6a02e6a5feacda",
+      "source_commit": "1172c3bfdb538675c5ba0edef249acbd03192e5f",
+      "merged_at": "2026-12-15T07:43:23Z",
+      "published_at": "2026-12-15T07:44:25Z",
+      "pr": {
+        "number": 99,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/99",
+        "title": "更新 grand-fireworks v1.0.1：图标改为跟随主题色的单色符号",
+        "body": "图标从彩色烟花插画换成 SF Symbols 单色符号 fireworks，在托盘和桌面固定项上跟随 NotchAny 主题色。全屏烟花特效本身没有变化。\n\n验证：icon.png 按 App 发布向导同一渲染方式生成；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.0",
       "sha256": "b01ce3735b394af6158f284abd7bc5e90f166905193c99ab836fed0551059e43",
       "source_commit": "7b80f848dbbd6e368dd0265d67211fa0a083a2d3",
@@ -34,6 +65,11 @@
       "github_user_id": "2596885",
       "login": "glzlaohuai",
       "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+    },
+    {
+      "github_user_id": "41898282",
+      "login": "github-actions[bot]",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
     }
   ]
 }

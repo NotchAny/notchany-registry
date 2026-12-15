@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/pdf-editor",
   "releases": [
     {
+      "version": "1.0.1",
+      "sha256": "d2af8098f0bb15f61541cf778ec8e37182277a41de8dbae437d7c00925ef496b",
+      "source_commit": "1172c3bfdb538675c5ba0edef249acbd03192e5f",
+      "merged_at": "2026-12-15T07:43:53Z",
+      "published_at": "2026-12-15T07:44:25Z",
+      "pr": {
+        "number": 100,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/100",
+        "title": "更新 pdf-editor v1.0.1：图标改为跟随主题色的单色符号",
+        "body": "图标从红色 PDF 插画换成 SF Symbols 单色符号 square.and.pencil，在投放目标和桌面固定项上跟随 NotchAny 主题色。编辑功能没有变化。\n\n验证：icon.png 按 App 发布向导同一渲染方式生成；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.0",
       "sha256": "cce3a0b89b8fa3b983f90b3c83a35ea0e2c655034b12f4efa300256c7890a50e",
       "source_commit": "a11a919b8a64f89928d87ce610488d4e86a9adea",
@@ -34,6 +65,11 @@
       "github_user_id": "2596885",
       "login": "glzlaohuai",
       "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+    },
+    {
+      "github_user_id": "41898282",
+      "login": "github-actions[bot]",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
     }
   ]
 }
