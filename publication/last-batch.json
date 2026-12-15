@@ -1,29 +1,55 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
-    "decision_id": "7938a3b3-6730-43ba-8098-7de09907db90",
+    "candidate_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+    "decision_id": "b4cd2560-b6e3-4647-9650-4a0799dee93e",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 94,
-        "head_sha": "d02a304a505bc174d4a677e37a126b51600ab375",
-        "base_sha": "b12a1c9023d4ef799a1ee81367bf4b1d1797af15",
-        "package_id": "glzlaohuai/android-devices",
+        "pr_number": 97,
+        "head_sha": "556b6e43e9bcff1b05b7caef653d77915fda88a3",
+        "base_sha": "145776c3287c32d22365062f60ca172ee6cb50ed",
+        "package_id": "glzlaohuai/clipboard-to-file",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 96,
+        "head_sha": "098dc4b3ed95d0be0558a62b499a77898376c2ed",
+        "base_sha": "ce8311525fd28da558164af75d5235a73b504216",
+        "package_id": "glzlaohuai/netease-cloud-music",
+        "operation": "update",
+        "actor_github_user_id": "2596885",
+        "reviews": []
+      },
+      {
+        "repository": "NotchAny/notchany-registry",
+        "pr_number": 95,
+        "head_sha": "00060a79c0a06ee7066a7e5a28d6199d6d26007d",
+        "base_sha": "77b1a3c86c9bad2ee3b524f92358b6e0ae5cc364",
+        "package_id": "glzlaohuai/system-status",
         "operation": "update",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/android-devices.json": "2df5b275e73f9d226f8ae7a4c2c13536d36c592ae74cd31bdb24ca67084ad515",
-      "index/v1/index.json": "633f4084818528a0bbfc2848d20c139bf1d87cc0f1d23443294048b006e1be0f",
-      "index/v2/index.json": "184886686e34902a1133d3a4c936fb613086a8e081c19177f8c5b6bc10febce8",
-      "index/v2/index.json.sig": "fc767fda42f74db9a98dc90eaf2d909f6f384fdc89305488db637a4d291fc05b",
-      "published/glzlaohuai/android-devices/manifest.json": "5fdd2c13e0414d9d630c56d2bd72423f6f0178a2e9d7e8fb5a4c77b05e0fe490",
-      "published/glzlaohuai/android-devices/package.notchany.json": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
-      "published/state.json": "7eb167fac833fb61d06ef43e81a9e301b187034cf79dc312c37e736b070b7ec2"
+      "history/v1/glzlaohuai/clipboard-to-file.json": "f413aa1b4c35d180aaa0c5d3f2e429dc157b6830ad9e87a4618320e820391dcd",
+      "history/v1/glzlaohuai/netease-cloud-music.json": "2d96e604c2f2c0545e1ce0bd5fef3e8f3b4007c985de7f1f3dc9677efb9b3398",
+      "history/v1/glzlaohuai/system-status.json": "c647b25952dec8bf767abaa4d3e92966d71dedfc18ab41ca9af0ca2115b1df6d",
+      "index/v1/index.json": "f018e60f32c8c4c7ff8aeef0afe23b6c2fa649683d943c6a25d30db281baaa8c",
+      "index/v2/index.json": "3e7c6a4b5d8d111db05699d8a7eb33510037724d997a8a6549745f1394657ae0",
+      "index/v2/index.json.sig": "d1607440c4a4ea782109310499fbaee7e839513e84799d3a54ee8c9bbc0f20a7",
+      "published/glzlaohuai/clipboard-to-file/manifest.json": "95ffbd91770ce4de7927aea6f4051bc3a1ab604ff9e472c76e762d2de13c3bd7",
+      "published/glzlaohuai/clipboard-to-file/package.notchany.json": "09157ed06492abf9dda1c095608e106f7cf0f47d3c704ea778e3e7fdc686213d",
+      "published/glzlaohuai/netease-cloud-music/manifest.json": "a36b55dd8d1d73e3af0402917c337b1c5e6895b215023ac04e3138f5d374b35a",
+      "published/glzlaohuai/netease-cloud-music/package.notchany.json": "0e3c720551470a1b3aef11e7f98bd961c52a8e10d2d0657a1d87010ecd404078",
+      "published/glzlaohuai/system-status/manifest.json": "14f2ba55b74fd51cf2afb307d3ea26bfb78377cda2fc70b8229ca929c5a282ad",
+      "published/glzlaohuai/system-status/package.notchany.json": "f0bdf380a190ceef039a4b232fd1c54e394552c9642e956af67188c1a7b950fc",
+      "published/state.json": "56620380e82addd47ec8884e76462f7b77227672f1f77c4731df94e3674eebd7"
     }
   },
-  "signature": "16eee9264cbca56b18060b13419906b796865f4f26019e4ff4e4cf0cb81e2f8f"
+  "signature": "d47ac8f304ddea1b4c4e4ddc60b46eaf319d18c98a340d463baf1571ad47fb84"
 }

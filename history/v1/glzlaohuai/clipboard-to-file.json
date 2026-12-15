@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/clipboard-to-file",
   "releases": [
     {
+      "version": "1.0.3",
+      "sha256": "09157ed06492abf9dda1c095608e106f7cf0f47d3c704ea778e3e7fdc686213d",
+      "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+      "merged_at": "2026-12-15T07:41:48Z",
+      "published_at": "2026-12-15T07:41:47Z",
+      "pr": {
+        "number": 97,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/97",
+        "title": "更新 clipboard-to-file v1.0.3：跟随 NotchAny 主题色与托盘质感",
+        "body": "面板跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换。\n- 「保存最近」和「选择历史」按钮改用主题色。\n- 文件类型标签的颜色不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.2",
       "sha256": "f3cca91c3bb341457bcf126e95994ee724872161f21315544b778dd8c8b418ec",
       "source_commit": "747479c52cba3c20d7547a389b6865bf0a650d58",

@@ -2,5 +2,5 @@
   "version": 1,
   "algorithm": "Ed25519",
   "kid": "market-index-2026-12",
-  "signature": "We2tc/GsQX6gDskT2JrK2TcnxL+43bOxKNBJZrhaPtsMWSPEbGrDIS/n42OyYk7IN1RsxkqPrDrHl7BR//xKAQ=="
+  "signature": "mJcZZgxSNacygz1HUlMzJM9sn+b+rB0wDp+nZg9Sbf779M2aGpim92Qu6qUmgCsnsa1IQS+2HCc9ZoZmOznWDQ=="
 }

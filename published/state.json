@@ -40,20 +40,20 @@
     },
     "glzlaohuai/clipboard-to-file": {
       "active": true,
-      "tree_hash": "444d4aed3cdd8784bf1cfea6dd4006c5190da4e517bb468d916612c72006d065",
-      "source_commit": "747479c52cba3c20d7547a389b6865bf0a650d58",
+      "tree_hash": "33f9a35d81b70e4cff0cccee2c241c629d09ba95bd0ba3914143800859304fdb",
+      "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
       "first_published_at": "2026-10-01T03:57:41Z",
       "release": {
-        "version": "1.0.2",
-        "sha256": "f3cca91c3bb341457bcf126e95994ee724872161f21315544b778dd8c8b418ec",
-        "source_commit": "747479c52cba3c20d7547a389b6865bf0a650d58",
-        "merged_at": "2026-11-03T08:03:29Z",
-        "published_at": "2026-11-03T08:03:28Z",
+        "version": "1.0.3",
+        "sha256": "09157ed06492abf9dda1c095608e106f7cf0f47d3c704ea778e3e7fdc686213d",
+        "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+        "merged_at": "2026-12-15T07:41:48Z",
+        "published_at": "2026-12-15T07:41:47Z",
         "pr": {
-          "number": 66,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/66",
-          "title": "Clipboard to File 1.0.2: correct screenshot locales",
-          "body": "Correct the English and Simplified Chinese screenshot groups for Clipboard to File. Both images come from successful App widget tests with sample history; no personal clipboard data is used. The Store's primary locale is English, while the action's fallback language is Chinese, so Store screenshot grouping must use the manifest locale.\n\nNative selection and execution behavior are unchanged from 1.0.1. CLI package validation passed. The six earlier widget tests covered English, Chinese, fallback French and both layouts.\n",
+          "number": 97,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/97",
+          "title": "更新 clipboard-to-file v1.0.3：跟随 NotchAny 主题色与托盘质感",
+          "body": "面板跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换。\n- 「保存最近」和「选择历史」按钮改用主题色。\n- 文件类型标签的颜色不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -65,6 +65,11 @@
             "github_user_id": "2596885",
             "login": "glzlaohuai",
             "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
         ],
         "approved_by": []
@@ -72,20 +77,20 @@
     },
     "glzlaohuai/netease-cloud-music": {
       "active": true,
-      "tree_hash": "fd06d3bfd7ef3e23e7bdadc9506601c2c884104b3760acb6aabe6bedadfa950a",
-      "source_commit": "2e6360b08194408c414e47c54f6329d1d476490b",
+      "tree_hash": "c74294a67e36a2657f43ab850b694b7cc5adae3063f120d9aee255e9d5cfe956",
+      "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
       "first_published_at": "2026-10-01T12:59:27Z",
       "release": {
-        "version": "1.0.1",
-        "sha256": "8c089d1184b79db906dc3ea8a87c439f8b8909b797432af4bf00bfdcc072c5a6",
-        "source_commit": "2e6360b08194408c414e47c54f6329d1d476490b",
-        "merged_at": "2026-11-03T08:14:15Z",
-        "published_at": "2026-11-03T08:14:14Z",
+        "version": "1.0.2",
+        "sha256": "0e3c720551470a1b3aef11e7f98bd961c52a8e10d2d0657a1d87010ecd404078",
+        "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+        "merged_at": "2026-12-15T07:41:24Z",
+        "published_at": "2026-12-15T07:41:47Z",
         "pr": {
-          "number": 72,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/72",
-          "title": "NetEase Cloud Music 1.0.1: native control failure feedback",
-          "body": "Show native notch feedback when an explicit playback control or launch fails. Previously some menu-control failures were followed by an ordinary playback refresh, which made the failed command look successful; those commands now return a failed execution. The widget reports the error once and clears its busy state for retry.\n\nKeep recoverable not-running/permission overlays. Clicking the permission entry explains the macOS Automation/Accessibility path in the notch; cancelling stops the retry. Background refresh remains silent and pauses automatic retries while permission is required. Lyrics, playback notifications and successful controls keep their existing behavior. Requires NotchAny 1.0.19; package/action IDs and English/Chinese languages are preserved. Screenshots use the App's actual widget renderer with sample playback data.\n\nValidation: two isolated Python tests cover all three failed controls, permission failures and unavailable-app controls before any media reads. Three JavaScript tests cover explicit errors, silent polling, permission/not-running feedback and retry after rejected transport. Nine App widget tests cover English, Chinese, fallback French, successful controls, errors and permission entry clicks. CLI and registry content checks passed. All playback results were mocked: no music app was launched, no playback was controlled and no lyrics network request was sent. Real system authorization and full-screen/Space/multiple-monitor behavior were not exercised.\n",
+          "number": 96,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/96",
+          "title": "更新 netease-cloud-music v1.0.2：跟随 NotchAny 主题色与托盘质感",
+          "body": "卡片跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换，专辑封面取色叠加保留。\n- 播放/暂停主按钮、进度条和声纹波形改用主题色，与内置音乐小组件一致。\n- 网易云音乐品牌图标不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -210,20 +215,20 @@
     },
     "glzlaohuai/system-status": {
       "active": true,
-      "tree_hash": "c5cafc5f5365a54f2067a16348c57c610e20b4243b531726ccb4d56faa80dc97",
-      "source_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03",
+      "tree_hash": "cdebc5864ece456941ec393d850acaf614dc64543db4b6cb832e4d00c917f0ab",
+      "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
       "first_published_at": "2026-10-07T04:58:10Z",
       "release": {
-        "version": "1.0.0",
-        "sha256": "2e630a816181b44fbf542fc5a7f938c168b6553af288f66850a386e611ed39c9",
-        "source_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03",
-        "merged_at": "2026-10-07T04:58:10Z",
-        "published_at": "2026-10-07T04:58:10Z",
+        "version": "1.0.1",
+        "sha256": "f0bdf380a190ceef039a4b232fd1c54e394552c9642e956af67188c1a7b950fc",
+        "source_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424",
+        "merged_at": "2026-12-15T07:40:45Z",
+        "published_at": "2026-12-15T07:41:47Z",
         "pr": {
-          "number": 31,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/31",
-          "title": "Add system-status widget",
-          "body": "Adds a bilingual compact system status widget powered entirely by built-in macOS tools.",
+          "number": 95,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/95",
+          "title": "更新 system-status v1.0.1：跟随 NotchAny 主题色与托盘质感",
+          "body": "面板跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换。\n- CPU 与系统盘进度条、标题和分区图标、读写与上下行箭头、连接标签和刷新按钮改用主题色。\n- 电池充放电颜色、占用告警色和网络在线绿点不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -235,6 +240,11 @@
             "github_user_id": "2596885",
             "login": "glzlaohuai",
             "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
         ],
         "approved_by": []
@@ -823,6 +833,10 @@
     {
       "id": "7938a3b3-6730-43ba-8098-7de09907db90",
       "candidate_commit": "ec639bda307d337cd802fa3a32fc900c1147965a"
+    },
+    {
+      "id": "b4cd2560-b6e3-4647-9650-4a0799dee93e",
+      "candidate_commit": "9dcbffc6f7173658ca609fb89f506dd11d386424"
     }
   ]
 }
