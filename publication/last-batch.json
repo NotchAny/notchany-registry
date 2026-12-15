@@ -1,14 +1,14 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
-    "decision_id": "b55ab5c4-566f-494b-9f0f-c4054c4cc9ac",
+    "candidate_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
+    "decision_id": "7938a3b3-6730-43ba-8098-7de09907db90",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 92,
-        "head_sha": "6402e8bb11c89ebb4677657fd016a75a52f0f2bc",
-        "base_sha": "d0cd8c6a0b683d9c432861e5fb0352d851c0107b",
+        "pr_number": 94,
+        "head_sha": "d02a304a505bc174d4a677e37a126b51600ab375",
+        "base_sha": "b12a1c9023d4ef799a1ee81367bf4b1d1797af15",
         "package_id": "glzlaohuai/android-devices",
         "operation": "update",
         "actor_github_user_id": "2596885",
@@ -16,19 +16,14 @@
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/android-devices.json": "964a9e262f18a41368796482321a76e80bc288696888efa5df5d345279427e06",
-      "index/v1/index.json": "eaeb9aac82154b03c986cabf4f6f58cb34d77bd0924ec0b7efd141ec26389586",
-      "index/v2/index.json": "ac7a93b37f5586a92bfc3948e16721eaa740b48348e327b03ea7a3c3038d8709",
-      "index/v2/index.json.sig": "126c8084bc814eb0e27f7a30266266ec21da818e2d481e6bcbc23958e2dea7be",
-      "published/glzlaohuai/android-devices/NotchAppMetadata.java": "86b9e3416d8b6c769a3e498b1bb7887f4729d2e11563f69432e064ccc737534f",
-      "published/glzlaohuai/android-devices/manifest.json": "a14c4ce88e59621bc7bf683e4b8f11b32266459cb3610b916521e216a9d2178f",
-      "published/glzlaohuai/android-devices/package.notchany.json": "77f786ec819fe478e24911c605aff1bd54e386d75094babfdf45f9256894bef4",
-      "published/glzlaohuai/android-devices/screenshots/3.png": "beb58d558d788b393561962a4ea6cc82759547d6c09831884488fb056de573c8",
-      "published/glzlaohuai/android-devices/screenshots/4.png": "5fb4c5675c38a9c3bb85e383d3104eb7d46eb9098a3e482541bcad1ced7a1754",
-      "published/glzlaohuai/android-devices/screenshots/zh-Hans/3.png": "87e106417088b5771b76fe2e34eeeb0777c7a060f1b7afbd0aab571988dad48f",
-      "published/glzlaohuai/android-devices/screenshots/zh-Hans/4.png": "e08f1bec607c5a87c840060d138fe92dc4c5e74a1ef0f1ce39d06421485fdeca",
-      "published/state.json": "0ca28b93fa5df48eacc8e5428796881c88dd02f4d5a9148856e3b1d403945c65"
+      "history/v1/glzlaohuai/android-devices.json": "2df5b275e73f9d226f8ae7a4c2c13536d36c592ae74cd31bdb24ca67084ad515",
+      "index/v1/index.json": "633f4084818528a0bbfc2848d20c139bf1d87cc0f1d23443294048b006e1be0f",
+      "index/v2/index.json": "184886686e34902a1133d3a4c936fb613086a8e081c19177f8c5b6bc10febce8",
+      "index/v2/index.json.sig": "fc767fda42f74db9a98dc90eaf2d909f6f384fdc89305488db637a4d291fc05b",
+      "published/glzlaohuai/android-devices/manifest.json": "5fdd2c13e0414d9d630c56d2bd72423f6f0178a2e9d7e8fb5a4c77b05e0fe490",
+      "published/glzlaohuai/android-devices/package.notchany.json": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
+      "published/state.json": "7eb167fac833fb61d06ef43e81a9e301b187034cf79dc312c37e736b070b7ec2"
     }
   },
-  "signature": "d80babd6e81230592a72202121db6131d6a49e15b830ce95a40c315cd3bca447"
+  "signature": "16eee9264cbca56b18060b13419906b796865f4f26019e4ff4e4cf0cb81e2f8f"
 }
