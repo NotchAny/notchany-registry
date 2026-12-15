@@ -3,6 +3,37 @@
   "package_id": "glzlaohuai/system-status",
   "releases": [
     {
+      "version": "1.0.1",
+      "sha256": "f0bdf380a190ceef039a4b232fd1c54e394552c9642e956af67188c1a7b950fc",
+      "source_commit": "ce8311525fd28da558164af75d5235a73b504216",
+      "merged_at": "2026-12-15T07:40:45Z",
+      "published_at": "2026-12-15T07:40:45Z",
+      "pr": {
+        "number": 95,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/95",
+        "title": "更新 system-status v1.0.1：跟随 NotchAny 主题色与托盘质感",
+        "body": "面板跟随 NotchAny 的托盘质感和主题色。\n\n- 底面和描边随经典、极简、微雕切换。\n- CPU 与系统盘进度条、标题和分区图标、读写与上下行箭头、连接标签和刷新按钮改用主题色。\n- 电池充放电颜色、占用告警色和网络在线绿点不变。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        },
+        {
+          "github_user_id": "41898282",
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.0",
       "sha256": "2e630a816181b44fbf542fc5a7f938c168b6553af288f66850a386e611ed39c9",
       "source_commit": "61e20947e3a30a166c3aed9f99f1b5a458f4cb03",
@@ -34,6 +65,11 @@
       "github_user_id": "2596885",
       "login": "glzlaohuai",
       "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+    },
+    {
+      "github_user_id": "41898282",
+      "login": "github-actions[bot]",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
     }
   ]
 }
