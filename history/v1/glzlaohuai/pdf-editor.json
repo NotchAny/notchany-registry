@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/pdf-editor",
   "releases": [
     {
+      "version": "1.0.2",
+      "sha256": "d3094e1792aefe01798dd66e758031b92f40cd67b96f9636686f4b9f891c53c8",
+      "source_commit": "f8338e43cd9fe7afac5615423f0ffc790c54290e",
+      "merged_at": "2026-12-15T08:04:46Z",
+      "published_at": "2026-12-15T08:04:46Z",
+      "pr": {
+        "number": 109,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/109",
+        "title": "更新 pdf-editor v1.0.2：手写签名",
+        "body": "新增「手写签名」：在编辑窗口工具栏点签名按钮，或用「工具 > 手写签名…」（⌥⌘S）。\n\n- 用鼠标或触控板签名，可以调笔画粗细（1–10 pt）和颜色，支持撤销上一笔和清空。\n- 签名以矢量笔迹插入当前页，和图片一样可以移动、按比例缩放和删除，并跟随页面旋转；保存后写进副本，原文件不动。\n- 勾选「记入历史」的签名可以在「历史」里复用，最多保留最近 20 个，只存在这台 Mac 上（权限 0600）。\n- 打开编辑器时的提示改为介绍手写签名。\n\n验证：内嵌的 Swift 编辑器用 swiftc 编译通过，没有警告；屏幕外自测插入签名后保存，签名以矢量写入副本，原文字仍可正常提取；签名历史去重和文件权限正确。App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.1",
       "sha256": "d2af8098f0bb15f61541cf778ec8e37182277a41de8dbae437d7c00925ef496b",
       "source_commit": "c100a6a634dc681ebd2290166911337da1c5224f",
