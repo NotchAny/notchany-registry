@@ -572,20 +572,20 @@
     },
     "glzlaohuai/android-devices": {
       "active": true,
-      "tree_hash": "91c189abe2794d56cc4e2d85c9b0aa91bf3239e8c68b0fae5ba143725814a04b",
-      "source_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
+      "tree_hash": "d77707c73a580df821258f3710ecd14ade907a77103db5d0d7abcaf9ba9e1708",
+      "source_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
       "first_published_at": "2026-11-18T07:27:52Z",
       "release": {
-        "version": "1.3.0",
-        "sha256": "77f786ec819fe478e24911c605aff1bd54e386d75094babfdf45f9256894bef4",
-        "source_commit": "158b6a6b75007ae806182962e9d6166418c54d3e",
-        "merged_at": "2026-12-10T04:21:08Z",
-        "published_at": "2026-12-10T04:21:07Z",
+        "version": "1.3.1",
+        "sha256": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
+        "source_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
+        "merged_at": "2026-12-15T07:39:03Z",
+        "published_at": "2026-12-15T07:39:02Z",
         "pr": {
-          "number": 92,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/92",
-          "title": "更新 android-devices v1.3.0：应用详情、APK 提取与卸载",
-          "body": "Adds an Android-only **Apps** tab with the installed app icon, display name, package ID and search. App details show version, SDK requirements, installation/update dates, and APK count and size.\n\n- Export the installed APK to a configurable Mac folder (Downloads by default). Split installs produce a ZIP containing the base APK and all installed splits.\n- Uninstall user-installed apps only after confirmation, scoped to the current Android user. The confirmation names the app and device and warns about data removal. System apps cannot be uninstalled through the widget.\n- Existing iOS and Android device workflows are unchanged.\n\nThe embedded Android metadata helper is built from `NotchAppMetadata.java` with `javac --release 8 -cp android.jar` and `d8 --release --min-api 21 --lib android.jar`. It reads package metadata and static resources locally without installing an app or transferring data off the Mac. The source is included for review.\n\nVerified on a connected Galaxy S23 Ultra: app list, name search, app details, single and split APK exports, and uninstall confirmation/cancel. Uninstall guards were exercised with mocked ADB calls; no apps were removed from the phone. Updated Store screenshots use fictional Android app data and contain no real device identifiers.\n",
+          "number": 94,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/94",
+          "title": "更新 android-devices v1.3.1：跟随 NotchAny 主题色与托盘质感",
+          "body": "小组件改用 NotchAny 1.0.26 提供的主题变量，跟随「设置 > 通用 > 外观」里的托盘质感和主题色。\n\n- 卡片底面和描边随经典、极简、微雕切换，不再盖住微雕底板。\n- 选中页签、焦点环、复选框、概览进度条、分区标题和图标按钮改用主题色。原来的青绿、金、蓝三色只在旧版 App 上作为后备。\n- 「发送到手机」主按钮改为主题色实底。\n- 设备状态点改用遮罩留出间隙，换质感时不再露出色环。\n- 充电、告警、录屏、失败等状态色和设备品牌 Logo 不变；脚本、交互和参数没有改动。\n\n验证：在经典、极简、微雕三种质感和白色、薄荷、深紫自定义色下离屏截图核对；App 的 validate-package 与仓库 check-pr 均通过。另用连接的 Android 设备跑通真实数据源，列表、概览、硬件和应用页均正常。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -819,6 +819,10 @@
     {
       "id": "b55ab5c4-566f-494b-9f0f-c4054c4cc9ac",
       "candidate_commit": "158b6a6b75007ae806182962e9d6166418c54d3e"
+    },
+    {
+      "id": "7938a3b3-6730-43ba-8098-7de09907db90",
+      "candidate_commit": "ec639bda307d337cd802fa3a32fc900c1147965a"
     }
   ]
 }
