@@ -1,6 +1,6 @@
 {
   "index_schema": 2,
-  "generated_at": "2026-12-10T04:21:07Z",
+  "generated_at": "2026-12-15T07:39:02Z",
   "packages": [
     {
       "names": {
@@ -16,7 +16,7 @@
         "zh-Hans": "列出通过 ADB 连接的 Android 设备（USB、Wi-Fi 或模拟器）和通过 USB 连接的 iPhone / iPad，显示名称、系统版本、连接方式和电量。一键截图或开始/停止录屏，文件保存到 Mac（默认跟随 macOS 截图位置），截图同时复制到剪贴板。Android：剪贴板按钮可把文本写入手机剪贴板，或把手机剪贴板读到 Mac，无需在手机上安装 App；录屏在手机端运行，拔线不中断，到达可设置的最长时长后自动停止并保存。iPhone / iPad：截图与录屏（含手机声音）与 QuickTime 同一通道，首次使用会用 Xcode 命令行工具编译一个小助手并请求摄像头权限（macOS 把 iOS 屏幕当作摄像头管理）。点击设备进入详情页：Android 实时查看 CPU、GPU、内存与电池，以及 SoC 与核心簇、GPU 与图形 API、内存与存储、屏幕、电池健康、系统版本与内核等完整规格；iOS 实时查看电量、功率、电池健康与存储，以及芯片、内存、存储、分辨率、电池容量与循环次数、系统版本、序列号和 UDID。Android 需要 adb（Android platform-tools）；iOS 设备只需信任这台 Mac。\n\n新版详情页按概览、硬件、电池和系统分类，内置覆盖 35 个安卓品牌的 47 个设备与芯片标识，包括独立骁龙标识及高通、联发科、三星、海思、展锐等厂商；Redmi、POCO、iQOO、realme 等品牌单独识别，Logo 离线可用。\n\nAndroid「应用」标签列出已安装应用的名称和图标，支持按名称或包名搜索，点击可查看版本、SDK 要求、APK 大小和安装时间等信息。可将 APK 保存到 Mac（分包应用的所有已安装 APK 打成 ZIP），也可确认卸载当前 Android 用户的第三方应用。卸载会删除该用户的应用数据，导出不包含应用数据。此标签不管理 iOS 应用。"
       },
       "default_locale": "en",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "tags": [
         "android",
         "ios",
@@ -33,8 +33,8 @@
       "action_kind": "shell",
       "input_kind": "none",
       "envelope_version": 8,
-      "sha256": "77f786ec819fe478e24911c605aff1bd54e386d75094babfdf45f9256894bef4",
-      "size_bytes": 749331,
+      "sha256": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
+      "size_bytes": 750737,
       "requires": [
         "adb"
       ],
@@ -57,7 +57,7 @@
         ]
       },
       "published_at": "2026-11-18T07:27:52Z",
-      "updated_at": "2026-12-10T04:21:07Z",
+      "updated_at": "2026-12-15T07:39:02Z",
       "history_path": "history/v1/glzlaohuai/android-devices.json"
     },
     {
