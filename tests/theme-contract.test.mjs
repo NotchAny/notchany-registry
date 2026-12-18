@@ -36,7 +36,12 @@ test("assets must be declared, decodable PNGs within the limits", () => {
 test("the envelope version cannot understate drifts or a script canvas, and limits are enforced", () => {
   const drifts = themeEnvelope("alice/lanterns", { version: 1, theme: { drifts: [{ id: "petals", assets: ["lantern"] }] } });
   assert.match(problems(drifts).join("\n"), /须为封套 v2/);
-  assert.match(problems(themeEnvelope("alice/lanterns", { version: 3 })).join("\n"), /notchany_theme 必须为 1–2/);
+  assert.match(problems(themeEnvelope("alice/lanterns", { version: 4 })).join("\n"), /notchany_theme 必须为 1–3/);
+  // 节日窗口要 v3，且形状合规
+  const festival = { occasions: [{ calendar: "chinese", from: { month: 12, day: "last" }, to: { month: 1, day: 15 } }] };
+  assert.deepEqual(problems(themeEnvelope("alice/lanterns", { theme: festival })), []);
+  assert.match(problems(themeEnvelope("alice/lanterns", { version: 2, theme: festival })).join("\n"), /须为封套 v3/);
+  assert.match(problems(themeEnvelope("alice/lanterns", { theme: { occasions: [{ calendar: "hebrew", from: { month: 1, day: 1 }, to: { month: 1, day: 2 } }] } })).join("\n"), /历法须为/);
   const big = themeEnvelope("alice/lanterns", { theme: { canvas: { html: "", css: "", javascript: "x".repeat(256 * 1024 + 1) } } });
   assert.match(problems(big).join("\n"), /脚本画布超过 256 KiB/);
   const many = themeEnvelope("alice/lanterns", { theme: { decorations: Array.from({ length: 25 }, (_, i) => ({ id: `d${i}`, asset: "lantern" })) } });

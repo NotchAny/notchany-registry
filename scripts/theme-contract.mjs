@@ -19,8 +19,9 @@ export const THEME_LIMITS = Object.freeze({
   maxNameLength: 40,
   maxDescriptionLength: 200,
   maxLocales: 12,
+  maxOccasions: 4,
 });
-export const THEME_ENVELOPE_VERSION = 2;
+export const THEME_ENVELOPE_VERSION = 3;
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{2,127}$/;
 const ITEM_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,31}$/;
@@ -35,6 +36,7 @@ const utf8 = text => Buffer.byteLength(text, "utf8");
 /** 主题实际需要的最低封套版本（与 Core requiredVersion 同一判定）。 */
 export function requiredThemeEnvelopeVersion(theme) {
   const drifts = Array.isArray(theme?.drifts) ? theme.drifts : [];
+  if (Array.isArray(theme?.occasions) && theme.occasions.length) return 3;
   return drifts.length || hasCanvas(theme) ? 2 : 1;
 }
 
@@ -75,7 +77,7 @@ export function themeContractProblems(bytes, packageID, manifest) {
   const version = envelope.notchany_theme;
   const required = requiredThemeEnvelopeVersion(theme);
   if (!Number.isInteger(version) || version < 1 || version > THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 1–${THEME_ENVELOPE_VERSION}`);
-  else if (version < required) problems.push(`用到漂落物或脚本画布的主题须为封套 v${required}`);
+  else if (version < required) problems.push(`用到漂落物、脚本画布或节日窗口的主题须为封套 v${required}`);
 
   if (utf8(JSON.stringify(theme)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON 超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
   if (theme.schema_version !== 1) problems.push("theme.schema_version 必须为 1");
@@ -109,6 +111,22 @@ export function themeContractProblems(bytes, packageID, manifest) {
     else {
       const total = ["html", "css", "javascript"].reduce((sum, key) => sum + (typeof canvas[key] === "string" ? utf8(canvas[key]) : 0), 0);
       if (total > THEME_LIMITS.maxCanvasBytes) problems.push(`脚本画布超过 ${THEME_LIMITS.maxCanvasBytes / 1024} KiB`);
+    }
+  }
+
+  // 节日窗口：公历或农历，月 1–12，日 1–31 或 "last"（腊月最后一天）
+  if (theme.occasions !== undefined) {
+    if (!Array.isArray(theme.occasions) || theme.occasions.length > THEME_LIMITS.maxOccasions) {
+      problems.push(`theme.occasions 最多 ${THEME_LIMITS.maxOccasions} 个`);
+    } else {
+      const point = value => object(value) && Number.isInteger(value.month) && value.month >= 1 && value.month <= 12
+        && (value.day === "last" || (Number.isInteger(value.day) && value.day >= 1 && value.day <= 31));
+      for (const occasion of theme.occasions) {
+        if (!object(occasion) || !["gregorian", "chinese"].includes(occasion.calendar ?? "gregorian") || !point(occasion.from) || !point(occasion.to)) {
+          problems.push("theme.occasions 的历法须为 gregorian / chinese，月份 1–12，日期 1–31 或 \"last\"");
+          break;
+        }
+      }
     }
   }
 
