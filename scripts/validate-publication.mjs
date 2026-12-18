@@ -8,6 +8,7 @@ import { verifyBatch } from "./publication-batch.mjs";
 import { verifyIndexSignatureFile } from "./index-signature.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { REGISTRY_REPOSITORY } from "./registry-repo.mjs";
+import { KINDS, enabledKinds } from "./kinds.mjs";
 
 const SITE_REPOSITORY = "NotchAny/notchany-site";
 
@@ -35,14 +36,17 @@ try {
     artifacts[path] = contents === null ? null : hash(contents);
   }
   const batch = verifyBatch(document, process.env.MARKET_INTERNAL_HMAC_SECRET, artifacts);
-  // 「仅签名」批次：没有包要授权，产物只能是 v2 签名本身；其余校验（索引一致、签名由 CI 密钥签出）照常。
+  // 「仅签名」批次：没有包要授权，产物只能是签名索引的 .sig 本身；其余校验（索引一致、签名由 CI 密钥签出）照常。
+  const kinds = enabledKinds(candidate);
+  const signatureFiles = kinds.map(kind => `${kind.signedIndex}.sig`);
   const signatureOnly = batch.signature_only === true;
-  if (signatureOnly && (batch.requests.length || JSON.stringify(Object.keys(artifacts)) !== JSON.stringify(["index/v2/index.json.sig"]))) {
-    throw new Error("Signature-only publication may only carry index/v2/index.json.sig");
+  if (signatureOnly && (batch.requests.length || !Object.keys(artifacts).length || Object.keys(artifacts).some(path => !signatureFiles.includes(path)))) {
+    throw new Error(`Signature-only publication may only carry ${signatureFiles.join(" / ")}`);
   }
   for (const version of [1, 2]) verifyPublishedIndex(JSON.parse(readFileSync(join(candidate, `index/v${version}/index.json`))), candidate);
-  // 镜像分发只认这份签名；缺失或不是 CI 自己的密钥签出就不得合入。
-  verifyIndexSignatureFile(join(candidate, "index/v2/index.json"));
+  if (kinds.includes(KINDS.theme)) verifyPublishedIndex(JSON.parse(readFileSync(join(candidate, KINDS.theme.signedIndex))), candidate, KINDS.theme);
+  // 镜像分发只认这些签名；缺失或不是 CI 自己的密钥签出就不得合入。
+  for (const kind of kinds) verifyIndexSignatureFile(join(candidate, kind.signedIndex));
   const requests = [];
   for (const original of batch.requests) {
     const current = await pullRequest(original.pr_number);

@@ -21,7 +21,7 @@ try {
   execFileSync("git", ["worktree", "add", "--detach", candidate, head], { stdio: "pipe" });
   execFileSync(process.execPath, [resolve("scripts/check-pr.mjs")], { cwd: candidate, stdio: "pipe",
     env: { ...process.env, CHANGED_FILES: snapshot.files.flatMap(f => [f.filename, ...(f.previous_filename ? [f.previous_filename] : [])]).join("\n"),
-      TRUSTED_HISTORY_ROOT: resolve("history/v1"), SKIP_MARKET_AUTH: "1" } });
+      TRUSTED_HISTORY_ROOT: resolve("history/v1"), TRUSTED_THEME_HISTORY_ROOT: resolve("history/themes/v1"), SKIP_MARKET_AUTH: "1" } });
   const decision = await signedMarketPost("/internal/market/pr-evaluate", snapshot.evaluation);
   if (!decision.allowed) throw new Error(decision.reason);
   const current = await pullRequest(number);

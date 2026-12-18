@@ -47,6 +47,27 @@ packages/
   目录名是合法语言码（如 `en`、`zh-Hant`、`ja`），且只允许一层、不能与主语言同名。出现语言子目录时
   必须声明 `default_locale`。某语言没有截图组时展示主语言截图。
 
+### 托盘主题（themes/）
+
+托盘主题（节日装饰与入场动效）与动作 / 小组件分开存放、分开索引，流程相同（同一套 PR、Review、Market 权限与发布批次）：
+
+```
+themes/
+  <namespace>/<slug>/
+    theme.notchany.json       # NotchAny「导出主题」的单文件封套原样；发布向导会把 theme.id 改写为
+                              # market.<namespace 小写>.<slug>，theme.version 与 manifest.version 一致
+    manifest.json             # 与动作包同一格式（主题暂不支持 derived_from）
+    icon.png                  # 必需：主题卡片图，方形 PNG，256–1024px
+    screenshots/              # 可选：同动作包规则
+```
+
+- 包 ID（`<namespace>/<slug>`）在动作包与主题之间全局唯一：已被动作包（含历史）使用的 ID 不能用作主题，反之亦然。
+- 主题文件的结构与上限与 App 一致（`scripts/theme-contract.mjs`）：素材最多 16 张 PNG、每张 4–512px 且 ≤256KB、
+  合计 ≤2MB，装饰 ≤24、一次性节目 ≤8、漂落物 ≤2，脚本画布 ≤256KB，封套 ≤4MB；用到漂落物或脚本画布须为封套 v2。
+- 发布产物：`published-themes/`（快照与 `state.json`）、`history/themes/v1/`、`index/themes/v1/index.json`
+  （根键 `themes`、`kind: "theme"`，与动作索引同一把 Ed25519 密钥签名为 `index.json.sig`）。只发布主题的批次不重建动作索引。
+- 带脚本画布的主题在索引里标 `has_canvas: true`；App 与官网在安装前要求用户先看过源码。
+
 ## 上架流程（PR）
 
 1. 在 NotchAny 设置页导出你的动作/小组件，得到 `.notchany.json` 封套文件。

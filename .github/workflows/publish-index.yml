@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "packages/**"
+      - "themes/**"
   workflow_dispatch:
 
 concurrency:

@@ -17,9 +17,15 @@ import { readPngDimensions } from "./png.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { tree, hash } from "./publication-lib.mjs";
 import { packageContractProblems } from "./package-contract.mjs";
+import { themeContractProblems } from "./theme-contract.mjs";
+import { KINDS, candidateForPath } from "./kinds.mjs";
 
 const ROOT = process.cwd();
 const PACKAGES_DIR = join(ROOT, "packages");
+const THEMES_DIR = join(ROOT, KINDS.theme.candidates);
+// 包 ID（owner/slug）在动作包与主题之间全局唯一：两类的历史都按可信快照（main）判断是否已被保留。
+const PACKAGE_HISTORY_ROOT = () => process.env.TRUSTED_HISTORY_ROOT || join(ROOT, KINDS.package.history);
+const THEME_HISTORY_ROOT = () => process.env.TRUSTED_THEME_HISTORY_ROOT || join(ROOT, KINDS.theme.history);
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{1,63}$/;
 // GitHub 用户名：1–39 位字母/数字/连字符，不得以连字符开头/结尾或连续连字符。
 const OWNER_PATTERN = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
@@ -352,6 +358,9 @@ function validatePackage(owner, slug, { checkVersionBump }) {
   validateIcon(packageDir, label);
   try { validateIdentityAndSource(`${owner}/${slug}`, packageDir, envelope); }
   catch (error) { violate(`${label}: ${error.message}`); }
+  if (existsSync(join(THEMES_DIR, owner, slug)) || existsSync(join(THEME_HISTORY_ROOT(), owner, `${slug}.json`))) {
+    violate(`${label}：包 ID ${owner}/${slug} 已被托盘主题使用（动作包与主题共用一个 ID 空间）`);
+  }
 
   // 版本递增（仅 PR 模式）：origin/main 上已有同名包时，新 version 必须严格大于旧值。
   if (checkVersionBump) {
@@ -386,7 +395,7 @@ function validatePackage(owner, slug, { checkVersionBump }) {
 }
 
 function validateIdentityAndSource(id, directory, envelope) {
-  const historyRoot = process.env.TRUSTED_HISTORY_ROOT || join(ROOT,"history/v1");
+  const historyRoot = PACKAGE_HISTORY_ROOT();
   const manifest = readJSON(join(directory,"manifest.json"));
   function regularFiles(dir) {
     for (const entry of readdirSync(dir,{ withFileTypes: true })) {
@@ -433,53 +442,109 @@ function validateIdentityAndSource(id, directory, envelope) {
   for (const path of attribution) if (!existsSync(join(directory,path)) || hash(readFileSync(join(directory,path))) !== hash(files[path])) throw new Error(`未保留署名文件 ${path}`);
 }
 
+// ---------- 托盘主题包 ----------
+
+function validateTheme(owner, slug, { checkVersionBump }) {
+  const id = `${owner}/${slug}`;
+  const label = `${KINDS.theme.candidates}/${id}`;
+  if (!OWNER_PATTERN.test(owner)) violate(`${label}：owner 目录名 ${owner} 不符合 GitHub 用户名规则`);
+  if (!SLUG_PATTERN.test(slug)) violate(`${label}：slug ${slug} 不符合 ^[a-z0-9][a-z0-9-]{1,63}$`);
+  const directory = join(THEMES_DIR, owner, slug);
+  const themePath = join(directory, KINDS.theme.file);
+  const manifestPath = join(directory, "manifest.json");
+  if (!existsSync(themePath)) violate(`${label}：缺少 ${KINDS.theme.file}`);
+  if (!existsSync(manifestPath)) violate(`${label}：缺少 manifest.json`);
+  if (!existsSync(themePath) || !existsSync(manifestPath)) return;
+  let manifest;
+  try {
+    manifest = readJSON(manifestPath);
+    validateManifest(manifest, `${label}/manifest.json`);
+    if (manifest.derived_from !== undefined) violate(`${label}/manifest.json：主题暂不支持衍生发布（derived_from）`);
+  } catch (error) {
+    violate(`${label}/manifest.json 不是合法 JSON：${error.message}`);
+  }
+  const { problems } = themeContractProblems(readFileSync(themePath), id, manifest);
+  for (const problem of problems) violate(`${label}/${KINDS.theme.file}：${problem}`);
+  validateScreenshots(directory, label, manifest?.default_locale);
+  validateIcon(directory, label);
+  try {
+    (function regularFiles(dir) {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (lstatSync(path).isSymbolicLink()) throw new Error("不允许符号链接");
+        if (entry.isDirectory()) regularFiles(path);
+        else if (!entry.isFile()) throw new Error("只允许普通文件");
+      }
+    })(directory);
+  } catch (error) {
+    violate(`${label}：${error.message}`);
+  }
+  if (existsSync(join(PACKAGES_DIR, owner, slug)) || existsSync(join(PACKAGE_HISTORY_ROOT(), owner, `${slug}.json`))) {
+    violate(`${label}：包 ID ${id} 已被动作或小组件使用（动作包与主题共用一个 ID 空间）`);
+  }
+  if (checkVersionBump) {
+    let previous;
+    try {
+      previous = JSON.parse(execFileSync("git", ["show", `origin/main:${KINDS.theme.candidates}/${id}/manifest.json`],
+        { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })).version;
+    } catch {
+      previous = undefined; // 新主题
+    }
+    const current = manifest?.version;
+    if (typeof previous === "string" && typeof current === "string" && VERSION_PATTERN.test(previous)
+      && VERSION_PATTERN.test(current) && compareSemver(current, previous) <= 0) {
+      violate(`${label}：version 必须严格大于 origin/main 上的 ${previous}（现 ${current}）`);
+    }
+  }
+}
+
 // ---------- 入口 ----------
 
 const changedFilesEnv = process.env.CHANGED_FILES;
 const targets = new Map(); // "owner/slug" -> {owner, slug}
 
 if (changedFilesEnv !== undefined) {
-  // PR 模式：变更只允许出现在 packages/**。
+  // PR 模式：变更只允许出现在 packages/** 或 themes/**，且只涉及一个包。
   const changedFiles = changedFilesEnv.split("\n").map((line) => line.trim()).filter(Boolean);
   for (const file of changedFiles) {
-    if (!file.startsWith("packages/")) {
+    const candidate = candidateForPath(file);
+    if (!candidate) {
       if (/^(index|schema|scripts)\//.test(file)) {
         violate(`变更 ${file}：index/、schema/、scripts/ 由 maintainer 直接维护，PR 请勿改动`);
+      } else if (/^(packages|themes)\//.test(file)) {
+        violate(`变更 ${file}：不符合 <packages|themes>/<owner>/<slug>/… 目录规范`);
       } else {
-        violate(`变更 ${file}：PR 只允许改动 packages/** 下的文件`);
+        violate(`变更 ${file}：PR 只允许改动 packages/** 或 themes/** 下的文件`);
       }
       continue;
     }
-    const parts = file.split("/");
-    if (parts.length < 4) {
-      violate(`变更 ${file}：不符合 packages/<owner>/<slug>/… 目录规范`);
-      continue;
-    }
-    const [, owner, slug] = parts;
-    targets.set(`${owner}/${slug}`, { owner, slug });
+    const [owner, slug] = candidate.packageID.split("/");
+    targets.set(`${candidate.kind.kind}:${candidate.packageID}`, { owner, slug, kind: candidate.kind });
   }
   if (targets.size > 1) {
     violate(`一个 PR 只能修改一个包（当前涉及 ${[...targets.keys()].join("、")}）`);
   }
-  for (const { owner, slug } of targets.values()) {
+  for (const { owner, slug, kind } of targets.values()) {
     // 整目录被删除的包视为下架请求，内容检查自然跳过。
-    if (!existsSync(join(PACKAGES_DIR, owner, slug))) continue;
-    validatePackage(owner, slug, { checkVersionBump: true });
+    if (!existsSync(join(ROOT, kind.candidates, owner, slug))) continue;
+    if (kind === KINDS.theme) validateTheme(owner, slug, { checkVersionBump: true });
+    else validatePackage(owner, slug, { checkVersionBump: true });
   }
   if (targets.size === 1 && process.env.SKIP_MARKET_AUTH !== "1") {
-    const packageID = [...targets.keys()][0];
+    const { owner, slug, kind } = [...targets.values()][0];
+    const packageID = `${owner}/${slug}`;
     const actorGitHubUserID = process.env.PR_AUTHOR_ID;
-    const currentPath = join(PACKAGES_DIR, packageID);
+    const currentPath = join(ROOT, kind.candidates, packageID);
     let existedOnBase = true;
     try {
-      execFileSync("git", ["cat-file", "-e", `origin/main:packages/${packageID}/manifest.json`], {
+      execFileSync("git", ["cat-file", "-e", `origin/main:${kind.candidates}/${packageID}/manifest.json`], {
         cwd: ROOT,
         stdio: "ignore",
       });
     } catch {
       existedOnBase = false;
     }
-    const hasHistory = existsSync(join(ROOT, "history", "v1", `${packageID}.json`));
+    const hasHistory = existsSync(join(ROOT, kind.history, `${packageID}.json`));
     const operation = !existsSync(currentPath)
       ? "unlist" : existedOnBase || hasHistory ? "update" : "create";
     if (!actorGitHubUserID || !/^\d{1,20}$/.test(actorGitHubUserID)) {
@@ -500,14 +565,16 @@ if (changedFilesEnv !== undefined) {
     }
   }
 } else {
-  // 本地全量模式：扫描全部包（跳过变更范围/作者/版本递增检查）。
-  if (existsSync(PACKAGES_DIR)) {
-    for (const owner of readdirSync(PACKAGES_DIR, { withFileTypes: true })) {
+  // 本地全量模式：扫描全部包与主题（跳过变更范围/作者/版本递增检查）。
+  for (const [directory, kind] of [[PACKAGES_DIR, KINDS.package], [THEMES_DIR, KINDS.theme]]) {
+    if (!existsSync(directory)) continue;
+    for (const owner of readdirSync(directory, { withFileTypes: true })) {
       if (!owner.isDirectory()) continue;
-      for (const slug of readdirSync(join(PACKAGES_DIR, owner.name), { withFileTypes: true })) {
+      for (const slug of readdirSync(join(directory, owner.name), { withFileTypes: true })) {
         if (!slug.isDirectory()) continue;
-        targets.set(`${owner.name}/${slug.name}`, { owner: owner.name, slug: slug.name });
-        validatePackage(owner.name, slug.name, { checkVersionBump: false });
+        targets.set(`${kind.kind}:${owner.name}/${slug.name}`, { owner: owner.name, slug: slug.name, kind });
+        if (kind === KINDS.theme) validateTheme(owner.name, slug.name, { checkVersionBump: false });
+        else validatePackage(owner.name, slug.name, { checkVersionBump: false });
       }
     }
   }

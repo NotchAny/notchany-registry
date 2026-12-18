@@ -18,7 +18,7 @@ export function verifyBatch(document, secret, artifacts) {
   const expected = sealBatch(payload, secret).signature;
   if (!timingSafeEqual(Buffer.from(expected, "hex"), Buffer.from(document.signature, "hex"))) throw new Error("Release signature mismatch");
   for (const [path, digest] of Object.entries(artifacts)) {
-    if (!/^(published\/|index\/v[12]\/index.json$|index\/v2\/index.json.sig$|history\/v1\/)/.test(path) || path.split("/").some(part => !part || part === "." || part === "..")
+    if (!/^(published\/|published-themes\/|index\/v[12]\/index\.json$|index\/v2\/index\.json\.sig$|index\/themes\/v1\/index\.json(\.sig)?$|history\/v1\/|history\/themes\/v1\/)/.test(path) || path.split("/").some(part => !part || part === "." || part === "..")
       || (digest !== null && !/^[a-f0-9]{64}$/.test(digest))) throw new Error("Unapproved release path");
   }
   if (JSON.stringify(canonical(artifacts)) !== JSON.stringify(canonical(payload.artifacts))) throw new Error("Release artifact inventory or hash mismatch");
@@ -26,7 +26,7 @@ export function verifyBatch(document, secret, artifacts) {
 }
 
 export function artifactChanges(commit, root = process.cwd()) {
-  const prefixes = ["published", "index/v1", "index/v2", "history/v1"];
+  const prefixes = ["published", "index/v1", "index/v2", "history/v1", "published-themes", "index/themes/v1", "history/themes/v1"];
   const before = {};
   for (const item of git("ls-tree", "-rz", commit, "--", ...prefixes).toString().split("\0").filter(Boolean)) {
     const match = /^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(item);

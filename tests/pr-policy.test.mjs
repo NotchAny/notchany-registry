@@ -10,7 +10,7 @@ test("PR policy classifies one package create/update/unlist", () => {
   assert.deepEqual(classifyPackagePullRequest([
     { filename: "packages/alice/tool/manifest.json", status: "added" },
     { filename: "packages/alice/tool/package.notchany.json", status: "added" },
-  ]), { packageID: "alice/tool", operation: "create" });
+  ]), { packageID: "alice/tool", operation: "create", kind: "package" });
   assert.equal(classifyPackagePullRequest([
     { filename: "packages/alice/tool/manifest.json", status: "modified" },
   ]).operation, "update");
@@ -60,4 +60,29 @@ test("PR policy treats cross-package rename as multiple packages", () => {
       status: "renamed",
     },
   ]), /只涉及一个包/);
+});
+
+test("PR policy classifies a theme package and checks reservation in the theme history", () => {
+  assert.deepEqual(classifyPackagePullRequest([
+    { filename: "themes/alice/lanterns/manifest.json", status: "added" },
+    { filename: "themes/alice/lanterns/theme.notchany.json", status: "added" },
+  ]), { packageID: "alice/lanterns", operation: "create", kind: "theme" });
+  const seen = [];
+  assert.equal(classifyPackagePullRequest([
+    { filename: "themes/alice/lanterns/manifest.json", status: "added" },
+  ], { isReserved: (packageID, kind) => { seen.push([packageID, kind.history]); return true; } }).operation, "update");
+  assert.deepEqual(seen, [["alice/lanterns", "history/themes/v1"]]);
+  assert.equal(classifyPackagePullRequest([
+    { filename: "themes/alice/lanterns/manifest.json", status: "removed" },
+  ]).operation, "unlist");
+});
+
+test("PR policy rejects a PR that touches a package and a theme together", () => {
+  assert.throws(() => classifyPackagePullRequest([
+    { filename: "packages/alice/tool/manifest.json", status: "modified" },
+    { filename: "themes/alice/tool/manifest.json", status: "modified" },
+  ]), /只涉及一个包/);
+  assert.throws(() => classifyPackagePullRequest([
+    { filename: "published-themes/alice/tool/manifest.json", status: "added" },
+  ]), /只允许修改 packages\/\*\* 或 themes/);
 });
