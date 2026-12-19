@@ -8,11 +8,12 @@ import process from "node:process";
 
 import { signedMarketPost } from "./market-client.mjs";
 import { verifyPublished } from "./publication-lib.mjs";
+import { enabledKinds } from "./kinds.mjs";
 
 const ROOT = process.cwd();
-const publication = verifyPublished(ROOT);
-const PACKAGES = join(ROOT, "published");
-const HISTORY = join(ROOT, "history", "v1");
+// 动作包与主题共用 Market 的包 ID 空间：两类的发布快照与历史一起对账。
+const kinds = enabledKinds(ROOT);
+const publications = kinds.map(kind => verifyPublished(ROOT, kind));
 const token = process.env.GITHUB_API_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim() || "";
 
 function directories(path) {
@@ -25,24 +26,29 @@ function directories(path) {
 
 function registryPackages() {
   const states = new Map();
-  for (const namespace of directories(PACKAGES)) {
-    for (const slug of directories(join(PACKAGES, namespace))) {
-      if (existsSync(join(PACKAGES, namespace, slug, "manifest.json"))) {
-        states.set(`${namespace}/${slug}`, "active");
+  for (const kind of kinds) {
+    const published = join(ROOT, kind.published);
+    for (const namespace of directories(published)) {
+      for (const slug of directories(join(published, namespace))) {
+        if (existsSync(join(published, namespace, slug, "manifest.json"))) {
+          states.set(`${namespace}/${slug}`, "active");
+        }
       }
     }
   }
-  for (const namespace of directories(HISTORY)) {
-    const path = join(HISTORY, namespace);
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
-      try {
-        const document = JSON.parse(readFileSync(join(path, entry.name), "utf8"));
-        if (typeof document.package_id === "string" && !states.has(document.package_id)) {
-          states.set(document.package_id, "unlisted");
+  for (const history of kinds.map(kind => join(ROOT, kind.history))) {
+    for (const namespace of directories(history)) {
+      const path = join(history, namespace);
+      for (const entry of readdirSync(path, { withFileTypes: true })) {
+        if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
+        try {
+          const document = JSON.parse(readFileSync(join(path, entry.name), "utf8"));
+          if (typeof document.package_id === "string" && !states.has(document.package_id)) {
+            states.set(document.package_id, "unlisted");
+          }
+        } catch (error) {
+          throw new Error(`无法读取 ${namespace}/${entry.name}：${error.message}`);
         }
-      } catch (error) {
-        throw new Error(`无法读取 ${namespace}/${entry.name}：${error.message}`);
       }
     }
   }
@@ -99,10 +105,11 @@ console.log(
   `Market 对账完成：${packages.length} 包，新增 ${totals.created}，更新 ${totals.updated}，` +
   `已认领 ${totals.claimed}，待认领 ${totals.unclaimed}`,
 );
-for (const decision of publication.decisions) {
+const decisions = [...new Map(publications.flatMap(publication => publication.decisions).map(decision => [decision.id, decision])).values()];
+for (const decision of decisions) {
   // 状态文件首次记录该决定的 Git 提交即公开提交，重复回填幂等。
   const { execFileSync } = await import("node:child_process");
-  const commit = execFileSync("git",["log","--reverse","--format=%H",`-S${decision.id}`,"--","published/state.json"],{ encoding: "utf8" }).trim().split("\n")[0];
+  const commit = execFileSync("git",["log","--reverse","--format=%H",`-S${decision.id}`,"--",...kinds.map(kind => `${kind.published}/state.json`)],{ encoding: "utf8" }).trim().split("\n")[0];
   if (!/^[a-f0-9]{40}$/.test(commit || "")) throw new Error("Missing public commit");
   await signedMarketPost("/internal/market/publication-complete",{ decision_id: decision.id, public_commit: commit });
 }

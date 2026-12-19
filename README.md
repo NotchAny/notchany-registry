@@ -43,6 +43,25 @@ packages/
 - `summaries` does not need to be bilingual; one language is sufficient. `default_locale` identifies the package's primary language. When set, `summaries` must include that locale. Names, summaries, and descriptions for other locales are optional, and missing content falls back to an available locale based on the visitor's language.
 - Screenshots are grouped by locale. Put primary-locale screenshots directly under `screenshots/` and other locales under `screenshots/<locale>/`. Directory names must be valid locale identifiers such as `en`, `zh-Hant`, or `ja`, may be only one level deep, and must not match the primary locale. A manifest with locale subdirectories must declare `default_locale`. If a locale has no screenshot group, the primary-locale screenshots are shown.
 
+### Tray Themes (themes/)
+
+Tray themes (holiday decorations and entrance effects) live and are indexed separately from actions and widgets, but go through the same PR, review, Market permission, and publication batch flow:
+
+```
+themes/
+  <namespace>/<slug>/
+    theme.notchany.json       # The single-file envelope from NotchAny "Export Theme"; the publish wizard rewrites theme.id to
+                              # market.<lowercased namespace>.<slug>, and theme.version must equal manifest.version
+    manifest.json             # Same format as packages (derived_from is not supported for themes yet)
+    icon.png                  # Required: theme card image, square PNG, 256-1024 px
+    screenshots/              # Optional: same rules as packages
+```
+
+- Package IDs (`<namespace>/<slug>`) are unique across packages and themes: an ID used by a package (including its history) cannot be used by a theme, and vice versa.
+- Theme files follow the same structure and limits as the app (`scripts/theme-contract.mjs`): up to 16 PNG assets, each 4-512 px and <=256 KB, <=2 MB in total; <=24 decorations, <=8 bursts, <=2 drifts; a script canvas <=256 KB; an envelope <=4 MB. Themes that use drifts or a script canvas must use envelope v2.
+- Publication artifacts: `published-themes/` (snapshot and `state.json`), `history/themes/v1/`, and `index/themes/v1/index.json` (root key `themes`, `kind: "theme"`, signed with the same Ed25519 key as `index.json.sig`). A batch that only publishes themes never rebuilds the action indexes.
+- Themes with a script canvas are marked `has_canvas: true` in the index; the app and the website require users to review the source before installing.
+
 ## Publishing Through a PR
 
 1. Export your action or widget from NotchAny Settings to obtain a `.notchany.json` envelope file.

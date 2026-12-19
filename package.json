@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/check-pr.mjs",
-    "build:index": "node scripts/build-index.mjs && node scripts/build-history.mjs",
+    "build:index": "node scripts/build-index.mjs && node scripts/build-theme-index.mjs && node scripts/build-history.mjs",
     "notify:release": "node scripts/notify-release.mjs",
     "reconcile:market": "node scripts/reconcile-market.mjs",
     "build": "npm run check && npm run build:index",

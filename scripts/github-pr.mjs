@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { classifyPackagePullRequest } from "./pr-policy-lib.mjs";
+import { join } from "node:path";
 import { REGISTRY_REPOSITORY } from "./registry-repo.mjs";
 
 export async function github(path, options = {}) {
@@ -32,9 +33,10 @@ export async function pullRequest(number) {
   if (pr.base.repo.full_name !== REGISTRY_REPOSITORY || pr.base.ref !== "main") throw new Error("Invalid PR base");
   const files = await pages(`/pulls/${number}/files`);
   if (files.length !== pr.changed_files) throw new Error("Incomplete PR file list");
-  const { packageID, operation } = classifyPackagePullRequest(files, { isReserved: id => existsSync(`history/v1/${id}.json`) });
+  const { packageID, operation, kind } = classifyPackagePullRequest(files, { isReserved: (id, target) => existsSync(join(target.history, `${id}.json`)) });
   const reviews = await pages(`/pulls/${number}/reviews`);
-  return { pr, files, evaluation: {
+  // Market 的所有权只按包 ID 记（两类共用一个 ID 空间），evaluation 不带类别；类别留在快照上给发布流程用。
+  return { pr, files, kind, evaluation: {
     repository: pr.base.repo.full_name, pr_number: number, head_sha: pr.head.sha, base_sha: pr.base.sha,
     package_id: packageID, operation, actor_github_user_id: String(pr.user.id),
     reviews: reviews.filter(r => r.state !== "PENDING").map(r => ({ reviewer_id: String(r.user.id), review_id: String(r.id),

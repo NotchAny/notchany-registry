@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { git } from "./publication-lib.mjs";
 import { github } from "./github-pr.mjs";
 
-if (!git("status", "--porcelain", "--", "published", "index", "history", "publication").toString().trim()) {
+if (!git("status", "--porcelain", "--", "published", "published-themes", "index", "history", "publication").toString().trim()) {
   console.log("No new publication artifacts");
   process.exit(0);
 }
@@ -13,7 +13,9 @@ const branch = `codex/publish-${payload.decision_id}`;
 git("switch", "-c", branch);
 git("config", "user.name", "github-actions[bot]");
 git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com");
-git("add", "--", "published", "index/v1", "index/v2", "history/v1", "publication/last-batch.json");
+// 主题目录不存在时 git add 会报错，只加实际存在的路径。
+const paths = ["published", "published-themes", "index/v1", "index/v2", "index/themes/v1", "history/v1", "history/themes/v1"].filter(path => existsSync(path));
+git("add", "--", ...paths, "publication/last-batch.json");
 git("commit", "-m", "chore: publish verified market snapshot");
 git("push", "origin", branch);
 const pr = await github("/pulls", { method: "POST", body: JSON.stringify({ head: branch, base: "main",
