@@ -20,8 +20,22 @@ export const THEME_LIMITS = Object.freeze({
   maxDescriptionLength: 200,
   maxLocales: 12,
   maxOccasions: 4,
+  // 封套 v4（2026-12-20）：外形节奏、揭幕、角色、精灵图切帧与飞越经由点
+  maxActors: 2,
+  maxSpriteFrames: 64,
+  minSpriteFramePixels: 8,
+  spriteFPS: [1, 24],
+  flybyMaxVia: 6,
+  expandDurationMS: [350, 1000],
+  expandMaxBounce: 0.3,
+  revealDurationMS: [200, 2000],
+  revealMaxDelayMS: 1500,
+  revealSoftness: [0, 48],
+  actorHeight: [12, 48],
+  flybyTetherRelease: [0.05, 1],
+  flybyTetherWidth: [0.5, 4],
 });
-export const THEME_ENVELOPE_VERSION = 3;
+export const THEME_ENVELOPE_VERSION = 4;
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{2,127}$/;
 const ITEM_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,31}$/;
@@ -33,11 +47,21 @@ const WEATHER = new Set(["off", "autumn_leaves", "snow", "rain", "thunderstorm"]
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const utf8 = text => Buffer.byteLength(text, "utf8");
 
-/** 主题实际需要的最低封套版本（与 Core requiredVersion 同一判定）。 */
+const present = value => value !== undefined && value !== null;
+const listOf = (theme, key) => (Array.isArray(theme?.[key]) ? theme[key] : []);
+const inRange = (value, [low, high]) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
+
+/**
+ * 主题实际需要的最低封套版本（与 Core requiredVersion 同一判定）。
+ * 旧版 App 解码会静默丢掉不认识的键（含素材的 frames、飞越的 via / fps 这类嵌套键），所以按用到的能力升版，让旧版拒绝。
+ */
 export function requiredThemeEnvelopeVersion(theme) {
-  const drifts = Array.isArray(theme?.drifts) ? theme.drifts : [];
-  if (Array.isArray(theme?.occasions) && theme.occasions.length) return 3;
-  return drifts.length || hasCanvas(theme) ? 2 : 1;
+  if (present(theme?.expand) || present(theme?.reveal) || listOf(theme, "actors").length
+    || listOf(theme, "assets").some(asset => present(asset?.frames))
+    || listOf(theme, "bursts").some(burst => (Array.isArray(burst?.via) && burst.via.length) || present(burst?.fps)
+      || present(burst?.tether) || present(burst?.easing) || burst?.trail === false)) return 4;
+  if (listOf(theme, "occasions").length) return 3;
+  return listOf(theme, "drifts").length || hasCanvas(theme) ? 2 : 1;
 }
 
 /** 画布非空才算（与 Core TrayThemeDocument.hasCanvas 一致）。 */
@@ -77,7 +101,7 @@ export function themeContractProblems(bytes, packageID, manifest) {
   const version = envelope.notchany_theme;
   const required = requiredThemeEnvelopeVersion(theme);
   if (!Number.isInteger(version) || version < 1 || version > THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 1–${THEME_ENVELOPE_VERSION}`);
-  else if (version < required) problems.push(`用到漂落物、脚本画布或节日窗口的主题须为封套 v${required}`);
+  else if (version < required) problems.push(`用到漂落物、脚本画布、节日窗口、外形动效、揭幕、角色、精灵图或飞越经由点的主题须为封套 v${required}`);
 
   if (utf8(JSON.stringify(theme)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON 超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
   if (theme.schema_version !== 1) problems.push("theme.schema_version 必须为 1");
@@ -103,8 +127,64 @@ export function themeContractProblems(bytes, packageID, manifest) {
     return value;
   };
   list("decorations", THEME_LIMITS.maxDecorations);
-  list("bursts", THEME_LIMITS.maxBursts);
+  const bursts = list("bursts", THEME_LIMITS.maxBursts);
   list("drifts", THEME_LIMITS.maxDrifts);
+  const actors = list("actors", THEME_LIMITS.maxActors);
+
+  // 飞越经由点与帧率
+  for (const burst of bursts) {
+    if (!object(burst)) continue;
+    if (burst.via !== undefined && (!Array.isArray(burst.via) || burst.via.length > THEME_LIMITS.flybyMaxVia)) {
+      problems.push(`theme.bursts 的 via 最多 ${THEME_LIMITS.flybyMaxVia} 个经由点`);
+    }
+    if (present(burst.fps) && !inRange(burst.fps, THEME_LIMITS.spriteFPS)) problems.push(`theme.bursts 的 fps 须在 ${THEME_LIMITS.spriteFPS.join("–")}`);
+    // 挂线：挂点必填；松手进度与线宽在上限内（挂点只能用托盘锚点等语义由 App 校验）
+    if (present(burst.tether)) {
+      const tether = burst.tether;
+      if (!object(tether) || !object(tether.anchor) || typeof tether.anchor.anchor !== "string"
+        || (present(tether.release) && !inRange(tether.release, THEME_LIMITS.flybyTetherRelease))
+        || (present(tether.width) && !inRange(tether.width, THEME_LIMITS.flybyTetherWidth))) {
+        problems.push(`theme.bursts 的 tether 须有挂点 anchor，release 在 ${THEME_LIMITS.flybyTetherRelease.join("–")}，width 在 ${THEME_LIMITS.flybyTetherWidth.join("–")}`);
+      }
+    }
+    if (present(burst.easing) && typeof burst.easing !== "string") problems.push("theme.bursts 的 easing 须是字符串");
+    if (present(burst.trail) && typeof burst.trail !== "boolean") problems.push("theme.bursts 的 trail 须是 true / false");
+  }
+
+  // 外形节奏：弹簧时长与回弹
+  if (present(theme.expand)) {
+    const expand = theme.expand;
+    if (!object(expand) || !Number.isInteger(expand.duration_ms) || !inRange(expand.duration_ms, THEME_LIMITS.expandDurationMS)
+      || (present(expand.bounce) && !inRange(expand.bounce, [0, THEME_LIMITS.expandMaxBounce]))) {
+      problems.push(`theme.expand 的 duration_ms 须在 ${THEME_LIMITS.expandDurationMS.join("–")}，bounce 须在 0–${THEME_LIMITS.expandMaxBounce}`);
+    }
+  }
+
+  // 揭幕：方式必填；时长、延迟与柔边在上限内（跟随对象、画布接管等语义由 App 校验）
+  if (present(theme.reveal)) {
+    const reveal = theme.reveal;
+    if (!object(reveal) || typeof reveal.preset !== "string" || !reveal.preset) problems.push("theme.reveal 必须是带 preset 的对象");
+    else {
+      if (present(reveal.duration_ms) && !(Number.isInteger(reveal.duration_ms) && inRange(reveal.duration_ms, THEME_LIMITS.revealDurationMS))) {
+        problems.push(`theme.reveal.duration_ms 须在 ${THEME_LIMITS.revealDurationMS.join("–")}`);
+      }
+      if (present(reveal.delay_ms) && !(Number.isInteger(reveal.delay_ms) && inRange(reveal.delay_ms, [0, THEME_LIMITS.revealMaxDelayMS]))) {
+        problems.push(`theme.reveal.delay_ms 须在 0–${THEME_LIMITS.revealMaxDelayMS}`);
+      }
+      if (present(reveal.softness) && !inRange(reveal.softness, THEME_LIMITS.revealSoftness)) {
+        problems.push(`theme.reveal.softness 须在 ${THEME_LIMITS.revealSoftness.join("–")}`);
+      }
+    }
+  }
+
+  // 角色：素材与片段必填、高度在上限内（片段帧号、行为参数由 App 校验）
+  for (const actor of actors) {
+    if (!object(actor)) continue;
+    if (typeof actor.asset !== "string" || !actor.asset || !object(actor.clips) || !inRange(actor.height, THEME_LIMITS.actorHeight)) {
+      problems.push(`theme.actors 须有 asset 与 clips，height 须在 ${THEME_LIMITS.actorHeight.join("–")}`);
+      break;
+    }
+  }
   if (theme.canvas !== undefined) {
     const canvas = theme.canvas;
     if (!object(canvas)) problems.push("theme.canvas 必须是对象");
@@ -143,6 +223,13 @@ export function themeContractProblems(bytes, packageID, manifest) {
       seen.add(id);
       if (asset.file !== `assets/${id}.png`) problems.push(`素材 ${id} 的 file 必须为 assets/${id}.png`);
       if (asset.scale !== undefined && (typeof asset.scale !== "number" || asset.scale < 1 || asset.scale > 3)) problems.push(`素材 ${id} 的 scale 须在 1–3`);
+      // 精灵图：列 × 行 ≤ 64，count 不超过列 × 行（整除与单帧像素在读出 PNG 尺寸后再查）
+      const sheet = present(asset.frames) ? asset.frames : null;
+      if (sheet && (!object(sheet) || !Number.isInteger(sheet.columns) || !Number.isInteger(sheet.rows) || sheet.columns < 1 || sheet.rows < 1
+        || sheet.columns * sheet.rows > THEME_LIMITS.maxSpriteFrames
+        || (present(sheet.count) && !(Number.isInteger(sheet.count) && sheet.count >= 1 && sheet.count <= sheet.columns * sheet.rows)))) {
+        problems.push(`素材 ${id} 的 frames 须为 1 列 1 行以上、最多 ${THEME_LIMITS.maxSpriteFrames} 帧，count 不超过列 × 行`);
+      }
       const data = envelope.assets[id];
       if (typeof data !== "string" || data.length % 4 !== 0 || !BASE64_PATTERN.test(data)) { problems.push(`素材 ${id} 缺少或不是 base64`); continue; }
       const png = Buffer.from(data, "base64");
@@ -152,6 +239,12 @@ export function themeContractProblems(bytes, packageID, manifest) {
         const { width, height } = readPngDimensions(png);
         const fits = value => value >= THEME_LIMITS.minAssetPixels && value <= THEME_LIMITS.maxAssetPixels;
         if (!fits(width) || !fits(height)) problems.push(`素材 ${id} 边长须在 ${THEME_LIMITS.minAssetPixels}–${THEME_LIMITS.maxAssetPixels}px（现 ${width}×${height}）`);
+        if (sheet && object(sheet) && Number.isInteger(sheet.columns) && Number.isInteger(sheet.rows) && sheet.columns >= 1 && sheet.rows >= 1) {
+          const minimum = THEME_LIMITS.minSpriteFramePixels;
+          if (width % sheet.columns || height % sheet.rows || width / sheet.columns < minimum || height / sheet.rows < minimum) {
+            problems.push(`素材 ${id} 的 ${width}×${height}px 须能整除成 ${sheet.columns} 列 × ${sheet.rows} 行，每帧至少 ${minimum}px`);
+          }
+        }
       } catch (error) {
         problems.push(`素材 ${id} 不是 PNG：${error.message}`);
       }
