@@ -63,7 +63,7 @@ themes/
 
 - 包 ID（`<namespace>/<slug>`）在动作包与主题之间全局唯一：已被动作包（含历史）使用的 ID 不能用作主题，反之亦然。
 - 主题文件的结构与上限与 App 一致（`scripts/theme-contract.mjs`）：素材最多 16 张 PNG、每张 4–512px 且 ≤256KB、
-  合计 ≤2MB，装饰 ≤24、一次性节目 ≤8、漂落物 ≤2，脚本画布 ≤256KB，封套 ≤4MB；用到漂落物或脚本画布须为封套 v2。
+  合计 ≤2MB，装饰 ≤24、一次性节目 ≤8、漂落物 ≤2，脚本画布 ≤256KB，封套 ≤4MB；用到漂落物或脚本画布须为封套 v2，节日窗口 v3，外形动效、角色、精灵图或飞越的经由点、帧率、挂线、速度曲线与星尘开关 v4。
 - 发布产物：`published-themes/`（快照与 `state.json`）、`history/themes/v1/`、`index/themes/v1/index.json`
   （根键 `themes`、`kind: "theme"`，与动作索引同一把 Ed25519 密钥签名为 `index.json.sig`）。只发布主题的批次不重建动作索引。
 - 带脚本画布的主题在索引里标 `has_canvas: true`；App 与官网在安装前要求用户先看过源码。
