@@ -68,11 +68,10 @@ test("only the canonical empty seeds may enable the theme pipeline", async () =>
   assert.ok(themeSeedProblem("published/state.json", THEME_SEED_STATE));
 });
 
-test("envelope v4: expand, reveal, actors, sprite frames and flyby via require v4 and stay within the App limits", () => {
+test("envelope v4: expand, actors, sprite frames and flyby via require v4 and stay within the App limits", () => {
   const sprite = [{ id: "lantern", file: "assets/lantern.png", scale: 3, frames: { columns: 4, rows: 4, count: 14 } }];
   const kitten = {
     expand: { duration_ms: 520, bounce: 0.1, repeat: "daily_first" },
-    reveal: { preset: "wipe", softness: 28, follow: { actor: "kitten" }, repeat: "daily_first" },
     assets: sprite,
     actors: [{ id: "kitten", asset: "lantern", height: 26, clips: { idle: { frames: [0] }, walk: { frames: [1, 2] }, jump: { frames: [3] } }, repeat: "every_expand" }],
     bursts: [{ id: "dash", preset: "flyby", asset: "lantern", via: [{ anchor: "content.center" }], fps: 12, repeat: "daily_first" }],
@@ -82,7 +81,7 @@ test("envelope v4: expand, reveal, actors, sprite frames and flyby via require v
   assert.deepEqual(problems(full), []);
   // 每一项单独出现都要 v4：旧版 App 会静默丢掉这些键（嵌套的 frames、via、fps 也一样）
   for (const theme of [
-    { expand: kitten.expand }, { reveal: { preset: "fade", repeat: "every_expand" } }, { actors: kitten.actors, assets: sprite },
+    { expand: kitten.expand }, { actors: kitten.actors, assets: sprite },
     { assets: sprite }, { bursts: [{ id: "dash", preset: "flyby", via: [{ anchor: "content.center" }] }] },
     { bursts: [{ id: "dash", preset: "flyby", fps: 10 }] },
     { bursts: [{ id: "swing", preset: "flyby", tether: { anchor: { anchor: "tray.top_center" } } }] },
@@ -97,10 +96,6 @@ test("envelope v4: expand, reveal, actors, sprite frames and flyby via require v
   const bad = theme => problems(themeEnvelope("alice/lanterns", { theme })).join("\n");
   assert.match(bad({ expand: { duration_ms: 300, repeat: "every_expand" } }), /expand 的 duration_ms 须在 350–1000/);
   assert.match(bad({ expand: { duration_ms: 500, bounce: 0.5, repeat: "every_expand" } }), /bounce 须在 0–0.3/);
-  assert.match(bad({ reveal: { repeat: "every_expand" } }), /reveal 必须是带 preset 的对象/);
-  assert.match(bad({ reveal: { preset: "wipe", duration_ms: 2500, repeat: "every_expand" } }), /duration_ms 须在 200–2000/);
-  assert.match(bad({ reveal: { preset: "wipe", delay_ms: 1600, repeat: "every_expand" } }), /delay_ms 须在 0–1500/);
-  assert.match(bad({ reveal: { preset: "wipe", softness: 60, repeat: "every_expand" } }), /softness 须在 0–48/);
   assert.match(bad({ actors: [kitten.actors[0], { ...kitten.actors[0], id: "b" }, { ...kitten.actors[0], id: "c" }], assets: sprite }), /actors 最多 2 项/);
   assert.match(bad({ actors: [{ ...kitten.actors[0], height: 60 }], assets: sprite }), /height 须在 12–48/);
   assert.match(bad({ bursts: [{ id: "dash", preset: "flyby", via: Array.from({ length: 7 }, () => ({ anchor: "content.center" })) }] }), /via 最多 6 个/);
@@ -111,6 +106,12 @@ test("envelope v4: expand, reveal, actors, sprite frames and flyby via require v
   assert.match(bad({ bursts: [{ id: "swing", preset: "flyby", tether: { anchor: { anchor: "tray.top_center" }, release: 0 } }] }), /release 在 0.05–1/);
   assert.match(bad({ bursts: [{ id: "swing", preset: "flyby", tether: { anchor: { anchor: "tray.top_center" }, width: 9 } }] }), /width 在 0.5–4/);
   assert.match(bad({ bursts: [{ id: "swing", preset: "flyby", trail: "no" }] }), /trail 须是 true \/ false/);
+  // 揭幕已随 App 去掉：残留的 reveal 键不校验、不要求 v4（App 解码时同样忽略）
+  assert.equal(themeEnvelope("alice/lanterns", { theme: { reveal: { preset: "wipe" } } }).notchany_theme, 1);
+  assert.equal(bad({ reveal: { preset: "wipe", duration_ms: 99999 } }), "");
+  // 角色片段的引入帧 lead 与长帧序列由 App 校验，契约照常放行
+  const leadClips = { ...kitten.actors[0].clips, sit: { lead: [0, 1, 2], frames: Array.from({ length: 40 }, (_, index) => index % 14), fps: 6 } };
+  assert.equal(bad({ actors: [{ ...kitten.actors[0], clips: leadClips }], assets: sprite }), "");
   // 精灵图：帧数上限、count、整除与单帧像素（测试图 512×512）
   const frames = value => bad({ assets: [{ id: "lantern", file: "assets/lantern.png", frames: value }] });
   assert.match(frames({ columns: 16, rows: 8 }), /最多 64 帧/);

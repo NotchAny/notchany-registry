@@ -20,7 +20,7 @@ export const THEME_LIMITS = Object.freeze({
   maxDescriptionLength: 200,
   maxLocales: 12,
   maxOccasions: 4,
-  // 封套 v4（2026-12-20）：外形节奏、揭幕、角色、精灵图切帧与飞越经由点
+  // 封套 v4（2026-12-20）：外形节奏、角色、精灵图切帧与飞越经由点（揭幕已于 2026-12-21 随 App 去掉）
   maxActors: 2,
   maxSpriteFrames: 64,
   minSpriteFramePixels: 8,
@@ -28,9 +28,6 @@ export const THEME_LIMITS = Object.freeze({
   flybyMaxVia: 6,
   expandDurationMS: [350, 1000],
   expandMaxBounce: 0.3,
-  revealDurationMS: [200, 2000],
-  revealMaxDelayMS: 1500,
-  revealSoftness: [0, 48],
   actorHeight: [12, 48],
   flybyTetherRelease: [0.05, 1],
   flybyTetherWidth: [0.5, 4],
@@ -56,7 +53,7 @@ const inRange = (value, [low, high]) => typeof value === "number" && Number.isFi
  * 旧版 App 解码会静默丢掉不认识的键（含素材的 frames、飞越的 via / fps 这类嵌套键），所以按用到的能力升版，让旧版拒绝。
  */
 export function requiredThemeEnvelopeVersion(theme) {
-  if (present(theme?.expand) || present(theme?.reveal) || listOf(theme, "actors").length
+  if (present(theme?.expand) || listOf(theme, "actors").length
     || listOf(theme, "assets").some(asset => present(asset?.frames))
     || listOf(theme, "bursts").some(burst => (Array.isArray(burst?.via) && burst.via.length) || present(burst?.fps)
       || present(burst?.tether) || present(burst?.easing) || burst?.trail === false)) return 4;
@@ -101,7 +98,7 @@ export function themeContractProblems(bytes, packageID, manifest) {
   const version = envelope.notchany_theme;
   const required = requiredThemeEnvelopeVersion(theme);
   if (!Number.isInteger(version) || version < 1 || version > THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 1–${THEME_ENVELOPE_VERSION}`);
-  else if (version < required) problems.push(`用到漂落物、脚本画布、节日窗口、外形动效、揭幕、角色、精灵图或飞越经由点的主题须为封套 v${required}`);
+  else if (version < required) problems.push(`用到漂落物、脚本画布、节日窗口、外形动效、角色、精灵图或飞越经由点的主题须为封套 v${required}`);
 
   if (utf8(JSON.stringify(theme)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON 超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
   if (theme.schema_version !== 1) problems.push("theme.schema_version 必须为 1");
@@ -160,24 +157,9 @@ export function themeContractProblems(bytes, packageID, manifest) {
     }
   }
 
-  // 揭幕：方式必填；时长、延迟与柔边在上限内（跟随对象、画布接管等语义由 App 校验）
-  if (present(theme.reveal)) {
-    const reveal = theme.reveal;
-    if (!object(reveal) || typeof reveal.preset !== "string" || !reveal.preset) problems.push("theme.reveal 必须是带 preset 的对象");
-    else {
-      if (present(reveal.duration_ms) && !(Number.isInteger(reveal.duration_ms) && inRange(reveal.duration_ms, THEME_LIMITS.revealDurationMS))) {
-        problems.push(`theme.reveal.duration_ms 须在 ${THEME_LIMITS.revealDurationMS.join("–")}`);
-      }
-      if (present(reveal.delay_ms) && !(Number.isInteger(reveal.delay_ms) && inRange(reveal.delay_ms, [0, THEME_LIMITS.revealMaxDelayMS]))) {
-        problems.push(`theme.reveal.delay_ms 须在 0–${THEME_LIMITS.revealMaxDelayMS}`);
-      }
-      if (present(reveal.softness) && !inRange(reveal.softness, THEME_LIMITS.revealSoftness)) {
-        problems.push(`theme.reveal.softness 须在 ${THEME_LIMITS.revealSoftness.join("–")}`);
-      }
-    }
-  }
+  // 揭幕（reveal）2026-12-21 随 App 去掉：App 解码时忽略残留的这个键、不计入封套 v4，这里同样不校验、不计版本
 
-  // 角色：素材与片段必填、高度在上限内（片段帧号、行为参数由 App 校验）
+  // 角色：素材与片段必填、高度在上限内（片段的帧号与引入帧 lead、行为参数由 App 校验）
   for (const actor of actors) {
     if (!object(actor)) continue;
     if (typeof actor.asset !== "string" || !actor.asset || !object(actor.clips) || !inRange(actor.height, THEME_LIMITS.actorHeight)) {
