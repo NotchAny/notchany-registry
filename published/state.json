@@ -289,20 +289,20 @@
     },
     "glzlaohuai/apk-installer": {
       "active": true,
-      "tree_hash": "bcf63fd9798330756792608b5d5c205ffd8646bd10b9796fff44cc8c7684062f",
-      "source_commit": "7bf0f40c4c10d81620f339eb8d99e8a78ff70a97",
+      "tree_hash": "112afd8e294851c769a89060c67e909a9638b0706dc9724bcd075f5e06bb8695",
+      "source_commit": "2cfecd9cb1aa67a3e03b1ec641eccba707e84223",
       "first_published_at": "2026-10-09T09:20:25Z",
       "release": {
-        "version": "1.0.2",
-        "sha256": "f8a6a653f7537260c71787d31eb9f44faa542210dbe5b9d4af76b0d4618003be",
-        "source_commit": "7bf0f40c4c10d81620f339eb8d99e8a78ff70a97",
-        "merged_at": "2026-11-03T07:52:01Z",
-        "published_at": "2026-11-03T07:52:00Z",
+        "version": "1.0.3",
+        "sha256": "6a6c7d0930bd1e9b3d7c9a00e3b093584859ea073822cf13223ddc69691a02ca",
+        "source_commit": "2cfecd9cb1aa67a3e03b1ec641eccba707e84223",
+        "merged_at": "2026-12-21T07:53:21Z",
+        "published_at": "2026-12-21T07:53:21Z",
         "pr": {
-          "number": 60,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/60",
-          "title": "Install APK 1.0.2: native notch selection and confirmation",
-          "body": "Move multi-device selection and debug/test APK confirmation into NotchAny's native notch interface. Device serials identify selections; cancellation, timeout, malformed replies, and unknown IDs cannot continue to installation. Single-device release installation keeps its direct path.\n\nRequires NotchAny 1.0.19. The 600-second action budget covers two 120-second interactions and the existing 240-second ADB timeout. English and Chinese marketplace screenshots now show the actual native picker rendered by 1.0.19 with sample emulator entries.\n\nValidation: six isolated Python tests cover stable IDs, cancellation/timeout without installation, exact boolean confirmation, malformed replies, and ADB target/test flags; CLI package validation passed. No APK was installed during validation. Physical Android devices, full-screen/Space transitions, and multiple monitors were not exercised.\n",
+          "number": 116,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/116",
+          "title": "apk-installer 1.0.3：设备选择显示市场名与厂商",
+          "body": "## 变更\n\n- 选择设备时，每台设备经 `adb shell getprop` 读取厂商与市场名（多台并行，单台超时 6 秒，失败时回落到 `adb devices -l` 的型号）。\n- 选择列表标题显示市场名（如「Xiaomi 14」「HUAWEI Mate 60 Pro」），没有市场名时用 `ro.product.model`（保留 `SM-S918U1` 中的连字符）。\n- 副标题改为「厂商 · 序列号」，不再与标题重复显示序列号；模拟器显示「模拟器 · emulator-5554」。\n- 新增词条 `emulator`（zh-Hans / en）。\n\n## Changes\n\n- The device picker reads each device's manufacturer and market name via `adb shell getprop` (in parallel, 6 s timeout per device, falling back to `adb devices -l`).\n- Picker rows show the market name as the title and \"Manufacturer · serial\" as the subtitle; emulators are labelled as such.\n\n## 验证\n\n- 两台真机（Xiaomi 14、Samsung SM-S918U1）读取结果正确；模拟器、Redmi/iQOO 子品牌、getprop 失败等情况离线覆盖。\n- 静默执行假 APK：流程到设备选择即按预期停止，未安装任何内容。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -856,6 +856,10 @@
     {
       "id": "29f7753a-2f8d-43a5-9be1-fcc024c0e70d",
       "candidate_commit": "f8338e43cd9fe7afac5615423f0ffc790c54290e"
+    },
+    {
+      "id": "2044e436-12ce-45eb-8e0c-95ccd763e688",
+      "candidate_commit": "2cfecd9cb1aa67a3e03b1ec641eccba707e84223"
     }
   ]
 }
