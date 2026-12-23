@@ -114,7 +114,9 @@ test("theme publication: only theme artifacts change, the action index stays byt
   assert.equal(entry.icon_path, `published-themes/${themeID}/icon.png`);
   assert.equal(entry.sha256, hash(theme));
   assert.equal(entry.has_canvas, false);
-  assert.equal(entry.envelope_version, 1);
+  assert.equal(entry.envelope_version, 5);
+  assert.equal(entry.emitter_count, 0);
+  assert.equal(entry.actor_count, 0);
   verifyIndexSignatureFile(join(repo, "index/themes/v1/index.json"), signing);
   assert.ok(existsSync(join(repo, `history/themes/v1/${themeID}.json`)));
   assert.ok(!existsSync(join(repo, `history/v1/${themeID}.json`)));

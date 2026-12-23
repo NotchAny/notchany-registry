@@ -58,7 +58,7 @@ themes/
 ```
 
 - Package IDs (`<namespace>/<slug>`) are unique across packages and themes: an ID used by a package (including its history) cannot be used by a theme, and vice versa.
-- Theme files follow the same structure and limits as the app (`scripts/theme-contract.mjs`): up to 16 PNG assets, each 4-512 px and <=256 KB, <=2 MB in total; <=24 decorations, <=8 bursts, <=2 drifts; a script canvas <=256 KB; an envelope <=4 MB. Themes that use drifts or a script canvas need envelope v2, festival windows v3, and the expand rhythm, actors, sprite frames or flyby via points, fps, tethers, easing and trail switches v4.
+- Theme files follow the same structure and limits as the app (`scripts/theme-contract.mjs`): up to 16 PNG assets, each 4-512 px and <=256 KB, <=2 MB in total; <=24 decorations (each with <=8 animation tracks of <=16 keyframes, path tracks with <=7 points, one-shot decorations finishing within 10 s), <=12 particle emitters, <=2 actors; a theme JSON <=64 KB; a script canvas <=256 KB; an envelope <=4 MB. Since the 2026-12-22 building-block rework the store accepts only envelope v5 with `schema_version: 2`; the old `bursts`, `drifts`, decoration `entrance` / `idle`, `glow.pulse` and actor `behavior` keys are rejected with the replacement to use (emitters, tracks, locomotion and reactions).
 - Publication artifacts: `published-themes/` (snapshot and `state.json`), `history/themes/v1/`, and `index/themes/v1/index.json` (root key `themes`, `kind: "theme"`, signed with the same Ed25519 key as `index.json.sig`). A batch that only publishes themes never rebuilds the action indexes.
 - Themes with a script canvas are marked `has_canvas: true` in the index; the app and the website require users to review the source before installing.
 
