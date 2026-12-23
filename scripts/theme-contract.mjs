@@ -13,26 +13,30 @@ export const THEME_LIMITS = Object.freeze({
   maxAssetBytes: 256 * 1024,
   maxTotalAssetBytes: 2 * 1024 * 1024,
   maxDecorations: 24,
-  maxBursts: 8,
-  maxDrifts: 2,
   maxCanvasBytes: 256 * 1024,
   maxNameLength: 40,
   maxDescriptionLength: 200,
   maxLocales: 12,
   maxOccasions: 4,
-  // 封套 v4（2026-12-20）：外形节奏、角色、精灵图切帧与飞越经由点（揭幕已于 2026-12-21 随 App 去掉）
   maxActors: 2,
   maxSpriteFrames: 64,
   minSpriteFramePixels: 8,
   spriteFPS: [1, 24],
-  flybyMaxVia: 6,
   expandDurationMS: [350, 1000],
   expandMaxBounce: 0.3,
   actorHeight: [12, 48],
-  flybyTetherRelease: [0.05, 1],
-  flybyTetherWidth: [0.5, 4],
+  // 积木化（schema 2 · 封套 v5，2026-12-22）：装饰的动画轨道、一次性装饰、粒子发射器
+  maxEmitters: 12,
+  maxTracksPerDecoration: 8,
+  maxKeysPerTrack: 16,
+  maxPathPoints: 7,
+  maxShowDurationMS: 10000,
+  tetherRelease: [0.05, 1],
+  tetherWidth: [0.5, 4],
 });
-export const THEME_ENVELOPE_VERSION = 4;
+/** 封套版本：积木化之后只认 v5（App 的最低与当前版本都是 5，旧主题须按新形状重做）。 */
+export const THEME_ENVELOPE_VERSION = 5;
+export const THEME_SCHEMA_VERSION = 2;
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{2,127}$/;
 const ITEM_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,31}$/;
@@ -49,17 +53,35 @@ const listOf = (theme, key) => (Array.isArray(theme?.[key]) ? theme[key] : []);
 const inRange = (value, [low, high]) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
 
 /**
- * 主题实际需要的最低封套版本（与 Core requiredVersion 同一判定）。
- * 旧版 App 解码会静默丢掉不认识的键（含素材的 frames、飞越的 via / fps 这类嵌套键），所以按用到的能力升版，让旧版拒绝。
+ * 主题需要的封套版本（与 Core requiredVersion 一致）：schema 2 的主题一律是 v5——
+ * 旧版 App 不认识轨道、一次性装饰与发射器，会把它们静默丢掉，所以整体升版让旧版拒绝。
  */
-export function requiredThemeEnvelopeVersion(theme) {
-  if (present(theme?.expand) || listOf(theme, "actors").length
-    || listOf(theme, "assets").some(asset => present(asset?.frames))
-    || listOf(theme, "bursts").some(burst => (Array.isArray(burst?.via) && burst.via.length) || present(burst?.fps)
-      || present(burst?.tether) || present(burst?.easing) || burst?.trail === false)) return 4;
-  if (listOf(theme, "occasions").length) return 3;
-  return listOf(theme, "drifts").length || hasCanvas(theme) ? 2 : 1;
+export function requiredThemeEnvelopeVersion() {
+  return THEME_ENVELOPE_VERSION;
 }
+
+/** schema 1 留下的键：App 不再解读（校验报 obsolete_key），这里直接拒绝并给出改法。 */
+function obsoleteKeyProblems(theme, problems) {
+  if (present(theme?.bursts)) problems.push("theme.bursts 是旧格式（一次性节目）：改用 emitters（粒子发射器，模板 emitter.fireworks / confetti / sparkle）或一次性装饰（decorations[].once + tracks，模板 motion.flyby）");
+  if (present(theme?.drifts)) problems.push("theme.drifts 是旧格式（漂落物）：改用带 landing 的 emitters（模板 emitter.petals / red_packets）");
+  for (const decoration of listOf(theme, "decorations")) {
+    if (!object(decoration)) continue;
+    if (present(decoration.entrance) || present(decoration.idle)) {
+      problems.push(`theme.decorations.${decoration.id} 的 entrance / idle 是旧格式：改用 tracks（模板 entrance.* / idle.*）`);
+    }
+    if (object(decoration.glow) && present(decoration.glow.pulse)) {
+      problems.push(`theme.decorations.${decoration.id} 的 glow.pulse 是旧格式：改用 property 为 glow 的轨道`);
+    }
+  }
+  for (const actor of listOf(theme, "actors")) {
+    if (object(actor) && present(actor.behavior)) problems.push(`theme.actors.${actor.id} 的 behavior 是旧格式：改用 locomotion 与 reactions`);
+  }
+}
+
+/** 关键帧：[时刻毫秒, 值] 或 [时刻毫秒, 值, "缓动"]，时刻在 0–10 秒内（递增、值域等语义由 App 校验）。 */
+const validKey = key => Array.isArray(key) && (key.length === 2 || key.length === 3)
+  && typeof key[0] === "number" && Number.isFinite(key[0]) && key[0] >= 0 && key[0] <= THEME_LIMITS.maxShowDurationMS
+  && typeof key[1] === "number" && Number.isFinite(key[1]) && (key.length === 2 || typeof key[2] === "string");
 
 /** 画布非空才算（与 Core TrayThemeDocument.hasCanvas 一致）。 */
 export function hasCanvas(theme) {
@@ -96,12 +118,11 @@ export function themeContractProblems(bytes, packageID, manifest) {
   if (extra.length) problems.push(`封套不允许的字段：${extra.join(", ")}`);
   const theme = envelope.theme;
   const version = envelope.notchany_theme;
-  const required = requiredThemeEnvelopeVersion(theme);
-  if (!Number.isInteger(version) || version < 1 || version > THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 1–${THEME_ENVELOPE_VERSION}`);
-  else if (version < required) problems.push(`用到漂落物、脚本画布、节日窗口、外形动效、角色、精灵图或飞越经由点的主题须为封套 v${required}`);
+  if (version !== THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 ${THEME_ENVELOPE_VERSION}（旧版主题请在新版 App 里按积木形状重做后再发布）`);
 
   if (utf8(JSON.stringify(theme)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON 超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
-  if (theme.schema_version !== 1) problems.push("theme.schema_version 必须为 1");
+  if (theme.schema_version !== THEME_SCHEMA_VERSION) problems.push(`theme.schema_version 必须为 ${THEME_SCHEMA_VERSION}`);
+  obsoleteKeyProblems(theme, problems);
   const expectedID = marketThemeID(packageID);
   if (typeof theme.id !== "string" || !ID_PATTERN.test(theme.id)) problems.push("theme.id 不合法");
   else if (theme.id !== expectedID) problems.push(`theme.id 必须为 ${expectedID}（发布向导会自动改写）`);
@@ -123,29 +144,54 @@ export function themeContractProblems(bytes, packageID, manifest) {
     if (new Set(ids).size !== ids.length) problems.push(`theme.${key} 的 id 重复`);
     return value;
   };
-  list("decorations", THEME_LIMITS.maxDecorations);
-  const bursts = list("bursts", THEME_LIMITS.maxBursts);
-  list("drifts", THEME_LIMITS.maxDrifts);
+  const decorations = list("decorations", THEME_LIMITS.maxDecorations);
+  const emitters = list("emitters", THEME_LIMITS.maxEmitters);
   const actors = list("actors", THEME_LIMITS.maxActors);
 
-  // 飞越经由点与帧率
-  for (const burst of bursts) {
-    if (!object(burst)) continue;
-    if (burst.via !== undefined && (!Array.isArray(burst.via) || burst.via.length > THEME_LIMITS.flybyMaxVia)) {
-      problems.push(`theme.bursts 的 via 最多 ${THEME_LIMITS.flybyMaxVia} 个经由点`);
-    }
-    if (present(burst.fps) && !inRange(burst.fps, THEME_LIMITS.spriteFPS)) problems.push(`theme.bursts 的 fps 须在 ${THEME_LIMITS.spriteFPS.join("–")}`);
-    // 挂线：挂点必填；松手进度与线宽在上限内（挂点只能用托盘锚点等语义由 App 校验）
-    if (present(burst.tether)) {
-      const tether = burst.tether;
-      if (!object(tether) || !object(tether.anchor) || typeof tether.anchor.anchor !== "string"
-        || (present(tether.release) && !inRange(tether.release, THEME_LIMITS.flybyTetherRelease))
-        || (present(tether.width) && !inRange(tether.width, THEME_LIMITS.flybyTetherWidth))) {
-        problems.push(`theme.bursts 的 tether 须有挂点 anchor，release 在 ${THEME_LIMITS.flybyTetherRelease.join("–")}，width 在 ${THEME_LIMITS.flybyTetherWidth.join("–")}`);
+  // 装饰：动画轨道的条数与关键帧、路径点、挂线，一次性装饰须在 10 秒内播完（属性、缓动与幅度上限由 App 校验）
+  for (const decoration of decorations) {
+    if (!object(decoration)) continue;
+    const label = `theme.decorations.${decoration.id}`;
+    if (present(decoration.tracks)) {
+      if (!Array.isArray(decoration.tracks) || decoration.tracks.length > THEME_LIMITS.maxTracksPerDecoration) {
+        problems.push(`${label}.tracks 最多 ${THEME_LIMITS.maxTracksPerDecoration} 条`);
+      } else {
+        for (const track of decoration.tracks) {
+          if (!object(track) || typeof track.property !== "string") { problems.push(`${label}.tracks 的每条轨道须有 property`); break; }
+          if (present(track.keys) && (!Array.isArray(track.keys) || track.keys.length > THEME_LIMITS.maxKeysPerTrack || !track.keys.every(validKey))) {
+            problems.push(`${label}.tracks 的 keys 最多 ${THEME_LIMITS.maxKeysPerTrack} 个，形如 [时刻毫秒(0–${THEME_LIMITS.maxShowDurationMS}), 值, "缓动"?]`);
+          }
+          if (present(track.to) && (!Array.isArray(track.to) || track.to.length > THEME_LIMITS.maxPathPoints)) {
+            problems.push(`${label}.tracks 的路径 to 最多 ${THEME_LIMITS.maxPathPoints} 个点`);
+          }
+          if (present(track.fps) && !inRange(track.fps, THEME_LIMITS.spriteFPS)) problems.push(`${label}.tracks 的 fps 须在 ${THEME_LIMITS.spriteFPS.join("–")}`);
+          if (present(track.tether)) {
+            const tether = track.tether;
+            if (!object(tether) || !object(tether.anchor) || typeof tether.anchor.anchor !== "string"
+              || (present(tether.release) && !inRange(tether.release, THEME_LIMITS.tetherRelease))
+              || (present(tether.width) && !inRange(tether.width, THEME_LIMITS.tetherWidth))) {
+              problems.push(`${label}.tracks 的 tether 须有挂点 anchor，release 在 ${THEME_LIMITS.tetherRelease.join("–")}，width 在 ${THEME_LIMITS.tetherWidth.join("–")}`);
+            }
+          }
+        }
       }
     }
-    if (present(burst.easing) && typeof burst.easing !== "string") problems.push("theme.bursts 的 easing 须是字符串");
-    if (present(burst.trail) && typeof burst.trail !== "boolean") problems.push("theme.bursts 的 trail 须是 true / false");
+    if (present(decoration.once)) {
+      const once = decoration.once;
+      const start = present(once?.start_ms) ? once.start_ms : 0;
+      if (!object(once) || !Number.isInteger(start) || start < 0 || !Number.isInteger(once.duration_ms) || once.duration_ms <= 0
+        || start + once.duration_ms > THEME_LIMITS.maxShowDurationMS || typeof once.repeat !== "string") {
+        problems.push(`${label}.once 须有 duration_ms 与 repeat，并在展开后 ${THEME_LIMITS.maxShowDurationMS / 1000} 秒内播完`);
+      }
+    }
+  }
+
+  // 粒子发射器：发射、外观与运动须是对象（数值上限、二级发射与预算由 App 校验）
+  for (const emitter of emitters) {
+    if (!object(emitter)) continue;
+    if (!object(emitter.particle) || (present(emitter.emission) && !object(emitter.emission)) || (present(emitter.motion) && !object(emitter.motion))) {
+      problems.push(`theme.emitters.${emitter.id} 须有 particle 对象，emission / motion 须是对象`);
+    }
   }
 
   // 外形节奏：弹簧时长与回弹
@@ -159,7 +205,7 @@ export function themeContractProblems(bytes, packageID, manifest) {
 
   // 揭幕（reveal）2026-12-21 随 App 去掉：App 解码时忽略残留的这个键、不计入封套 v4，这里同样不校验、不计版本
 
-  // 角色：素材与片段必填、高度在上限内（片段的帧号与引入帧 lead、行为参数由 App 校验）
+  // 角色：素材与片段必填、高度在上限内（片段的帧号与引入帧 lead、移动方式与反应由 App 校验）
   for (const actor of actors) {
     if (!object(actor)) continue;
     if (typeof actor.asset !== "string" || !actor.asset || !object(actor.clips) || !inRange(actor.height, THEME_LIMITS.actorHeight)) {
@@ -238,13 +284,13 @@ export function themeContractProblems(bytes, packageID, manifest) {
   return { problems, envelope };
 }
 
-/** 索引里披露的能力：带脚本画布的主题在商店与安装确认里要先看源码。 */
+/** 索引里披露的能力：带脚本画布的主题在商店与安装确认里要先看源码。发射器只数顶层的（二级发射器 sub_only 不算）。 */
 export function themeCapabilities(theme) {
   return {
     weather: WEATHER.has(theme?.weather) ? theme.weather : null,
     has_canvas: hasCanvas(theme),
-    has_drifts: Array.isArray(theme?.drifts) && theme.drifts.length > 0,
-    decoration_count: Array.isArray(theme?.decorations) ? theme.decorations.length : 0,
-    burst_count: Array.isArray(theme?.bursts) ? theme.bursts.length : 0,
+    decoration_count: listOf(theme, "decorations").length,
+    emitter_count: listOf(theme, "emitters").filter(emitter => !emitter?.sub_only).length,
+    actor_count: listOf(theme, "actors").length,
   };
 }
