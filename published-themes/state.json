@@ -32,12 +32,53 @@
         ],
         "approved_by": []
       }
+    },
+    "glzlaohuai/phantom-blade-zero": {
+      "active": true,
+      "tree_hash": "8b2d5f9bd259f2897902d3f72532b705d6d216afad88ee206034bfb3b4fba596",
+      "source_commit": "44d32bd622d93a478b5114f3bd496b4698a1356d",
+      "first_published_at": "2026-12-24T09:24:12Z",
+      "release": {
+        "version": "7.0.0",
+        "sha256": "0bd5506158a28f15f3044c0bb1b4362f8bce55a24ce50b20ab9882113aa38727",
+        "source_commit": "44d32bd622d93a478b5114f3bd496b4698a1356d",
+        "merged_at": "2026-12-24T09:24:13Z",
+        "published_at": "2026-12-24T09:24:12Z",
+        "pr": {
+          "number": 121,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/121",
+          "title": "Add theme Phantom Blade: Frostbound Duel",
+          "body": "",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          },
+          {
+            "github_user_id": "41898282",
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+          }
+        ],
+        "approved_by": []
+      }
     }
   },
   "decisions": [
     {
       "id": "3fd63c12-7de5-4ac6-9f65-72ed0c733b9b",
       "candidate_commit": "97bcad08146cbbb47c6320192040d168895a33e7"
+    },
+    {
+      "id": "dbc511c5-1be5-42ee-ada8-0a54f7be607d",
+      "candidate_commit": "44d32bd622d93a478b5114f3bd496b4698a1356d"
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "default_locale" : "zh-Hans",
+  "license" : "MIT",
+  "manifest_version" : 1,
+  "names" : {
+    "en" : "Phantom Blade: Frostbound Duel",
+    "zh-Hans" : "影之刃零 · 凛霜封魂"
+  },
+  "summaries" : {
+    "en" : "Dark wuxia theme: red-silk bronze bell, Baiying frost blade & rooftop duel.",
+    "zh-Hans" : "左下镇魂铜铃萦绕飘散舞动的猩红丝线，右下伫立雪银长刃白影，双侠自适应立于按钮与组件顶面演绎冰封漫步与破冰激战"
+  },
+  "version" : "7.0.0"
+}
