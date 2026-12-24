@@ -17,6 +17,6 @@ export function themeEnvelope(packageID = "alice/lanterns", overrides = {}) {
     decorations: [{ id: "lantern", asset: "lantern", anchor: "band.left_inner", mirror_pair: true }],
     ...overrides.theme,
   };
-  return { notchany_theme: overrides.version ?? requiredThemeEnvelopeVersion(), theme, assets: { lantern: png.toString("base64"), ...overrides.assets } };
+  return { notchany_theme: overrides.version ?? requiredThemeEnvelopeVersion(theme), theme, assets: { lantern: png.toString("base64"), ...overrides.assets } };
 }
 
