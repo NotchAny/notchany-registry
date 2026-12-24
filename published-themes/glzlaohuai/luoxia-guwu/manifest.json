@@ -1,0 +1,14 @@
+{
+  "default_locale" : "zh-Hans",
+  "license" : "MIT",
+  "manifest_version" : 1,
+  "names" : {
+    "en" : "Sunset Over Autumn Water",
+    "zh-Hans" : "落霞孤鹜"
+  },
+  "summaries" : {
+    "en" : "Drifting sunset clouds, gulls in flight, and a sun sinking into shimmering water",
+    "zh-Hans" : "落霞与孤鹜齐飞，秋水共长天一色——暮色长天里晚霞缓缓流动，几只海鸥逆光掠过，夕阳半沉秋水，波光粼粼，水天同色"
+  },
+  "version" : "1.0.0"
+}

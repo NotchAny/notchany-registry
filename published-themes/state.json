@@ -1,5 +1,43 @@
 {
   "schema": 1,
-  "packages": {},
-  "decisions": []
+  "packages": {
+    "glzlaohuai/luoxia-guwu": {
+      "active": true,
+      "tree_hash": "126079a3eb6159c2125e1ab5a4ac7c9e3e373b56f30bc21e12c07b8db9346a41",
+      "source_commit": "97bcad08146cbbb47c6320192040d168895a33e7",
+      "first_published_at": "2026-12-24T04:11:28Z",
+      "release": {
+        "version": "1.0.0",
+        "sha256": "0ecc5f045e7dc62dc94acbc2141672e6a707be341578d9dead617731ce1f1d79",
+        "source_commit": "97bcad08146cbbb47c6320192040d168895a33e7",
+        "merged_at": "2026-12-24T04:11:28Z",
+        "published_at": "2026-12-24T04:11:28Z",
+        "pr": {
+          "number": 119,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/119",
+          "title": "Add theme Sunset Over Autumn Water",
+          "body": "",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "3fd63c12-7de5-4ac6-9f65-72ed0c733b9b",
+      "candidate_commit": "97bcad08146cbbb47c6320192040d168895a33e7"
+    }
+  ]
 }

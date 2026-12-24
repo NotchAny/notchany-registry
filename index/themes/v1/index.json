@@ -1,6 +1,41 @@
 {
   "index_schema": 1,
   "kind": "theme",
-  "generated_at": "2026-12-15T08:05:52Z",
-  "themes": []
+  "generated_at": "2026-12-24T04:11:28Z",
+  "themes": [
+    {
+      "names": {
+        "en": "Sunset Over Autumn Water",
+        "zh-Hans": "落霞孤鹜"
+      },
+      "summaries": {
+        "en": "Drifting sunset clouds, gulls in flight, and a sun sinking into shimmering water",
+        "zh-Hans": "落霞与孤鹜齐飞，秋水共长天一色——暮色长天里晚霞缓缓流动，几只海鸥逆光掠过，夕阳半沉秋水，波光粼粼，水天同色"
+      },
+      "default_locale": "zh-Hans",
+      "version": "1.0.0",
+      "tags": [],
+      "license": "MIT",
+      "package_id": "glzlaohuai/luoxia-guwu",
+      "path": "published-themes/glzlaohuai/luoxia-guwu/theme.notchany.json",
+      "icon_path": "published-themes/glzlaohuai/luoxia-guwu/icon.png",
+      "history_path": "history/themes/v1/glzlaohuai/luoxia-guwu.json",
+      "id": "market.glzlaohuai.luoxia-guwu",
+      "kind": "theme",
+      "envelope_version": 5,
+      "sha256": "0ecc5f045e7dc62dc94acbc2141672e6a707be341578d9dead617731ce1f1d79",
+      "size_bytes": 115124,
+      "weather": "off",
+      "has_canvas": true,
+      "decoration_count": 0,
+      "emitter_count": 0,
+      "actor_count": 0,
+      "screenshots": [
+        "published-themes/glzlaohuai/luoxia-guwu/screenshots/1.png",
+        "published-themes/glzlaohuai/luoxia-guwu/screenshots/2.png"
+      ],
+      "published_at": "2026-12-24T04:11:28Z",
+      "updated_at": "2026-12-24T04:11:28Z"
+    }
+  ]
 }
