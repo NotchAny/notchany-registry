@@ -6,6 +6,7 @@ import { marketThemeID } from "./kinds.mjs";
 
 export const THEME_LIMITS = Object.freeze({
   maxEnvelopeBytes: 4 * 1024 * 1024,
+  // 不含脚本画布（画布源码另计 maxCanvasBytes），与 App 2026-12-24 起的口径一致
   maxDocumentBytes: 64 * 1024,
   maxAssets: 16,
   minAssetPixels: 4,
@@ -34,8 +35,12 @@ export const THEME_LIMITS = Object.freeze({
   tetherRelease: [0.05, 1],
   tetherWidth: [0.5, 4],
 });
-/** 封套版本：积木化之后只认 v5（App 的最低与当前版本都是 5，旧主题须按新形状重做）。 */
-export const THEME_ENVELOPE_VERSION = 5;
+/**
+ * 封套版本：积木化之后最低 v5（旧主题须按新形状重做）；v6 = 文档连同脚本画布超过 64 KiB。
+ * 画布从文档体积里拆出来单算后才会出现：App 1.0.32 及更早仍按混算校验、装上也通不过，升版让它们在下载前就明确拒绝。
+ */
+export const THEME_MIN_ENVELOPE_VERSION = 5;
+export const THEME_ENVELOPE_VERSION = 6;
 export const THEME_SCHEMA_VERSION = 2;
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{2,127}$/;
@@ -53,11 +58,12 @@ const listOf = (theme, key) => (Array.isArray(theme?.[key]) ? theme[key] : []);
 const inRange = (value, [low, high]) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
 
 /**
- * 主题需要的封套版本（与 Core requiredVersion 一致）：schema 2 的主题一律是 v5——
- * 旧版 App 不认识轨道、一次性装饰与发射器，会把它们静默丢掉，所以整体升版让旧版拒绝。
+ * 主题需要的封套版本（与 Core requiredVersion 一致）：schema 2 的主题至少是 v5——
+ * 旧版 App 不认识轨道、一次性装饰与发射器，会把它们静默丢掉，所以整体升版让旧版拒绝；
+ * 文档连同脚本画布超过 64 KiB 时是 v6。App 按 Swift 编码计（转义斜杠，字节只多不少）：这里判 v6 时 App 必然也写了 v6，不会误拒。
  */
-export function requiredThemeEnvelopeVersion() {
-  return THEME_ENVELOPE_VERSION;
+export function requiredThemeEnvelopeVersion(theme) {
+  return utf8(JSON.stringify(theme ?? {})) > THEME_LIMITS.maxDocumentBytes ? 6 : THEME_MIN_ENVELOPE_VERSION;
 }
 
 /** schema 1 留下的键：App 不再解读（校验报 obsolete_key），这里直接拒绝并给出改法。 */
@@ -118,9 +124,14 @@ export function themeContractProblems(bytes, packageID, manifest) {
   if (extra.length) problems.push(`封套不允许的字段：${extra.join(", ")}`);
   const theme = envelope.theme;
   const version = envelope.notchany_theme;
-  if (version !== THEME_ENVELOPE_VERSION) problems.push(`notchany_theme 必须为 ${THEME_ENVELOPE_VERSION}（旧版主题请在新版 App 里按积木形状重做后再发布）`);
+  if (!Number.isInteger(version) || version < THEME_MIN_ENVELOPE_VERSION || version > THEME_ENVELOPE_VERSION) {
+    problems.push(`notchany_theme 必须为 ${THEME_MIN_ENVELOPE_VERSION}–${THEME_ENVELOPE_VERSION}（旧版主题请在新版 App 里按积木形状重做后再发布）`);
+  } else if (version < requiredThemeEnvelopeVersion(theme)) {
+    problems.push(`文档连同脚本画布超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB 的主题须为封套 v${requiredThemeEnvelopeVersion(theme)}（用新版 App 重新发布）`);
+  }
 
-  if (utf8(JSON.stringify(theme)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON 超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
+  const { canvas: _canvas, ...withoutCanvas } = theme;
+  if (utf8(JSON.stringify(withoutCanvas)) > THEME_LIMITS.maxDocumentBytes) problems.push(`主题 JSON（不含脚本画布）超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB`);
   if (theme.schema_version !== THEME_SCHEMA_VERSION) problems.push(`theme.schema_version 必须为 ${THEME_SCHEMA_VERSION}`);
   obsoleteKeyProblems(theme, problems);
   const expectedID = marketThemeID(packageID);

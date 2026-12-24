@@ -36,8 +36,8 @@ test("assets must be declared, decodable PNGs within the limits", () => {
   assert.match(problems(wrongFile).join("\n"), /file 必须为 assets\/lantern\.png/);
 });
 
-test("only envelope v5 with schema 2 is accepted, old-format keys are rejected with guidance, and limits are enforced", () => {
-  assert.match(problems(themeEnvelope("alice/lanterns", { version: 4 })).join("\n"), /notchany_theme 必须为 5/);
+test("only envelopes v5–v6 with schema 2 are accepted, old-format keys are rejected with guidance, and limits are enforced", () => {
+  assert.match(problems(themeEnvelope("alice/lanterns", { version: 4 })).join("\n"), /notchany_theme 必须为 5–6/);
   assert.match(problems(themeEnvelope("alice/lanterns", { theme: { schema_version: 1 } })).join("\n"), /schema_version 必须为 2/);
   const old = problems(themeEnvelope("alice/lanterns", { theme: {
     bursts: [{ id: "fw", preset: "fireworks" }],
@@ -59,6 +59,20 @@ test("only envelope v5 with schema 2 is accepted, old-format keys are rejected w
   const many = themeEnvelope("alice/lanterns", { theme: { decorations: Array.from({ length: 25 }, (_, i) => ({ id: `d${i}`, asset: "lantern" })) } });
   assert.match(problems(many).join("\n"), /decorations 最多 24 项/);
   assert.match(problems({ ...themeEnvelope(), extra: true }).join("\n"), /不允许的字段：extra/);
+});
+
+test("the script canvas is counted on its own: a 100 KiB canvas passes as envelope v6 and v5 is refused", () => {
+  const big = themeEnvelope("alice/lanterns", { theme: { canvas: { html: "", css: "", javascript: "// " + "x".repeat(100 * 1024) } } });
+  assert.equal(big.notchany_theme, 6);
+  assert.deepEqual(problems(big), []);
+  assert.match(problems({ ...big, notchany_theme: 5 }).join("\n"), /须为封套 v6/);
+  // 不含画布的部分超过 64 KiB 仍然拒绝
+  const bloated = themeEnvelope("alice/lanterns", { theme: { names: { "zh-Hans": "灯笼", en: "x".repeat(64 * 1024) } } });
+  assert.match(problems(bloated).join("\n"), /主题 JSON（不含脚本画布）超过 64 KiB/);
+  // 小主题仍是 v5；不超过当前版本的 v6 也接受（与 App 解码一致）
+  assert.equal(themeEnvelope().notchany_theme, 5);
+  assert.deepEqual(problems({ ...themeEnvelope(), notchany_theme: 6 }), []);
+  assert.match(problems({ ...themeEnvelope(), notchany_theme: 7 }).join("\n"), /notchany_theme 必须为 5–6/);
 });
 
 test("schema 2 blocks: tracks, one-shot decorations and emitters stay within the App limits", () => {
