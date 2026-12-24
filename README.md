@@ -163,3 +163,4 @@ The download service source and Cloudflare configuration live in the private Sit
 | `scripts/authorize-pr.mjs` | Single-package scope and Market permission validation run from the trusted default branch |
 | `scripts/notify-release.mjs` | Compatibility entry point that reconciles the published snapshot |
 | `scripts/reconcile-market.mjs` | Registry-to-Market state reconciliation that preserves existing owners |
+
