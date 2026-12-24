@@ -36,8 +36,8 @@ test("assets must be declared, decodable PNGs within the limits", () => {
   assert.match(problems(wrongFile).join("\n"), /file 必须为 assets\/lantern\.png/);
 });
 
-test("only envelopes v5–v6 with schema 2 are accepted, old-format keys are rejected with guidance, and limits are enforced", () => {
-  assert.match(problems(themeEnvelope("alice/lanterns", { version: 4 })).join("\n"), /notchany_theme 必须为 5–6/);
+test("only envelopes v5–v7 with schema 2 are accepted, old-format keys are rejected with guidance, and limits are enforced", () => {
+  assert.match(problems(themeEnvelope("alice/lanterns", { version: 4 })).join("\n"), /notchany_theme 必须为 5–7/);
   assert.match(problems(themeEnvelope("alice/lanterns", { theme: { schema_version: 1 } })).join("\n"), /schema_version 必须为 2/);
   const old = problems(themeEnvelope("alice/lanterns", { theme: {
     bursts: [{ id: "fw", preset: "fireworks" }],
@@ -69,10 +69,29 @@ test("the script canvas is counted on its own: a 100 KiB canvas passes as envelo
   // 不含画布的部分超过 64 KiB 仍然拒绝
   const bloated = themeEnvelope("alice/lanterns", { theme: { names: { "zh-Hans": "灯笼", en: "x".repeat(64 * 1024) } } });
   assert.match(problems(bloated).join("\n"), /主题 JSON（不含脚本画布）超过 64 KiB/);
-  // 小主题仍是 v5；不超过当前版本的 v6 也接受（与 App 解码一致）
+  // 小主题仍是 v5；不超过当前版本的 v6、v7 也接受（与 App 解码一致）
   assert.equal(themeEnvelope().notchany_theme, 5);
   assert.deepEqual(problems({ ...themeEnvelope(), notchany_theme: 6 }), []);
-  assert.match(problems({ ...themeEnvelope(), notchany_theme: 7 }).join("\n"), /notchany_theme 必须为 5–6/);
+  assert.deepEqual(problems({ ...themeEnvelope(), notchany_theme: 7 }), []);
+  assert.match(problems({ ...themeEnvelope(), notchany_theme: 8 }).join("\n"), /notchany_theme 必须为 5–7/);
+});
+
+test("a canvas that reads theme assets is envelope v7; its asset list and show duration are checked", () => {
+  const canvas = extra => ({ canvas: { html: "<img>", css: "", javascript: "1", ...extra } });
+  const reading = themeEnvelope("alice/lanterns", { theme: canvas({ assets: ["lantern"], show_duration_ms: 15000 }) });
+  assert.equal(reading.notchany_theme, 7);
+  assert.deepEqual(problems(reading), []);
+  // 声明了素材却写成 v6：旧版本加载不出这些图，拒绝
+  assert.match(problems({ ...reading, notchany_theme: 6 }).join("\n"), /声明了素材（canvas\.assets）的主题须为封套 v7/);
+  // 只声明开场时长不升版；时长不设上限
+  assert.equal(themeEnvelope("alice/lanterns", { theme: canvas({ show_duration_ms: 600000 }) }).notchany_theme, 5);
+  assert.deepEqual(problems(themeEnvelope("alice/lanterns", { theme: canvas({ show_duration_ms: 600000 }) })), []);
+  const bad = theme => problems(themeEnvelope("alice/lanterns", { theme, version: 7 })).join("\n");
+  assert.match(bad(canvas({ assets: ["ghost"] })), /"ghost" 不是已声明的素材/);
+  assert.match(bad(canvas({ assets: ["lantern", "lantern"] })), /重复声明了 lantern/);
+  assert.match(bad(canvas({ assets: "lantern" })), /canvas\.assets 必须是素材 id 的数组/);
+  assert.match(bad(canvas({ show_duration_ms: -1 })), /show_duration_ms 须为非负整数/);
+  assert.match(bad(canvas({ show_duration_ms: 1.5 })), /show_duration_ms 须为非负整数/);
 });
 
 test("schema 2 blocks: tracks, one-shot decorations and emitters stay within the App limits", () => {
