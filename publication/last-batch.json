@@ -1,29 +1,32 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "2cfecd9cb1aa67a3e03b1ec641eccba707e84223",
-    "decision_id": "2044e436-12ce-45eb-8e0c-95ccd763e688",
+    "candidate_commit": "97bcad08146cbbb47c6320192040d168895a33e7",
+    "decision_id": "3fd63c12-7de5-4ac6-9f65-72ed0c733b9b",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 116,
-        "head_sha": "a4343849e04535b18fbf9366b39bf1978ae9c179",
-        "base_sha": "756510778b78849f6b27c231c86a6226146094d5",
-        "package_id": "glzlaohuai/apk-installer",
-        "operation": "update",
+        "pr_number": 119,
+        "head_sha": "d5264e5c742d6f1e5b6c21cf0107ab935be56ce7",
+        "base_sha": "1146e69fe50ccb00115b89b8040a971996904863",
+        "package_id": "glzlaohuai/luoxia-guwu",
+        "operation": "create",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/apk-installer.json": "da92aa5c3f492f74b364f0b34e3c7f8fc9197b427206f90c50638b1615b10c56",
-      "index/v1/index.json": "e49c11ca7295e672f9c19383afbf507d4c0e406efa87744251840c565db7e832",
-      "index/v2/index.json": "a5afae51588d717481be31c9099f902e53f5ac2a1ba104b0116e75c9e7aed226",
-      "index/v2/index.json.sig": "df75f43905e2a3f9ef26ad03b2c3a3de0d05e1d7e64e5c304018d6e8cb7b40ff",
-      "published/glzlaohuai/apk-installer/manifest.json": "ba97f3523c1f49248177c65d0b64329ab238835d3e948782ca0f8151c3ee6f5c",
-      "published/glzlaohuai/apk-installer/package.notchany.json": "6a6c7d0930bd1e9b3d7c9a00e3b093584859ea073822cf13223ddc69691a02ca",
-      "published/state.json": "31a986f25ab78c550d90c6d43b51ca54aa274d959ce6a1fc4dc0c335dbbd0b78"
+      "history/themes/v1/glzlaohuai/luoxia-guwu.json": "92eaf33fd16393c701334f5e2ca033761af7187de883390f1f8db891c66af878",
+      "index/themes/v1/index.json": "3c9e9b5e8c96a161ff7eafa257b15ec86cd078fad1fd758d8b5ccadd1e9d16d2",
+      "index/themes/v1/index.json.sig": "002c7dd38945fd6ef1ed0af3f2ff7e327f4ab7a2119d114387493f27cc7caffc",
+      "published-themes/glzlaohuai/luoxia-guwu/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
+      "published-themes/glzlaohuai/luoxia-guwu/icon.png": "9c87ab7ed8ca35eb09d520e877687594ae5fb156c01fbb5e38db35853d2d4a66",
+      "published-themes/glzlaohuai/luoxia-guwu/manifest.json": "8de14a0037084922ca516aaeaf37fa9b7b46cfbe531a965523a4c1baef2be9e5",
+      "published-themes/glzlaohuai/luoxia-guwu/screenshots/1.png": "58f9e8b147bcec7cbabd0f142f6f79916f41dcaa0041cf47e9edd09cddd5d09f",
+      "published-themes/glzlaohuai/luoxia-guwu/screenshots/2.png": "13745cebca2cacf36f5278d38987af68c38fd957559aa766304d90b22ddaffbe",
+      "published-themes/glzlaohuai/luoxia-guwu/theme.notchany.json": "0ecc5f045e7dc62dc94acbc2141672e6a707be341578d9dead617731ce1f1d79",
+      "published-themes/state.json": "b49e90c9612f3f77417677018461ca0432f656dc29cf4634da2e3bfedfecfab9"
     }
   },
-  "signature": "6ad54e839721e4181ec433e8600d9ffea6706e96ddba9b831407832367b10e74"
+  "signature": "533cf9696e940e0cf8ea2cf670fea837d54d59c484a17aa14420454fb84c6f91"
 }
