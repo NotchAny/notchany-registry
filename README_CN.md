@@ -158,6 +158,8 @@ npm run build:index            # 重建 v1/v2 index 与 history（maintainer 用
 `deploy.yml`，新包即刻上架。该 token 是只授权 `NotchAny/notchany-site`、仅含 Actions 读写权限的
 fine-grained PAT，只能触发部署，不能读取 Cloudflare 凭据；Site 仓库只接受 Registry main 历史上的提交。
 未配置、过期或调度失败时发布照常完成，官网由 Site 仓库的整点 cron 兜底刷新。
+`Reconcile Market` workflow 每天和每次发布后都会检查该 token，失效或不足 14 天到期时任务失败，提醒更换。
+token 的 resource owner 是 `NotchAny` 组织，组织默认策略要求 366 天内到期，生成时不能选「永不过期」。
 
 ## CI 与 Market 配置
 
