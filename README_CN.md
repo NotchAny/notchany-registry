@@ -64,8 +64,9 @@ themes/
 - 包 ID（`<namespace>/<slug>`）在动作包与主题之间全局唯一：已被动作包（含历史）使用的 ID 不能用作主题，反之亦然。
 - 主题文件的结构与上限与 App 一致（`scripts/theme-contract.mjs`）：素材最多 16 张 PNG、每张 4–512px 且 ≤256KB、
   合计 ≤2MB，装饰 ≤24（每个 ≤8 条动画轨道、每条 ≤16 个关键帧，一次性装饰 10 秒内结束），粒子发射器 ≤12，角色 ≤2；
-  主题 JSON ≤64KB（不含脚本画布），脚本画布 ≤256KB，封套 ≤4MB。2026-12-22 积木化之后只收 `schema_version: 2` 的封套 v5–v6
-  （v6 = 主题 JSON 连同脚本画布超过 64KB，NotchAny 1.0.32 及更早的版本会拒装）；旧格式的 `bursts`、`drifts`、装饰的 `entrance` / `idle`、
+  主题 JSON ≤64KB（不含脚本画布），脚本画布 ≤256KB，封套 ≤4MB。2026-12-22 积木化之后只收 `schema_version: 2` 的封套 v5–v7
+  （v6 = 主题 JSON 连同脚本画布超过 64KB，v7 = 脚本画布在 `canvas.assets` 里声明了要读的本主题素材；NotchAny 1.0.32 及更早的版本都会拒装）；
+  `canvas.assets` 只能列已声明的素材、不重复，`canvas.show_duration_ms`（画布开场时长）须为非负整数；旧格式的 `bursts`、`drifts`、装饰的 `entrance` / `idle`、
   `glow.pulse` 与角色的 `behavior` 一律拒收，并提示改用发射器、轨道、locomotion 与 reactions。
 - 发布产物：`published-themes/`（快照与 `state.json`）、`history/themes/v1/`、`index/themes/v1/index.json`
   （根键 `themes`、`kind: "theme"`，与动作索引同一把 Ed25519 密钥签名为 `index.json.sig`）。只发布主题的批次不重建动作索引。

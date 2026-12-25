@@ -38,9 +38,10 @@ export const THEME_LIMITS = Object.freeze({
 /**
  * 封套版本：积木化之后最低 v5（旧主题须按新形状重做）；v6 = 文档连同脚本画布超过 64 KiB。
  * 画布从文档体积里拆出来单算后才会出现：App 1.0.32 及更早仍按混算校验、装上也通不过，升版让它们在下载前就明确拒绝。
+ * v7 = 脚本画布声明了要读的本主题素材（canvas.assets，经 notchany-asset:// 读取），旧版本加载不出这些图。
  */
 export const THEME_MIN_ENVELOPE_VERSION = 5;
-export const THEME_ENVELOPE_VERSION = 6;
+export const THEME_ENVELOPE_VERSION = 7;
 export const THEME_SCHEMA_VERSION = 2;
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{2,127}$/;
@@ -61,10 +62,15 @@ const inRange = (value, [low, high]) => typeof value === "number" && Number.isFi
  * 主题需要的封套版本（与 Core requiredVersion 一致）：schema 2 的主题至少是 v5——
  * 旧版 App 不认识轨道、一次性装饰与发射器，会把它们静默丢掉，所以整体升版让旧版拒绝；
  * 文档连同脚本画布超过 64 KiB 时是 v6。App 按 Swift 编码计（转义斜杠，字节只多不少）：这里判 v6 时 App 必然也写了 v6，不会误拒。
+ * 画布声明了素材（canvas.assets 非空）时是 v7。
  */
 export function requiredThemeEnvelopeVersion(theme) {
+  if (canvasAssets(theme).length) return 7;
   return utf8(JSON.stringify(theme ?? {})) > THEME_LIMITS.maxDocumentBytes ? 6 : THEME_MIN_ENVELOPE_VERSION;
 }
+
+/** 画布声明要读的素材（canvas.assets）；不是数组时当作没有（形状问题由校验另报）。 */
+const canvasAssets = theme => (object(theme?.canvas) && Array.isArray(theme.canvas.assets) ? theme.canvas.assets : []);
 
 /** schema 1 留下的键：App 不再解读（校验报 obsolete_key），这里直接拒绝并给出改法。 */
 function obsoleteKeyProblems(theme, problems) {
@@ -127,7 +133,9 @@ export function themeContractProblems(bytes, packageID, manifest) {
   if (!Number.isInteger(version) || version < THEME_MIN_ENVELOPE_VERSION || version > THEME_ENVELOPE_VERSION) {
     problems.push(`notchany_theme 必须为 ${THEME_MIN_ENVELOPE_VERSION}–${THEME_ENVELOPE_VERSION}（旧版主题请在新版 App 里按积木形状重做后再发布）`);
   } else if (version < requiredThemeEnvelopeVersion(theme)) {
-    problems.push(`文档连同脚本画布超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB 的主题须为封套 v${requiredThemeEnvelopeVersion(theme)}（用新版 App 重新发布）`);
+    const required = requiredThemeEnvelopeVersion(theme);
+    const reason = required === 7 ? "脚本画布声明了素材（canvas.assets）的主题" : `文档连同脚本画布超过 ${THEME_LIMITS.maxDocumentBytes / 1024} KiB 的主题`;
+    problems.push(`${reason}须为封套 v${required}（用新版 App 重新发布）`);
   }
 
   const { canvas: _canvas, ...withoutCanvas } = theme;
@@ -230,6 +238,23 @@ export function themeContractProblems(bytes, packageID, manifest) {
     else {
       const total = ["html", "css", "javascript"].reduce((sum, key) => sum + (typeof canvas[key] === "string" ? utf8(canvas[key]) : 0), 0);
       if (total > THEME_LIMITS.maxCanvasBytes) problems.push(`脚本画布超过 ${THEME_LIMITS.maxCanvasBytes / 1024} KiB`);
+      // 画布要读的本主题素材：素材 id 的数组，都须在 theme.assets 里声明过、不重复（App 只供这几张）
+      if (canvas.assets !== undefined) {
+        const declaredIDs = new Set(listOf(theme, "assets").map(asset => asset?.id));
+        if (!Array.isArray(canvas.assets)) problems.push("theme.canvas.assets 必须是素材 id 的数组");
+        else {
+          const seenIDs = new Set();
+          for (const id of canvas.assets) {
+            if (typeof id !== "string" || !declaredIDs.has(id)) problems.push(`theme.canvas.assets 里的 ${JSON.stringify(id)} 不是已声明的素材`);
+            else if (seenIDs.has(id)) problems.push(`theme.canvas.assets 重复声明了 ${id}`);
+            seenIDs.add(id);
+          }
+        }
+      }
+      // 画布开场时长：只用于预览时长与截图时刻，不设上限，须为非负整数毫秒
+      if (canvas.show_duration_ms !== undefined && !(Number.isInteger(canvas.show_duration_ms) && canvas.show_duration_ms >= 0)) {
+        problems.push("theme.canvas.show_duration_ms 须为非负整数（毫秒）");
+      }
     }
   }
 
