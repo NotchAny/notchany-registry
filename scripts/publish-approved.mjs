@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import { git, tree, treeHash, hash, writeTree, readState, pendingPackages } from "./publication-lib.mjs";
-import { pages, pullRequest } from "./github-pr.mjs";
+import { mergedPullRequestForCommit, pages, pullRequest } from "./github-pr.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { snapshotGitHubUser, versionContributors } from "./history-lib.mjs";
 import { sealBatch, artifactChanges } from "./publication-batch.mjs";
@@ -33,10 +33,9 @@ if (signatureOnly) console.log("Index signature missing or stale; publishing sig
 const snapshots = [];
 for (const { kind, id } of pending) {
   const changedCommit = git("log","-1","--format=%H",commit,"--",`${kind.candidates}/${id}`).toString().trim();
-  const pulls = await pages(`/commits/${changedCommit}/pulls`);
-  const merged = pulls.filter(pr => pr.merged_at && pr.base.ref === "main");
-  if (merged.length !== 1) throw new Error(`Cannot identify a single merged PR for ${id}`);
-  const snapshot = await pullRequest(merged[0].number);
+  const merged = await mergedPullRequestForCommit(changedCommit);
+  if (!merged) throw new Error(`Cannot identify a single merged PR for ${id}`);
+  const snapshot = await pullRequest(merged.number);
   if (!snapshot.pr.merged_at || snapshot.evaluation.package_id !== id || snapshot.kind !== kind.kind) throw new Error("Merged PR mismatch");
   // 必须与获审 head 整包一致；合并冲突产生的新内容须重新走 PR。
   git("fetch","origin",`pull/${snapshot.pr.number}/head`);

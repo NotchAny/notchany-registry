@@ -24,6 +24,14 @@ test("scheduled rechecks grant write access only to the trusted merge job", () =
   assertMergePermissions(checkJob, "scheduled trusted merge job");
 });
 
+test("a failed publication is retried on a schedule, serialized with the publication merge", () => {
+  const publish = workflow("publish-index.yml");
+  assert.match(publish, /\n  schedule:\n    - cron: "/);
+  for (const source of [publish, workflow("validate-publication.yml")]) {
+    assert.match(source, /concurrency:\n  group: market-publication\n  cancel-in-progress: false/);
+  }
+});
+
 test("approved package validation invokes the trusted merge boundary", () => {
   const source = readFileSync(new URL("../scripts/validate-reviewed-pr.mjs", import.meta.url), "utf8");
   assert.match(source, /mergeApprovedPackagePullRequest/);
