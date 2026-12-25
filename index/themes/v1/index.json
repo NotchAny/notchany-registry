@@ -1,7 +1,7 @@
 {
   "index_schema": 1,
   "kind": "theme",
-  "generated_at": "2026-12-25T01:30:31Z",
+  "generated_at": "2026-12-25T03:23:41Z",
   "themes": [
     {
       "names": {
@@ -47,7 +47,7 @@
         "zh-Hans": "左下镇魂铜铃萦绕飘散舞动的猩红丝线，右下伫立雪银长刃白影，双侠自适应立于按钮与组件顶面演绎冰封漫步与破冰激战"
       },
       "default_locale": "zh-Hans",
-      "version": "7.1.0",
+      "version": "7.1.1",
       "tags": [],
       "license": "MIT",
       "package_id": "glzlaohuai/phantom-blade-zero",
@@ -57,8 +57,8 @@
       "id": "market.glzlaohuai.phantom-blade-zero",
       "kind": "theme",
       "envelope_version": 5,
-      "sha256": "96dee60307041916deefb82b0b173bd459c75955adb9fee7b80e5ae24cbecdf3",
-      "size_bytes": 1283144,
+      "sha256": "0c33c35e2e3b8dd11df8ad63d59ada2dea17be314a627aa9c1bfb858bec810ae",
+      "size_bytes": 1248916,
       "weather": "thunderstorm",
       "has_canvas": true,
       "decoration_count": 5,
@@ -68,7 +68,7 @@
         "published-themes/glzlaohuai/phantom-blade-zero/screenshots/1.png"
       ],
       "published_at": "2026-12-24T09:24:12Z",
-      "updated_at": "2026-12-25T01:30:31Z"
+      "updated_at": "2026-12-25T03:23:41Z"
     }
   ]
 }
