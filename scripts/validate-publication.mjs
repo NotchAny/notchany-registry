@@ -7,10 +7,8 @@ import { git, hash, verifyPublishedIndex } from "./publication-lib.mjs";
 import { verifyBatch } from "./publication-batch.mjs";
 import { verifyIndexSignatureFile } from "./index-signature.mjs";
 import { signedMarketPost } from "./market-client.mjs";
-import { REGISTRY_REPOSITORY } from "./registry-repo.mjs";
+import { REGISTRY_REPOSITORY, SITE_REPOSITORY } from "./registry-repo.mjs";
 import { KINDS, enabledKinds } from "./kinds.mjs";
-
-const SITE_REPOSITORY = "NotchAny/notchany-site";
 
 const number = Number(process.env.PR_NUMBER);
 if (!Number.isSafeInteger(number) || number <= 0) throw new Error("Invalid PR number");

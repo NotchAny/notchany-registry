@@ -27,3 +27,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           MARKET_API_BASE: ${{ vars.MARKET_API_BASE }}
           MARKET_INTERNAL_HMAC_SECRET: ${{ secrets.MARKET_INTERNAL_HMAC_SECRET }}
+
+  # 独立任务：令牌失效不影响对账，对账失败也不会盖住令牌问题。
+  site-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 检查官网部署令牌
+        run: node scripts/check-site-token.mjs
+        env:
+          SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
