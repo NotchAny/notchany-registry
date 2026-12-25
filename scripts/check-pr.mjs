@@ -16,7 +16,7 @@ import process from "node:process";
 import { readPngDimensions } from "./png.mjs";
 import { PREVIEW_GIF_FILE, previewGifProblems } from "./gif.mjs";
 import { signedMarketPost } from "./market-client.mjs";
-import { tree, hash } from "./publication-lib.mjs";
+import { tree, hash, PACKAGE_MAX_BYTES, PACKAGE_MAX_FILES } from "./publication-lib.mjs";
 import { packageContractProblems } from "./package-contract.mjs";
 import { themeContractProblems } from "./theme-contract.mjs";
 import { KINDS, candidateForPath } from "./kinds.mjs";
@@ -340,6 +340,27 @@ function validatePreviewGif(packageDir, label) {
   }
 }
 
+// 包目录合计体积与文件数：与发布时读包的上限（publication-lib 的 tree）一致。超出的包合入后会让整批发布失败，
+// 所以在 PR 里就拦下。符号链接与非普通文件由各自的检查报告，这里只数普通文件。
+function validatePackageSize(directory, label) {
+  let bytes = 0;
+  let files = 0;
+  (function visit(dir) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isSymbolicLink()) continue;
+      if (entry.isDirectory()) visit(path);
+      else if (entry.isFile()) { files += 1; bytes += statSync(path).size; }
+    }
+  })(directory);
+  if (bytes > PACKAGE_MAX_BYTES) {
+    violate(`${label}：包目录合计 ${bytes} 字节，超过发布上限 ${PACKAGE_MAX_BYTES / 1024 / 1024}MB`);
+  }
+  if (files > PACKAGE_MAX_FILES) {
+    violate(`${label}：包目录有 ${files} 个文件，超过发布上限 ${PACKAGE_MAX_FILES} 个`);
+  }
+}
+
 // ---------- 单个包的完整校验 ----------
 
 function validatePackage(owner, slug, { checkVersionBump }) {
@@ -384,6 +405,7 @@ function validatePackage(owner, slug, { checkVersionBump }) {
   validateScreenshots(packageDir, label, manifest?.default_locale);
   validateIcon(packageDir, label);
   validatePreviewGif(packageDir, label);
+  validatePackageSize(packageDir, label);
   try { validateIdentityAndSource(`${owner}/${slug}`, packageDir, envelope); }
   catch (error) { violate(`${label}: ${error.message}`); }
   if (existsSync(join(THEMES_DIR, owner, slug)) || existsSync(join(THEME_HISTORY_ROOT(), owner, `${slug}.json`))) {
@@ -496,6 +518,7 @@ function validateTheme(owner, slug, { checkVersionBump }) {
   validateScreenshots(directory, label, manifest?.default_locale);
   validateIcon(directory, label);
   validatePreviewGif(directory, label);
+  validatePackageSize(directory, label);
   try {
     (function regularFiles(dir) {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
