@@ -1,29 +1,32 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "193024b4628b71e10891281b06a9667846bb1496",
-    "decision_id": "614e23b3-3e3b-453d-a738-3a45b023c7da",
+    "candidate_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
+    "decision_id": "676bd398-c3d7-4e66-94d8-8b8f245c8c02",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 128,
-        "head_sha": "2c158666f38934bb8a47d2e632e3f362f6c1b18a",
-        "base_sha": "ac3c256d53018fc1182a81b90172cdc973c1924c",
-        "package_id": "glzlaohuai/phantom-blade-zero",
-        "operation": "update",
+        "pr_number": 131,
+        "head_sha": "e1c47904af66141888a82a36b0ddd1b20883dca1",
+        "base_sha": "cf0d6d05a5215a41533b96f8b4859da809bc64f4",
+        "package_id": "glzlaohuai/black-myth-wukong",
+        "operation": "create",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/themes/v1/glzlaohuai/phantom-blade-zero.json": "21e05f88a71c6dbecfdbeb5fe5ef4de3e6782f8cf59a9facda919beddb4be1b6",
-      "index/themes/v1/index.json": "e7d0ad370c974b303913adefac1bb07c0a07b84593cc3270498cffb6f20497ec",
-      "index/themes/v1/index.json.sig": "0620d8f6182e3257e34067479374ae2270415619a08670f14512508e65e93b4b",
-      "published-themes/glzlaohuai/phantom-blade-zero/manifest.json": "df561160ebe890f7892c7ec8dffc7ada88e7e72d4b9a650ebe5a9e90baf66be5",
-      "published-themes/glzlaohuai/phantom-blade-zero/screenshots/1.png": "55b20c0e2b2cf82c156d2d17a4a6fbcf270706265bdba883ec517ac8e1853863",
-      "published-themes/glzlaohuai/phantom-blade-zero/theme.notchany.json": "0c33c35e2e3b8dd11df8ad63d59ada2dea17be314a627aa9c1bfb858bec810ae",
-      "published-themes/state.json": "ad608805c408f3cd4b6f1bd9435508d0bba4785d33eb8fd4eabf18c97f2510c8"
+      "history/themes/v1/glzlaohuai/black-myth-wukong.json": "3872c44c90421c648213fd871a1bc835a7c0e53cc0a1e18888fd46e33d6f9390",
+      "index/themes/v1/index.json": "8ac03a892f60507b6789345c587d352f80f354dc5a29eb6ee7d96dee104c826e",
+      "index/themes/v1/index.json.sig": "7d00cb62c67a1bc1a6954a314d445647e293245a0c23b5b0716a61b74563c7cf",
+      "published-themes/glzlaohuai/black-myth-wukong/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
+      "published-themes/glzlaohuai/black-myth-wukong/icon.png": "4e75be973213991c1afb0cfdf9b46554c84e4a18a1a5cc209534e2aff7c4ed44",
+      "published-themes/glzlaohuai/black-myth-wukong/manifest.json": "8d82c576d3addccd3261d27648136b25e849c0a0a02cb830d704f82ee222c095",
+      "published-themes/glzlaohuai/black-myth-wukong/preview.gif": "4d3dc53e69eead997b2bdd321ced499b41d2577e7a7014bfbcc728e876edfa70",
+      "published-themes/glzlaohuai/black-myth-wukong/screenshots/1.png": "53f5932a63e18f7c5658d614b286e709d826c98df58ed5044601fe9116bcfa54",
+      "published-themes/glzlaohuai/black-myth-wukong/theme.notchany.json": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
+      "published-themes/state.json": "ff4145b159ef86f7900545a3e6f56f7b9a7d1be51c6b40e3e61f3c481eb5700d"
     }
   },
-  "signature": "8c848635c0a546c7108875d9268c9fb927cc61501785beed033363c8cdf56a56"
+  "signature": "7c22fdc9032d2e05658956e331cac4a22ada8d8d46006805fea1550e41a45267"
 }
