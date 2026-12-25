@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/phantom-blade-zero",
   "releases": [
     {
+      "version": "7.1.0",
+      "sha256": "96dee60307041916deefb82b0b173bd459c75955adb9fee7b80e5ae24cbecdf3",
+      "source_commit": "8e4f4779a2b8c701600acfdf21f28da8c3fb73f0",
+      "merged_at": "2026-12-25T01:30:32Z",
+      "published_at": "2026-12-25T01:30:31Z",
+      "pr": {
+        "number": 125,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/125",
+        "title": "phantom-blade-zero 7.1.0：镇魂铜铃与白影等高，雷雨会溅落在铃架上",
+        "body": "## 变更\n\n- 左下镇魂铜铃放大到与右下「白影」长刃相当的高度（铃架连铃约 50pt），并水平翻转立于托盘底边：底座落在底边平直处，不再被圆角裁掉，与长刃左右对称。\n- 铜铃拆成静态铃架（带剪影表面）与猩红丝线动画两层，丝线舞动保持不变；雷雨会在铃架横梁、龙首钩与铜钱上溅起水花，飘落的猩红碎片与冰晶也会落在铃架上停留，指针扫过会把它们卷走。\n- 商店截图更新为新版铜铃。\n\n## Changes\n\n- The bronze bell is enlarged to roughly the height of the Baiying blade (about 50pt) and mirrored so it stands on the tray's bottom edge, no longer clipped by the rounded corner.\n- The bell is split into a static stand with a silhouette surface and an animated crimson-thread layer: rain now splashes on the bell frame, and falling embers and frost crystals can rest on it until the pointer sweeps them off.\n- Store screenshot refreshed.\n\n## 验证\n\n- App 离屏自测：无校验问题；100% 托盘尺寸下无几何告警，脚本画布无报错；75% 托盘尺寸下流苏左下角会被圆角略微裁切。\n- 雷雨对比渲染：同一组雨滴，溅水只在铃架带表面时出现。\n- 主题文件由 App 导出后只改写 `theme.id` 为商店身份，字节数与 App 发布预检一致；仓库 `theme-contract` 校验通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "7.0.0",
       "sha256": "0bd5506158a28f15f3044c0bb1b4362f8bce55a24ce50b20ab9882113aa38727",
       "source_commit": "44d32bd622d93a478b5114f3bd496b4698a1356d",
