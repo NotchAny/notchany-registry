@@ -21,6 +21,7 @@ packages/
       package.notchany.json   # Original .notchany.json envelope exported from NotchAny Settings
       manifest.json           # Store metadata; see schema/manifest.schema.json
       icon.png                # Required: actual installed icon, square PNG, 256-1024 px, <=512 KB
+      preview.gif             # Optional: animated preview shown first in the Store and app detail, <=4 MB, 64-1600 px per side
       screenshots/            # Optional: primary-locale screenshots, up to four .png/.jpg files, <=1 MB each
         <locale>/             # Optional: screenshots for another locale, also up to four files per group
 ```
@@ -42,6 +43,8 @@ packages/
 
 - `summaries` does not need to be bilingual; one language is sufficient. `default_locale` identifies the package's primary language. When set, `summaries` must include that locale. Names, summaries, and descriptions for other locales are optional, and missing content falls back to an available locale based on the visitor's language.
 - Screenshots are grouped by locale. Put primary-locale screenshots directly under `screenshots/` and other locales under `screenshots/<locale>/`. Directory names must be valid locale identifiers such as `en`, `zh-Hant`, or `ja`, may be only one level deep, and must not match the primary locale. A manifest with locale subdirectories must declare `default_locale`. If a locale has no screenshot group, the primary-locale screenshots are shown.
+- `preview.gif` is an optional animated preview: at most one per package, placed at the package root and shared by all locales. The Store and the app's package detail show it first, ahead of the screenshots. It must be a regular GIF87a or GIF89a file (not a symlink) of at most 4 MB (4,194,304 bytes), 64–1600 px on each side. GIFs anywhere else in the package, including under `screenshots/`, are rejected; screenshots remain PNG/JPEG only.
+- A package directory may hold at most 100 files and 25 MB in total (the same limit the publication workflow reads with); PR validation rejects anything larger.
 
 ### Tray Themes (themes/)
 
@@ -54,6 +57,7 @@ themes/
                               # market.<lowercased namespace>.<slug>, and theme.version must equal manifest.version
     manifest.json             # Same format as packages (derived_from is not supported for themes yet)
     icon.png                  # Required: theme card image, square PNG, 256-1024 px
+    preview.gif               # Optional: animated preview, same rules as packages
     screenshots/              # Optional: same rules as packages
 ```
 

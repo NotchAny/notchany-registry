@@ -21,6 +21,7 @@ import { join } from "node:path";
 import process from "node:process";
 import { verifyPublished } from "./publication-lib.mjs";
 import { writeIndexSignature } from "./index-signature.mjs";
+import { PREVIEW_GIF_FILE } from "./gif.mjs";
 
 const ROOT = process.cwd();
 const PACKAGES_DIR = join(ROOT, "published");
@@ -70,6 +71,7 @@ for (const owner of listDirs(PACKAGES_DIR)) {
     const packagePath = join(packageDir, "package.notchany.json");
     const manifestPath = join(packageDir, "manifest.json");
     const iconPath = join(packageDir, "icon.png");
+    const previewPath = join(packageDir, PREVIEW_GIF_FILE);
     if (!existsSync(packagePath)) fail(`${relativeDir} 缺少 package.notchany.json`);
     if (!existsSync(manifestPath)) fail(`${relativeDir} 缺少 manifest.json`);
 
@@ -132,6 +134,7 @@ for (const owner of listDirs(PACKAGES_DIR)) {
       package_id: `${owner}/${slug}`,
       path: `${relativeDir}/package.notchany.json`,
       ...(existsSync(iconPath) && { icon_path: `${relativeDir}/icon.png` }),
+      ...(existsSync(previewPath) && { gif_path: `${relativeDir}/${PREVIEW_GIF_FILE}` }),
       id: action.id,
       kind: action.presentation_mode === "widget" ? "widget" : "action",
       action_kind: action.kind,

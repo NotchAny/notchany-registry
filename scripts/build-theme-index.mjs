@@ -14,6 +14,7 @@ import { verifyPublished } from "./publication-lib.mjs";
 import { writeIndexSignature } from "./index-signature.mjs";
 import { KINDS } from "./kinds.mjs";
 import { themeCapabilities } from "./theme-contract.mjs";
+import { PREVIEW_GIF_FILE } from "./gif.mjs";
 
 const ROOT = process.cwd();
 const kind = KINDS.theme;
@@ -87,6 +88,7 @@ for (const owner of listDirs(PUBLISHED_DIR)) {
       package_id: id,
       path: `${relativeDir}/${kind.file}`,
       ...(existsSync(join(directory, "icon.png")) && { icon_path: `${relativeDir}/icon.png` }),
+      ...(existsSync(join(directory, PREVIEW_GIF_FILE)) && { gif_path: `${relativeDir}/${PREVIEW_GIF_FILE}` }),
       history_path: `${kind.history}/${id}.json`,
       id: envelope.theme.id,
       kind: "theme",

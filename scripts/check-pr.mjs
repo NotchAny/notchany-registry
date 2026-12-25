@@ -14,8 +14,9 @@ import { join } from "node:path";
 import process from "node:process";
 
 import { readPngDimensions } from "./png.mjs";
+import { PREVIEW_GIF_FILE, previewGifProblems } from "./gif.mjs";
 import { signedMarketPost } from "./market-client.mjs";
-import { tree, hash } from "./publication-lib.mjs";
+import { tree, hash, PACKAGE_MAX_BYTES, PACKAGE_MAX_FILES } from "./publication-lib.mjs";
 import { packageContractProblems } from "./package-contract.mjs";
 import { themeContractProblems } from "./theme-contract.mjs";
 import { KINDS, candidateForPath } from "./kinds.mjs";
@@ -257,6 +258,8 @@ function validateScreenshots(packageDir, label, defaultLocale) {
       violate(`${label}：${setLabel}截图最多 ${MAX_SCREENSHOTS} 张（现 ${files.length} 张）`);
     }
     for (const name of files) {
+      // 截图里的 GIF 由 validatePreviewGif 报告并指向 preview.gif，这里不重复
+      if (/\.gif$/i.test(name)) continue;
       if (!/\.(png|jpe?g)$/.test(name)) {
         violate(`${label}：截图 ${setLabel}${name} 只允许 PNG/JPEG`);
         continue;
@@ -313,6 +316,51 @@ function validateIcon(packageDir, label) {
   }
 }
 
+// GIF 只收包根目录的 preview.gif（可选）；其他位置的 GIF（含 screenshots/ 里的）一律拒收。
+// 按目录项比对文件名而不是 lstat 路径：大小写不敏感的文件系统上，lstat preview.gif 会命中 Preview.GIF。
+function validatePreviewGif(packageDir, label) {
+  let preview;
+  (function visit(relative) {
+    for (const entry of readdirSync(join(packageDir, relative), { withFileTypes: true })) {
+      const path = relative ? `${relative}/${entry.name}` : entry.name;
+      if (path === PREVIEW_GIF_FILE) preview = entry;
+      else if (entry.isDirectory()) visit(path);
+      else if (/\.gif$/i.test(entry.name)) {
+        violate(`${label}：不接受 ${path}；GIF 只能作为包根目录的 ${PREVIEW_GIF_FILE} 提交（截图只允许 PNG/JPEG）`);
+      }
+    }
+  })("");
+  if (preview === undefined) return;
+  if (!preview.isFile()) {
+    violate(`${label}：${PREVIEW_GIF_FILE} 必须是普通文件（不能是符号链接或目录）`);
+    return;
+  }
+  for (const problem of previewGifProblems(readFileSync(join(packageDir, PREVIEW_GIF_FILE)))) {
+    violate(`${label}：${PREVIEW_GIF_FILE} ${problem}`);
+  }
+}
+
+// 包目录合计体积与文件数：与发布时读包的上限（publication-lib 的 tree）一致。超出的包合入后会让整批发布失败，
+// 所以在 PR 里就拦下。符号链接与非普通文件由各自的检查报告，这里只数普通文件。
+function validatePackageSize(directory, label) {
+  let bytes = 0;
+  let files = 0;
+  (function visit(dir) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isSymbolicLink()) continue;
+      if (entry.isDirectory()) visit(path);
+      else if (entry.isFile()) { files += 1; bytes += statSync(path).size; }
+    }
+  })(directory);
+  if (bytes > PACKAGE_MAX_BYTES) {
+    violate(`${label}：包目录合计 ${bytes} 字节，超过发布上限 ${PACKAGE_MAX_BYTES / 1024 / 1024}MB`);
+  }
+  if (files > PACKAGE_MAX_FILES) {
+    violate(`${label}：包目录有 ${files} 个文件，超过发布上限 ${PACKAGE_MAX_FILES} 个`);
+  }
+}
+
 // ---------- 单个包的完整校验 ----------
 
 function validatePackage(owner, slug, { checkVersionBump }) {
@@ -356,6 +404,8 @@ function validatePackage(owner, slug, { checkVersionBump }) {
   }
   validateScreenshots(packageDir, label, manifest?.default_locale);
   validateIcon(packageDir, label);
+  validatePreviewGif(packageDir, label);
+  validatePackageSize(packageDir, label);
   try { validateIdentityAndSource(`${owner}/${slug}`, packageDir, envelope); }
   catch (error) { violate(`${label}: ${error.message}`); }
   if (existsSync(join(THEMES_DIR, owner, slug)) || existsSync(join(THEME_HISTORY_ROOT(), owner, `${slug}.json`))) {
@@ -467,6 +517,8 @@ function validateTheme(owner, slug, { checkVersionBump }) {
   for (const problem of problems) violate(`${label}/${KINDS.theme.file}：${problem}`);
   validateScreenshots(directory, label, manifest?.default_locale);
   validateIcon(directory, label);
+  validatePreviewGif(directory, label);
+  validatePackageSize(directory, label);
   try {
     (function regularFiles(dir) {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
