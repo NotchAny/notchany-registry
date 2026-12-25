@@ -64,6 +64,38 @@
         ],
         "approved_by": []
       }
+    },
+    "glzlaohuai/black-myth-wukong": {
+      "active": true,
+      "tree_hash": "8ace1882e7c26c3270d4a2e9431d0855ec2bf96b806d7bac8aa3c43a43ac251d",
+      "source_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
+      "first_published_at": "2026-12-25T11:47:52Z",
+      "release": {
+        "version": "1.6.3",
+        "sha256": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
+        "source_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
+        "merged_at": "2026-12-25T11:47:53Z",
+        "published_at": "2026-12-25T11:47:52Z",
+        "pr": {
+          "number": 131,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/131",
+          "title": "Add theme Black Myth: Wukong · Destined One",
+          "body": "",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
     }
   },
   "decisions": [
@@ -82,6 +114,10 @@
     {
       "id": "614e23b3-3e3b-453d-a738-3a45b023c7da",
       "candidate_commit": "193024b4628b71e10891281b06a9667846bb1496"
+    },
+    {
+      "id": "676bd398-c3d7-4e66-94d8-8b8f245c8c02",
+      "candidate_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f"
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "default_locale" : "zh-Hans",
+  "license" : "MIT",
+  "manifest_version" : 1,
+  "min_app_version" : "1.0.33",
+  "names" : {
+    "en" : "Black Myth: Wukong · Destined One",
+    "zh-Hans" : "黑神话：悟空 · 天命重燃"
+  },
+  "summaries" : {
+    "en" : "Chattering lanterns, cloud-surfing Wukong with 3 staff stances, Shrine & Bajie",
+    "zh-Hans" : "两尊人面大喜灯笼垂落刘海喋喋不休；孙悟空踏翻涌白筋斗云随机破空感知托盘降落，演绎立棍、戳棍、劈棍三势棍法，配土地庙、金箍棒与八戒互动"
+  },
+  "version" : "1.6.3"
+}

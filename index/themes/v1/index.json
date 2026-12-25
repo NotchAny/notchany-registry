@@ -1,8 +1,43 @@
 {
   "index_schema": 1,
   "kind": "theme",
-  "generated_at": "2026-12-25T03:23:41Z",
+  "generated_at": "2026-12-25T11:47:52Z",
   "themes": [
+    {
+      "names": {
+        "en": "Black Myth: Wukong · Destined One",
+        "zh-Hans": "黑神话：悟空 · 天命重燃"
+      },
+      "summaries": {
+        "en": "Chattering lanterns, cloud-surfing Wukong with 3 staff stances, Shrine & Bajie",
+        "zh-Hans": "两尊人面大喜灯笼垂落刘海喋喋不休；孙悟空踏翻涌白筋斗云随机破空感知托盘降落，演绎立棍、戳棍、劈棍三势棍法，配土地庙、金箍棒与八戒互动"
+      },
+      "default_locale": "zh-Hans",
+      "version": "1.6.3",
+      "tags": [],
+      "license": "MIT",
+      "min_app_version": "1.0.33",
+      "package_id": "glzlaohuai/black-myth-wukong",
+      "path": "published-themes/glzlaohuai/black-myth-wukong/theme.notchany.json",
+      "icon_path": "published-themes/glzlaohuai/black-myth-wukong/icon.png",
+      "gif_path": "published-themes/glzlaohuai/black-myth-wukong/preview.gif",
+      "history_path": "history/themes/v1/glzlaohuai/black-myth-wukong.json",
+      "id": "market.glzlaohuai.black-myth-wukong",
+      "kind": "theme",
+      "envelope_version": 7,
+      "sha256": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
+      "size_bytes": 1524264,
+      "weather": "off",
+      "has_canvas": true,
+      "decoration_count": 4,
+      "emitter_count": 5,
+      "actor_count": 1,
+      "screenshots": [
+        "published-themes/glzlaohuai/black-myth-wukong/screenshots/1.png"
+      ],
+      "published_at": "2026-12-25T11:47:52Z",
+      "updated_at": "2026-12-25T11:47:52Z"
+    },
     {
       "names": {
         "en": "Sunset Over Autumn Water",
