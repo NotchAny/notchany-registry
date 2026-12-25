@@ -51,6 +51,7 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
     import {readFileSync,appendFileSync} from "node:fs";
     import {createHmac} from "node:crypto";
     const profile = {id: 100,login:"alice"};
+    let lookups = 0;
     globalThis.fetch = async (url, options = {}) => {
       const s=JSON.parse(readFileSync(process.env.DRILL_STATE)); const path=new URL(url).pathname;
       const body=options.body ? JSON.parse(options.body) : {};
@@ -69,7 +70,7 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
       if(path.includes("/statuses/")) return Response.json({});
       if(path.endsWith("/merge")) return Response.json({merged:true,sha:s.head});
       const pr=n=>({number:n,state:n===42?"closed":"open",merged_at:n===42?"2026-09-13T00:00:00Z":null,head:{sha:n===42?s.candidate:s.head,ref:n===42?"source":"codex/publish-drill",repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},base:{ref:"main",sha:s.candidate,repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},user:{id:101,login:"contributor"},changed_files:3,commits:1,title:"Update",html_url:"https://github.com/${REGISTRY_REPOSITORY}/pull/"+n});
-      if(/\\/commits\\/[^/]+\\/pulls$/.test(path)) return Response.json([pr(42)]);
+      if(/\\/commits\\/[^/]+\\/pulls$/.test(path)) return Response.json(s.associationLag && lookups++ === 0 ? [] : [pr(42)]);
       if(path.endsWith("/pulls/42/files")) return Response.json([...["manifest.json","package.notchany.json"].map(name=>({filename:"packages/"+s.packageID+"/"+name,status:"modified"})),{filename:"packages/"+s.packageID+"/preview.gif",status:"removed"}]);
       if(path.endsWith("/pulls/42/reviews")) return Response.json(s.revoked?[]:[{id:10,user:profile,commit_id:s.candidate,state:"APPROVED",submitted_at:"2026-09-13T00:00:00Z"}]);
       if(path.endsWith("/pulls/42/commits")) return Response.json([{author:profile}]);
@@ -86,9 +87,12 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
   assert.notEqual(run("publish-approved.mjs").status, 0);
   assert.equal(readFileSync(join(repo, "index/v1/index.json"), "utf8"), oldIndex);
   assert.equal(existsSync(join(repo, "publication/last-batch.json")), false);
-  state.revoked = false; save();
+  // 刚合并时 GitHub 还没建好「提交 → PR」的关联：第一次查空，等一会儿重查后照常发布。
+  state.revoked = false; state.associationLag = true; save();
   const published = run("publish-approved.mjs");
   assert.equal(published.status, 0, published.stderr);
+  assert.match(published.stdout, /No merged PR associated with .* yet; retrying in 2s/);
+  state.associationLag = false; save();
   git("switch", "-c", "codex/publish-drill"); git("add", "."); git("commit", "-m", "generated release");
   state.head = git("rev-parse", "HEAD"); save();
   git("push", "origin", `${state.head}:refs/pull/99/head`);

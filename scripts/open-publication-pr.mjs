@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
 import { git } from "./publication-lib.mjs";
-import { github } from "./github-pr.mjs";
+import { github, pages, supersededPublicationPulls } from "./github-pr.mjs";
 
 if (!git("status", "--porcelain", "--", "published", "published-themes", "index", "history", "publication").toString().trim()) {
   console.log("No new publication artifacts");
@@ -23,3 +23,12 @@ const pr = await github("/pulls", { method: "POST", body: JSON.stringify({ head:
 // GITHUB_TOKEN 创建的 PR 不触发 pull_request_target，必须显式调度可信检查。
 await github("/actions/workflows/validate-publication.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { pr_number: String(pr.number) } }) });
 console.log(`Publication PR: ${pr.html_url}`);
+// 收尾清理：失败只告警，不影响本批发布。
+try {
+  for (const old of supersededPublicationPulls(await pages("/pulls?state=open&base=main"), pr.number)) {
+    await github(`/pulls/${old.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
+    console.log(`Closed superseded publication PR #${old.number}`);
+  }
+} catch (error) {
+  console.warn(`::warning::未能关闭被取代的发布 PR（${error.message}）`);
+}

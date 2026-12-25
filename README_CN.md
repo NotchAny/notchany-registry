@@ -169,7 +169,7 @@ PR 授权、release 登记和 reconciliation 都使用带 5 分钟时间窗的 H
 默认分支必需状态为 `market/content-and-permission`，并要求分支与 main 同步。普通包 PR、生成发布 PR、仓库维护 PR 分别校验包权限、签名清单及当前管理员身份；维护 PR 不得夹带包或生成产物。
 `pr-validate.yml` 只运行 main 上的可信脚本；PR 内容作为数据。Review 事件通过无凭据工作流通知可信工作流；每五分钟重验公开 PR，覆盖撤回 Review、撤权及身份解绑。
 普通包 PR 在内容与权限校验通过后由可信 workflow 以受审 head SHA 自动 squash merge：首次创建要求作者已绑定 GitHub；Owner/共同维护者更新可直接合并；其他贡献必须先取得当前 Owner 或共同维护者对当前 head 的批准。合并前再次核对 head、base、Review 与 `policy_revision`；分支落后于 main 时由 workflow 先同步并显式调度新 head 的全套校验，其他变化则停止合并。
-组织与仓库两级都需开启 Actions「允许创建和批准 PR」，并赋可信检查与发布工作流 contents、pull-requests、statuses、actions 写权限。机器人合并普通包 PR 后显式调度 `publish-index.yml`；机器人创建发布 PR 后显式调度 `validate-publication.yml`，成功合入后显式调度 `reconcile-market.yml` 与 Site 仓库的 `deploy.yml`，不依赖机器人触发 push 事件。Cloudflare 部署凭据只存在于私有 Site 仓库。
+组织与仓库两级都需开启 Actions「允许创建和批准 PR」，并赋可信检查与发布工作流 contents、pull-requests、statuses、actions 写权限。机器人合并普通包 PR 后显式调度 `publish-index.yml`；该工作流另有每小时一次的定时补发，合并后的那次发布若因 GitHub 或 Market 一时不可用而失败，由它补上（没有待发布内容时直接结束，GitHub 可能推迟定时任务）；机器人创建发布 PR 后显式调度 `validate-publication.yml`，成功合入后显式调度 `reconcile-market.yml` 与 Site 仓库的 `deploy.yml`，不依赖机器人触发 push 事件。Cloudflare 部署凭据只存在于私有 Site 仓库。
 
 `main` 分支保护：必需状态 `market/content-and-permission`（strict）、管理员同样受限、线性历史、
 对话须解决，禁止强推与删除。

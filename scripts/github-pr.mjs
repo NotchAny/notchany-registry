@@ -27,6 +27,31 @@ export async function pages(path) {
   throw new Error("Pagination limit reached; refusing incomplete evidence");
 }
 
+// 合并后 GitHub 要过一会儿才建好「提交 → PR」的关联，发布流程合并后十几秒就来查，偶尔会查空（#131 因此漏发）。
+// 合计等约两分钟；再查不到就交给 publish-index.yml 的定时补发。
+const ASSOCIATION_RETRY_DELAYS_MS = [2, 5, 10, 20, 30, 60].map(seconds => seconds * 1000);
+
+/** 合入 main 的那个 PR；查空会等一会儿重查，仍查不到或对应多个 PR 时返回 null。 */
+export async function mergedPullRequestForCommit(commit, {
+  load = pages,
+  delays = ASSOCIATION_RETRY_DELAYS_MS,
+  wait = ms => new Promise(resolve => setTimeout(resolve, ms)),
+} = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const merged = (await load(`/commits/${commit}/pulls`)).filter(pr => pr.merged_at && pr.base.ref === "main");
+    if (merged.length) return merged.length === 1 ? merged[0] : null;
+    if (attempt >= delays.length) return null;
+    console.log(`No merged PR associated with ${commit} yet; retrying in ${delays[attempt] / 1000}s`);
+    await wait(delays[attempt]);
+  }
+}
+
+/** 还开着的其他发布 PR：新一批总是包含全部待发布内容，旧的已被取代，留着只会让定时重验一直失败。 */
+export function supersededPublicationPulls(pulls, currentNumber) {
+  return pulls.filter(pr => pr.number !== currentNumber
+    && pr.head.repo?.full_name === REGISTRY_REPOSITORY && pr.head.ref.startsWith("codex/publish-"));
+}
+
 export async function pullRequest(number) {
   if (!Number.isSafeInteger(number) || number <= 0) throw new Error("Invalid PR number");
   const pr = await github(`/pulls/${number}`);
