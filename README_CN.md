@@ -22,6 +22,7 @@ packages/
       package.notchany.json   # NotchAny 设置页导出的 .notchany.json 原样
       manifest.json           # 上架元数据（格式见 schema/manifest.schema.json）
       icon.png                # 必需：安装后的真实图标，方形 PNG，256–1024px，≤512KB
+      preview.gif             # 可选：预览动图，商店与 App 详情首屏展示，≤4MB，每边 64–1600px
       screenshots/            # 可选：主语言截图，最多 4 张 .png/.jpg，单张 ≤1MB
         <locale>/             # 可选：其他语言的截图，每组同样最多 4 张
 ```
@@ -46,6 +47,9 @@ packages/
 - 截图按语言分组：主语言截图直接放在 `screenshots/` 下；其他语言放在 `screenshots/<locale>/`，
   目录名是合法语言码（如 `en`、`zh-Hant`、`ja`），且只允许一层、不能与主语言同名。出现语言子目录时
   必须声明 `default_locale`。某语言没有截图组时展示主语言截图。
+- `preview.gif` 是可选的预览动图：放在包根目录，每个包最多一个，不分语言。商店与 App 详情页首屏展示它，
+  排在截图之前。须为普通文件（不能是符号链接），GIF87a 或 GIF89a，≤4MB（4,194,304 字节），宽高各在
+  64–1600px 之间。包内其他位置的 GIF（包括 `screenshots/` 里的）一律拒收，截图仍只收 PNG/JPEG。
 
 ### 托盘主题（themes/）
 
@@ -58,6 +62,7 @@ themes/
                               # market.<namespace 小写>.<slug>，theme.version 与 manifest.version 一致
     manifest.json             # 与动作包同一格式（主题暂不支持 derived_from）
     icon.png                  # 必需：主题卡片图，方形 PNG，256–1024px
+    preview.gif               # 可选：预览动图，同动作包规则
     screenshots/              # 可选：同动作包规则
 ```
 

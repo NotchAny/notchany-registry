@@ -14,6 +14,7 @@ import { join } from "node:path";
 import process from "node:process";
 
 import { readPngDimensions } from "./png.mjs";
+import { PREVIEW_GIF_FILE, previewGifProblems } from "./gif.mjs";
 import { signedMarketPost } from "./market-client.mjs";
 import { tree, hash } from "./publication-lib.mjs";
 import { packageContractProblems } from "./package-contract.mjs";
@@ -257,6 +258,8 @@ function validateScreenshots(packageDir, label, defaultLocale) {
       violate(`${label}：${setLabel}截图最多 ${MAX_SCREENSHOTS} 张（现 ${files.length} 张）`);
     }
     for (const name of files) {
+      // 截图里的 GIF 由 validatePreviewGif 报告并指向 preview.gif，这里不重复
+      if (/\.gif$/i.test(name)) continue;
       if (!/\.(png|jpe?g)$/.test(name)) {
         violate(`${label}：截图 ${setLabel}${name} 只允许 PNG/JPEG`);
         continue;
@@ -313,6 +316,30 @@ function validateIcon(packageDir, label) {
   }
 }
 
+// GIF 只收包根目录的 preview.gif（可选）；其他位置的 GIF（含 screenshots/ 里的）一律拒收。
+// 按目录项比对文件名而不是 lstat 路径：大小写不敏感的文件系统上，lstat preview.gif 会命中 Preview.GIF。
+function validatePreviewGif(packageDir, label) {
+  let preview;
+  (function visit(relative) {
+    for (const entry of readdirSync(join(packageDir, relative), { withFileTypes: true })) {
+      const path = relative ? `${relative}/${entry.name}` : entry.name;
+      if (path === PREVIEW_GIF_FILE) preview = entry;
+      else if (entry.isDirectory()) visit(path);
+      else if (/\.gif$/i.test(entry.name)) {
+        violate(`${label}：不接受 ${path}；GIF 只能作为包根目录的 ${PREVIEW_GIF_FILE} 提交（截图只允许 PNG/JPEG）`);
+      }
+    }
+  })("");
+  if (preview === undefined) return;
+  if (!preview.isFile()) {
+    violate(`${label}：${PREVIEW_GIF_FILE} 必须是普通文件（不能是符号链接或目录）`);
+    return;
+  }
+  for (const problem of previewGifProblems(readFileSync(join(packageDir, PREVIEW_GIF_FILE)))) {
+    violate(`${label}：${PREVIEW_GIF_FILE} ${problem}`);
+  }
+}
+
 // ---------- 单个包的完整校验 ----------
 
 function validatePackage(owner, slug, { checkVersionBump }) {
@@ -356,6 +383,7 @@ function validatePackage(owner, slug, { checkVersionBump }) {
   }
   validateScreenshots(packageDir, label, manifest?.default_locale);
   validateIcon(packageDir, label);
+  validatePreviewGif(packageDir, label);
   try { validateIdentityAndSource(`${owner}/${slug}`, packageDir, envelope); }
   catch (error) { violate(`${label}: ${error.message}`); }
   if (existsSync(join(THEMES_DIR, owner, slug)) || existsSync(join(THEME_HISTORY_ROOT(), owner, `${slug}.json`))) {
@@ -467,6 +495,7 @@ function validateTheme(owner, slug, { checkVersionBump }) {
   for (const problem of problems) violate(`${label}/${KINDS.theme.file}：${problem}`);
   validateScreenshots(directory, label, manifest?.default_locale);
   validateIcon(directory, label);
+  validatePreviewGif(directory, label);
   try {
     (function regularFiles(dir) {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

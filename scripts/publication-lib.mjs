@@ -87,7 +87,7 @@ export function verifyPublishedIndex(index, root = process.cwd(), kind = KINDS.p
     if (entry.path !== `${kind.published}/${id}/${kind.file}` || entry.sha256 !== release.sha256 || entry.version !== release.version) throw new Error(`Index snapshot mismatch: ${id}`);
     if ((entry.history_path || kind === KINDS.theme) && entry.history_path !== `${kind.history}/${id}.json`) throw new Error("Invalid published history path");
     const localized = Object.values(entry.localized_screenshots || {}).flat();
-    for (const path of [entry.icon_path, ...(entry.screenshots || []), ...localized].filter(Boolean)) {
+    for (const path of [entry.icon_path, entry.gif_path, ...(entry.screenshots || []), ...localized].filter(Boolean)) {
       if (!path.startsWith(`${kind.published}/${id}/`) || path.split("/").some(part => part === ".." || part === ".") || !existsSync(join(root, path))) throw new Error("Invalid published asset path");
     }
   }

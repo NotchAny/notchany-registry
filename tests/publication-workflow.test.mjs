@@ -7,6 +7,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
 import { hash, treeHash } from "../scripts/publication-lib.mjs";
 import { REGISTRY_REPOSITORY } from "../scripts/registry-repo.mjs";
+import { gif } from "./gif-fixtures.mjs";
 
 test("publication rehearsal: rejection preserves baseline, revoked review blocks merge, retry publishes the exact batch", { timeout: 120000 }, t => {
   const root = mkdtempSync(join(tmpdir(), "market-release-drill-"));
@@ -19,7 +20,7 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
   const packageID = "alice/example";
   const action = JSON.stringify({ notchany_export: 2, action: { id: "notchany.custom.shell.test", name: "Example", kind: "shell", input_kind: "none", script: "echo original" } });
   const files = { "package.notchany.json": Buffer.from(action), "manifest.json": Buffer.from(JSON.stringify({ manifest_version: 1, names: { en: "Example" }, summaries: { en: "Example" }, version: "1.0.0", license: "MIT" })),
-    "icon.png": readFileSync(resolve("tests/fixtures/icon.png")) };
+    "icon.png": readFileSync(resolve("tests/fixtures/icon.png")), "preview.gif": gif({ frames: 2 }) };
   for (const [path, bytes] of Object.entries(files)) put(`packages/${packageID}/${path}`, bytes);
   git("init", "-b", "main"); git("config", "user.name", "Test"); git("config", "user.email", "test@example.com"); git("add", "."); git("commit", "-m", "source");
   const source = git("rev-parse", "HEAD");
@@ -30,8 +31,11 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
   execFileSync(process.execPath, ["scripts/build-index.mjs"], { cwd: repo });
   git("add", "."); git("commit", "-m", "published baseline");
   const oldIndex = readFileSync(join(repo, "index/v1/index.json"), "utf8");
+  assert.equal(JSON.parse(oldIndex).packages[0].gif_path, `published/${packageID}/preview.gif`);
+  // 新版本不再带预览动图
   put(`packages/${packageID}/package.notchany.json`, action.replace("echo original", "echo updated"));
   put(`packages/${packageID}/manifest.json`, files["manifest.json"].toString().replace("1.0.0", "1.1.0"));
+  rmSync(join(repo, `packages/${packageID}/preview.gif`));
   git("add", "."); git("commit", "-m", "reviewed update");
   const candidate = git("rev-parse", "HEAD");
   git("init", "--bare", join(root, "origin.git"));
@@ -64,9 +68,9 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
       if(path.endsWith("/dispatches")) return new Response(null,{status:204});
       if(path.includes("/statuses/")) return Response.json({});
       if(path.endsWith("/merge")) return Response.json({merged:true,sha:s.head});
-      const pr=n=>({number:n,state:n===42?"closed":"open",merged_at:n===42?"2026-09-13T00:00:00Z":null,head:{sha:n===42?s.candidate:s.head,ref:n===42?"source":"codex/publish-drill",repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},base:{ref:"main",sha:s.candidate,repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},user:{id:101,login:"contributor"},changed_files:2,commits:1,title:"Update",html_url:"https://github.com/${REGISTRY_REPOSITORY}/pull/"+n});
+      const pr=n=>({number:n,state:n===42?"closed":"open",merged_at:n===42?"2026-09-13T00:00:00Z":null,head:{sha:n===42?s.candidate:s.head,ref:n===42?"source":"codex/publish-drill",repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},base:{ref:"main",sha:s.candidate,repo:{full_name:${JSON.stringify(REGISTRY_REPOSITORY)}}},user:{id:101,login:"contributor"},changed_files:3,commits:1,title:"Update",html_url:"https://github.com/${REGISTRY_REPOSITORY}/pull/"+n});
       if(/\\/commits\\/[^/]+\\/pulls$/.test(path)) return Response.json([pr(42)]);
-      if(path.endsWith("/pulls/42/files")) return Response.json(["manifest.json","package.notchany.json"].map(name=>({filename:"packages/"+s.packageID+"/"+name,status:"modified"})));
+      if(path.endsWith("/pulls/42/files")) return Response.json([...["manifest.json","package.notchany.json"].map(name=>({filename:"packages/"+s.packageID+"/"+name,status:"modified"})),{filename:"packages/"+s.packageID+"/preview.gif",status:"removed"}]);
       if(path.endsWith("/pulls/42/reviews")) return Response.json(s.revoked?[]:[{id:10,user:profile,commit_id:s.candidate,state:"APPROVED",submitted_at:"2026-09-13T00:00:00Z"}]);
       if(path.endsWith("/pulls/42/commits")) return Response.json([{author:profile}]);
       if(path.endsWith("/pulls/42")) return Response.json(pr(42));
@@ -108,6 +112,9 @@ test("publication rehearsal: rejection preserves baseline, revoked review blocks
   const index = JSON.parse(readFileSync(join(repo, "index/v1/index.json")));
   assert.equal(index.packages[0].version, "1.1.0");
   assert.equal(index.packages[0].path, "published/alice/example/package.notchany.json");
+  // 与截图一样整包替换：新版本不带 preview.gif，快照里随之移除，索引也不再给出 gif_path
+  assert.equal(existsSync(join(repo, `published/${packageID}/preview.gif`)), false);
+  assert.equal("gif_path" in index.packages[0], false);
   // 发布快照必须带上 v2 签名，否则镜像分发会整体退回 raw。
   assert.ok(existsSync(join(repo, "index/v2/index.json.sig")));
 
