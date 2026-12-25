@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/phantom-blade-zero",
   "releases": [
     {
+      "version": "7.1.1",
+      "sha256": "0c33c35e2e3b8dd11df8ad63d59ada2dea17be314a627aa9c1bfb858bec810ae",
+      "source_commit": "193024b4628b71e10891281b06a9667846bb1496",
+      "merged_at": "2026-12-25T03:23:42Z",
+      "published_at": "2026-12-25T03:23:41Z",
+      "pr": {
+        "number": 128,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/128",
+        "title": "phantom-blade-zero 7.1.1：镇魂铜铃恢复原朝向",
+        "body": "## 变更\n\n- 镇魂铜铃恢复原朝向（铃架在左、铜铃悬于右侧），大小保持与「白影」长刃相当（约 50pt）。\n- 石座搭在托盘左下圆角的弧线上，整体略微抬起，不再被圆角裁掉。\n- 右上方飘出的丝线末梢在左下角小组件边缘之前淡出，避免遮挡小组件；雷雨在铃架上溅起水花、碎片与冰晶落在铃架上停留的效果不变。\n- 商店截图更新。\n\n## Changes\n\n- The bronze bell is back to its original orientation (stand on the left, bell hanging to the right) at the same size as the Baiying blade (about 50pt).\n- The stone base rests on the curve of the rounded bottom-left corner, lifted slightly so it is no longer clipped.\n- The upper-right silk tips fade out before reaching the bottom-left widget; rain splashes and resting embers on the bell frame are unchanged.\n- Store screenshot refreshed.\n\n## 验证\n\n- App 离屏自测：无校验问题，脚本画布无报错；100% 托盘尺寸下铃架与石座不被圆角裁切。几何审计仅剩按直角框计算的提示：铜铃右缘与左下小组件的外框相接（小组件为圆角，画面上不重叠），以及 75% 尺寸的 1×3 小托盘上与授权徽章位置相接。\n- 主题文件由 App 导出后只改写 `theme.id` 为商店身份，字节数与 App 发布预检一致；仓库 `theme-contract` 校验通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "7.1.0",
       "sha256": "96dee60307041916deefb82b0b173bd459c75955adb9fee7b80e5ae24cbecdf3",
       "source_commit": "8e4f4779a2b8c701600acfdf21f28da8c3fb73f0",

@@ -1,14 +1,14 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "8e4f4779a2b8c701600acfdf21f28da8c3fb73f0",
-    "decision_id": "5edd9a94-a0d1-4280-af97-8ec0f26bddf1",
+    "candidate_commit": "193024b4628b71e10891281b06a9667846bb1496",
+    "decision_id": "614e23b3-3e3b-453d-a738-3a45b023c7da",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 125,
-        "head_sha": "b4c8589813fe12104c2516c1d1ccdb63241ea18f",
-        "base_sha": "dc62007239702c2c8ef981a5362469a7a659f980",
+        "pr_number": 128,
+        "head_sha": "2c158666f38934bb8a47d2e632e3f362f6c1b18a",
+        "base_sha": "ac3c256d53018fc1182a81b90172cdc973c1924c",
         "package_id": "glzlaohuai/phantom-blade-zero",
         "operation": "update",
         "actor_github_user_id": "2596885",
@@ -16,14 +16,14 @@
       }
     ],
     "artifacts": {
-      "history/themes/v1/glzlaohuai/phantom-blade-zero.json": "7501355cd2fcf3641d7cc80377d32753c328f8a3e7dd569f5d4303f91adf99be",
-      "index/themes/v1/index.json": "d116c3e7d2ce00c1db5653914ba71c9010dc1683a750456c26b649819c4ee0fb",
-      "index/themes/v1/index.json.sig": "04b070e67cec7998944759ba32b89056931a64f56fd3ed6c9b80089d61c479ad",
-      "published-themes/glzlaohuai/phantom-blade-zero/manifest.json": "6c64ea9a74c8f4a872fd11ff1f19ebab0f0b1b7e3b5ddbd4173fb55c4545b1b6",
-      "published-themes/glzlaohuai/phantom-blade-zero/screenshots/1.png": "4563ded7412dd44abf01692ff3562e86955ee012bff357dea5b95af87a576d52",
-      "published-themes/glzlaohuai/phantom-blade-zero/theme.notchany.json": "96dee60307041916deefb82b0b173bd459c75955adb9fee7b80e5ae24cbecdf3",
-      "published-themes/state.json": "5fbc7b5f4bb41f93aba31048cb91fdb6143d9e2cfeabde85e3f14574dbfb3345"
+      "history/themes/v1/glzlaohuai/phantom-blade-zero.json": "21e05f88a71c6dbecfdbeb5fe5ef4de3e6782f8cf59a9facda919beddb4be1b6",
+      "index/themes/v1/index.json": "e7d0ad370c974b303913adefac1bb07c0a07b84593cc3270498cffb6f20497ec",
+      "index/themes/v1/index.json.sig": "0620d8f6182e3257e34067479374ae2270415619a08670f14512508e65e93b4b",
+      "published-themes/glzlaohuai/phantom-blade-zero/manifest.json": "df561160ebe890f7892c7ec8dffc7ada88e7e72d4b9a650ebe5a9e90baf66be5",
+      "published-themes/glzlaohuai/phantom-blade-zero/screenshots/1.png": "55b20c0e2b2cf82c156d2d17a4a6fbcf270706265bdba883ec517ac8e1853863",
+      "published-themes/glzlaohuai/phantom-blade-zero/theme.notchany.json": "0c33c35e2e3b8dd11df8ad63d59ada2dea17be314a627aa9c1bfb858bec810ae",
+      "published-themes/state.json": "ad608805c408f3cd4b6f1bd9435508d0bba4785d33eb8fd4eabf18c97f2510c8"
     }
   },
-  "signature": "421dc017123935bf6ca002db90c222f246c42695cd81e34c1121fd8f2c311e3e"
+  "signature": "8c848635c0a546c7108875d9268c9fb927cc61501785beed033363c8cdf56a56"
 }
