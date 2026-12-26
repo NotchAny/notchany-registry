@@ -459,20 +459,20 @@
     },
     "glzlaohuai/grand-fireworks": {
       "active": true,
-      "tree_hash": "3fdc40112de84973c7bdee1977f079aaa40676de6d1749b1405e90a8f7b937d3",
-      "source_commit": "c100a6a634dc681ebd2290166911337da1c5224f",
+      "tree_hash": "8ad3e3a6949af8696b1afe03178ea4432c864851f31af25f569c1155f56a0ffb",
+      "source_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd",
       "first_published_at": "2026-10-22T06:54:52Z",
       "release": {
-        "version": "1.0.1",
-        "sha256": "13ad2ae118be9ce37f213aafc910a41b21e25738ccad8a9e5c6a02e6a5feacda",
-        "source_commit": "c100a6a634dc681ebd2290166911337da1c5224f",
-        "merged_at": "2026-12-15T07:43:23Z",
-        "published_at": "2026-12-15T07:44:51Z",
+        "version": "1.1.0",
+        "sha256": "4c9646c48f2ec9ef363115fc7cd15ebf3d4ca151daea63ce9b507741b51d76a2",
+        "source_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd",
+        "merged_at": "2026-12-26T12:43:34Z",
+        "published_at": "2026-12-26T12:43:33Z",
         "pr": {
-          "number": 99,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/99",
-          "title": "更新 grand-fireworks v1.0.1：图标改为跟随主题色的单色符号",
-          "body": "图标从彩色烟花插画换成 SF Symbols 单色符号 fireworks，在托盘和桌面固定项上跟随 NotchAny 主题色。全屏烟花特效本身没有变化。\n\n验证：icon.png 按 App 发布向导同一渲染方式生成；App 的 validate-package 与仓库 check-pr 均通过。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+          "number": 141,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/141",
+          "title": "更新盛大烟花 Grand Fireworks 至 1.1.0",
+          "body": "更新 glzlaohuai/grand-fireworks 的 10 秒全屏烟花秀。22 发错峰升空，火星受阻力与重力影响，增加发光尾迹、碎星和烟尘，提前压轴连发以留出自然熄灭的时间。同步中英文说明和效果截图。动作 ID、触发脚本、输入权限和依赖不变。\n\n验证：NotchAny validate-package 通过；node scripts/check-pr.mjs 全量 23 个包通过；NotchAny 离屏预览、标准和低调模式渲染通过，10 秒结尾清空。",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -484,11 +484,6 @@
             "github_user_id": "2596885",
             "login": "glzlaohuai",
             "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
-          },
-          {
-            "github_user_id": "41898282",
-            "login": "github-actions[bot]",
-            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
         ],
         "approved_by": []
@@ -864,6 +859,10 @@
     {
       "id": "a47e5f9a-6b31-4c4c-83ea-8e5c9168be59",
       "candidate_commit": "d86b292bce5ec8c3359f12d82d79fd36ab80c0db"
+    },
+    {
+      "id": "c330d810-e390-41ba-ada3-83a2f62e62e0",
+      "candidate_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd"
     }
   ]
 }
