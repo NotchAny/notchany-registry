@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/android-devices",
   "releases": [
     {
+      "version": "1.4.0",
+      "sha256": "d992b138cd7ce25029fd4d5bc04723ef08b5c914da307a3b8f75b99b0f0e7a48",
+      "source_commit": "d86b292bce5ec8c3359f12d82d79fd36ab80c0db",
+      "merged_at": "2026-12-26T02:46:31Z",
+      "published_at": "2026-12-26T02:46:31Z",
+      "pr": {
+        "number": 137,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/137",
+        "title": "更新 android-devices v1.4.0：支持卸载 Android 系统应用的更新",
+        "body": "## 改动\n\n- Android「应用」标签：装过更新的系统应用新增「卸载更新」，确认后恢复到出厂版本；应用详情的类型显示「系统应用（已更新）」。\n- 是否装过更新以 `dumpsys package` 的 Hidden system packages 为准；处于出厂版本的压缩预装包（`-Stub`，如 Chrome、WebView）不算已更新。\n- 执行前后都核对应用状态。此操作对设备上所有 Android 用户生效并会删除应用数据，确认页已注明。\n- 第三方应用卸载、APK 导出和 iOS 功能不变。\n\n## 验证\n\n- Android 14、Android 8 模拟器：实际卸载更新并恢复到出厂版本；未确认、未更新的系统应用、用户不符（Android 14）均被拦截。\n- Android 14 模拟器：中英文界面，以及第三方应用卸载回归。\n- 压缩预装包装过新版后的识别仅用模拟数据验证；未在真机上测试。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.3.1",
       "sha256": "79371b46fddd7e6f53a23fefdd7a5aa2c4378c6a5afb18970711d83b1157ab83",
       "source_commit": "ec639bda307d337cd802fa3a32fc900c1147965a",
