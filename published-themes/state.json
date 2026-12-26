@@ -67,20 +67,20 @@
     },
     "glzlaohuai/black-myth-wukong": {
       "active": true,
-      "tree_hash": "8ace1882e7c26c3270d4a2e9431d0855ec2bf96b806d7bac8aa3c43a43ac251d",
-      "source_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
+      "tree_hash": "41168fcae9464627973c22fd05107f76f7d740aae92ce12907004af815678e1f",
+      "source_commit": "1d6b50be9a7c660171fe411f15feb14f332ae2b2",
       "first_published_at": "2026-12-25T11:47:52Z",
       "release": {
-        "version": "1.6.3",
-        "sha256": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
-        "source_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
-        "merged_at": "2026-12-25T11:47:53Z",
-        "published_at": "2026-12-25T11:47:52Z",
+        "version": "1.6.4",
+        "sha256": "53086076ec8549c8b5689c41e42db1f3ed55ca814cac9f3cb9726c0a83765f7a",
+        "source_commit": "1d6b50be9a7c660171fe411f15feb14f332ae2b2",
+        "merged_at": "2026-12-26T03:36:23Z",
+        "published_at": "2026-12-26T03:36:22Z",
         "pr": {
-          "number": 131,
-          "url": "https://github.com/NotchAny/notchany-registry/pull/131",
-          "title": "Add theme Black Myth: Wukong · Destined One",
-          "body": "",
+          "number": 139,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/139",
+          "title": "black-myth-wukong 1.6.4：土地庙粒子效果改为袅袅升起的烧香烟气",
+          "body": "## 变更\n\n- 左下角土地庙（`keepers_shrine`）原有火星粒子（`shrine_incense_embers`）替换为双层袅袅升起的烧香烟气：\n  - 新增 `incense_smoke_1`、`incense_smoke_2`、`incense_smoke_3` 三张柔边 S 形卷曲青烟纹理素材。\n  - 主烟缕发射器 `shrine_incense_smoke` 自香炉口升起，结合浮力、正弦摇曳（`sway`）与先细后散曲线呈现连贯袅袅青烟；底雾发射器 `shrine_incense_haze` 叠加极淡烟岚体积感。\n- 版本号递增至 `1.6.4`，同步刷新商店截图（`screenshots/1.png`）与预览动图（`preview.gif`）。\n\n## Changes\n\n- Replaced the bottom-left Keeper's Shrine (`keepers_shrine`) ember particles (`shrine_incense_embers`) with layered curling incense smoke:\n  - Added three soft S-curved smoke wisp assets (`incense_smoke_1`, `incense_smoke_2`, `incense_smoke_3`).\n  - Added `shrine_incense_smoke` (rising buoyant S-curve tendrils with gentle sway and gradual expansion) and `shrine_incense_haze` (subtle misty veil above the burner).\n- Bumped version to `1.6.4` and refreshed `screenshots/1.png` and `preview.gif`.\n\n## 验证\n\n- App 离屏自测（`theme test --layout live`）：无校验问题（`issues: []`）、几何审计无提示（`audit: []`）、粒子预算 `reserved: 53`、脚本画布无报错。\n- 封套保持 v7（`min_app_version: 1.0.33`）。\n- 仓库 `node scripts/check-pr.mjs` 本地全量校验通过（23 个包）。",
           "author": {
             "github_user_id": "2596885",
             "login": "glzlaohuai",
@@ -122,6 +122,10 @@
     {
       "id": "581a9b44-4c88-4964-a8c5-1c97c1f9ecaa",
       "candidate_commit": "eca57f105a9bd742a2567135039527e9e6a33229"
+    },
+    {
+      "id": "24a2aebf-d565-4fda-8aa4-f6234b89837c",
+      "candidate_commit": "1d6b50be9a7c660171fe411f15feb14f332ae2b2"
     }
   ]
 }
