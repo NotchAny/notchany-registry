@@ -1,8 +1,8 @@
 {
   "default_locale" : "en",
   "descriptions" : {
-    "en" : "Click the action to launch an approximately 10-second fullscreen fireworks show.\\n\\nThe sequence combines flowers, butterflies, hearts, stars, geometric patterns, willows, palms, and crackling bursts with layered particles, launch trails, flashes, and haze. Device pixel ratio and particle counts are capped to preserve the grand scale while reducing performance pressure, and the action supports repeated triggering.",
-    "zh-Hans" : "点击动作即可播放约 10 秒的全屏烟花秀。\\n\\n包含花朵、蝴蝶、爱心、星形、几何、柳条、棕榈和爆裂等多种造型，以多层粒子、升空轨迹、闪光与烟雾组成密集高潮。动画限制设备像素比与粒子总量，在保持规模感的同时降低性能压力，并支持重复点击触发。"
+    "en" : "A 10-second show of 22 shells, from ruby peonies and gold palms to a heart, silver crackle and a cascading willow finale. Sparks slow down, arc under gravity and light up drifting smoke. Supports subdued mode and repeat playback. Silent and offline.",
+    "zh-Hans" : "点击播放 10 秒全屏烟花秀。22 发烟花错峰升空，从红牡丹、金棕榈和心形烟花，到银色碎星与金柳垂落的压轴连发。火星随空气阻力减速，在重力下弯曲，照亮飘散的薄烟。支持低调模式与重复触发，无声、无需联网。"
   },
   "license" : "MIT",
   "manifest_version" : 1,
@@ -20,5 +20,5 @@
     "fullscreen",
     "visual-effects"
   ],
-  "version" : "1.0.1"
+  "version" : "1.1.0"
 }
