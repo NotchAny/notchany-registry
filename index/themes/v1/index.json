@@ -1,7 +1,7 @@
 {
   "index_schema": 1,
   "kind": "theme",
-  "generated_at": "2026-12-26T00:27:53Z",
+  "generated_at": "2026-12-26T03:36:22Z",
   "themes": [
     {
       "names": {
@@ -13,7 +13,7 @@
         "zh-Hans": "两尊人面大喜灯笼垂落刘海喋喋不休；孙悟空踏翻涌白筋斗云随机破空感知托盘降落，演绎立棍、戳棍、劈棍三势棍法，配土地庙、金箍棒与八戒互动"
       },
       "default_locale": "zh-Hans",
-      "version": "1.6.3",
+      "version": "1.6.4",
       "tags": [],
       "license": "MIT",
       "min_app_version": "1.0.33",
@@ -25,18 +25,18 @@
       "id": "market.glzlaohuai.black-myth-wukong",
       "kind": "theme",
       "envelope_version": 7,
-      "sha256": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
-      "size_bytes": 1524264,
+      "sha256": "53086076ec8549c8b5689c41e42db1f3ed55ca814cac9f3cb9726c0a83765f7a",
+      "size_bytes": 1573451,
       "weather": "off",
       "has_canvas": true,
       "decoration_count": 4,
-      "emitter_count": 5,
+      "emitter_count": 6,
       "actor_count": 1,
       "screenshots": [
         "published-themes/glzlaohuai/black-myth-wukong/screenshots/1.png"
       ],
       "published_at": "2026-12-25T11:47:52Z",
-      "updated_at": "2026-12-25T11:47:52Z"
+      "updated_at": "2026-12-26T03:36:22Z"
     },
     {
       "names": {
