@@ -1,32 +1,30 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "0cc3142c10fcd64d046beb1e9b663ab86413108f",
-    "decision_id": "676bd398-c3d7-4e66-94d8-8b8f245c8c02",
+    "candidate_commit": "eca57f105a9bd742a2567135039527e9e6a33229",
+    "decision_id": "581a9b44-4c88-4964-a8c5-1c97c1f9ecaa",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 131,
-        "head_sha": "e1c47904af66141888a82a36b0ddd1b20883dca1",
-        "base_sha": "cf0d6d05a5215a41533b96f8b4859da809bc64f4",
-        "package_id": "glzlaohuai/black-myth-wukong",
-        "operation": "create",
+        "pr_number": 135,
+        "head_sha": "c6c605f45cffc5dbabdfd5091d0051486bdcea6d",
+        "base_sha": "a82a5e95f627ace650d2f7cbb599f0fd45ac2804",
+        "package_id": "glzlaohuai/phantom-blade-zero",
+        "operation": "update",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/themes/v1/glzlaohuai/black-myth-wukong.json": "3872c44c90421c648213fd871a1bc835a7c0e53cc0a1e18888fd46e33d6f9390",
-      "index/themes/v1/index.json": "8ac03a892f60507b6789345c587d352f80f354dc5a29eb6ee7d96dee104c826e",
-      "index/themes/v1/index.json.sig": "7d00cb62c67a1bc1a6954a314d445647e293245a0c23b5b0716a61b74563c7cf",
-      "published-themes/glzlaohuai/black-myth-wukong/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
-      "published-themes/glzlaohuai/black-myth-wukong/icon.png": "4e75be973213991c1afb0cfdf9b46554c84e4a18a1a5cc209534e2aff7c4ed44",
-      "published-themes/glzlaohuai/black-myth-wukong/manifest.json": "8d82c576d3addccd3261d27648136b25e849c0a0a02cb830d704f82ee222c095",
-      "published-themes/glzlaohuai/black-myth-wukong/preview.gif": "4d3dc53e69eead997b2bdd321ced499b41d2577e7a7014bfbcc728e876edfa70",
-      "published-themes/glzlaohuai/black-myth-wukong/screenshots/1.png": "53f5932a63e18f7c5658d614b286e709d826c98df58ed5044601fe9116bcfa54",
-      "published-themes/glzlaohuai/black-myth-wukong/theme.notchany.json": "2ba16e8931bb7d34caa5e1e397ada601c67d549dc848785085004f9539d634cd",
-      "published-themes/state.json": "ff4145b159ef86f7900545a3e6f56f7b9a7d1be51c6b40e3e61f3c481eb5700d"
+      "history/themes/v1/glzlaohuai/phantom-blade-zero.json": "19206a6014fce54a00f0338f357112386510767daff4c7ae2a9a952dec463eb1",
+      "index/themes/v1/index.json": "507f4719e9ad51e40bcb22607522a53ba4e381b06c9685b25fff3df9787321ad",
+      "index/themes/v1/index.json.sig": "d8826ecfe0e7ab07c31feb1f8a8fff5e757ced5d04f42f047cb415b68b9b2ffb",
+      "published-themes/glzlaohuai/phantom-blade-zero/manifest.json": "d04d0315dd3378c63faf72fdd578b8b9b1b7d54e2651750a793df9a7b2223f81",
+      "published-themes/glzlaohuai/phantom-blade-zero/preview.gif": "fb7f0db3b785ddb5a6151890ef148fe907ed296af565d9c9243297d0ba2d76cd",
+      "published-themes/glzlaohuai/phantom-blade-zero/screenshots/1.png": "390916e7e8fe993e7f8a6b23f79e686bc8d4de58ca8bd339a60d2e7a069aa573",
+      "published-themes/glzlaohuai/phantom-blade-zero/theme.notchany.json": "8860adbd8a55eaab33a360ffac65e1f2c5f36a0f46fe6fe1e47a168ad78b582c",
+      "published-themes/state.json": "c21ac9112593b699a077db0a16430ce23eac5d7ea2d5e97446793aab2f683026"
     }
   },
-  "signature": "7c22fdc9032d2e05658956e331cac4a22ada8d8d46006805fea1550e41a45267"
+  "signature": "da9fd894e5fad06cd8bbcbcde3f751de586297444d237b35676469b0f49bfcda"
 }

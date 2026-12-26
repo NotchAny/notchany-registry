@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/phantom-blade-zero",
   "releases": [
     {
+      "version": "7.2.0",
+      "sha256": "8860adbd8a55eaab33a360ffac65e1f2c5f36a0f46fe6fe1e47a168ad78b582c",
+      "source_commit": "eca57f105a9bd742a2567135039527e9e6a33229",
+      "merged_at": "2026-12-26T00:27:54Z",
+      "published_at": "2026-12-26T00:27:53Z",
+      "pr": {
+        "number": 135,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/135",
+        "title": "phantom-blade-zero 7.2.0：镇魂铜铃缩小，开场对决与雨水互动",
+        "body": "## 变更\n\n- 镇魂铜铃缩到约原来的 2/3，铃架与石座的画面、大小、位置不变；丝线、流苏、铃眼红光与飘散的红气同步缩小，仍挂在原来的位置。\n- 开场对决与雷雨互动：雨点打在斗笠、刀身与冰面上溅开，脚步和落地溅起水花，拼刀时震开雨水。\n- 商店截图更新，新增 11 秒预览动图。\n\n## Changes\n\n- The bronze bell is now about two thirds of its previous size; the stand and stone base keep the same artwork, size and position. Silk threads, tassel, eye glow and wisps are scaled with the bell.\n- The opening duel now reacts to the thunderstorm: rain splashes on the hat, blades and ice, footsteps and landings kick up water, and blade clashes blow the rain away.\n- Store screenshot refreshed; an 11-second preview GIF is added.\n\n## 验证\n\n- App 离屏自测：无校验问题、几何审计无提示，脚本画布无报错。\n- 封套保持 v5：脚本只去掉了注释与空白（语法树与原脚本一致），1.0.30 与当前版本的 Core 都能解码并通过校验。\n- 仓库 `check-pr` 本地校验通过（Market 权限检查除外，由线上执行）。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "7.1.1",
       "sha256": "0c33c35e2e3b8dd11df8ad63d59ada2dea17be314a627aa9c1bfb858bec810ae",
       "source_commit": "193024b4628b71e10891281b06a9667846bb1496",
