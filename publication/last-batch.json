@@ -1,30 +1,31 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "1d6b50be9a7c660171fe411f15feb14f332ae2b2",
-    "decision_id": "24a2aebf-d565-4fda-8aa4-f6234b89837c",
+    "candidate_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd",
+    "decision_id": "c330d810-e390-41ba-ada3-83a2f62e62e0",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 139,
-        "head_sha": "dc4eb96ceba748fe31bc8a96b6356b6bbda5c15f",
-        "base_sha": "738d80caf498d196bed44f86b397374d3a2428a1",
-        "package_id": "glzlaohuai/black-myth-wukong",
+        "pr_number": 141,
+        "head_sha": "393a6020949313bb3952cbab5e6407539a7470d5",
+        "base_sha": "38d9c2c2928b703688a485dfab709ae25ca286c2",
+        "package_id": "glzlaohuai/grand-fireworks",
         "operation": "update",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/themes/v1/glzlaohuai/black-myth-wukong.json": "0cce56aa619773ee2e53d87a448869305c99cc3b7cf9d60fa9ec752387e2a944",
-      "index/themes/v1/index.json": "26cf988c7e10fef72e34a6f0a050b82499b6b38a31fabad5f0ee923bbc50f153",
-      "index/themes/v1/index.json.sig": "bf7ba103317b988edc1ba794b3a46b47595e02d40f4513a9c379719170c31075",
-      "published-themes/glzlaohuai/black-myth-wukong/manifest.json": "949cd34733a2506d82c4b557adf086a110febd76a91b1ac3d09a49713bc49bd8",
-      "published-themes/glzlaohuai/black-myth-wukong/preview.gif": "a985f6d3f48dc2d0f6b1f026e7d274f23998bce8c334b9788adb30e574ce7462",
-      "published-themes/glzlaohuai/black-myth-wukong/screenshots/1.png": "4ddd4d08b6dd741d577bd817389c6218c60dcfe0cc5dd39395907639f73cbd81",
-      "published-themes/glzlaohuai/black-myth-wukong/theme.notchany.json": "53086076ec8549c8b5689c41e42db1f3ed55ca814cac9f3cb9726c0a83765f7a",
-      "published-themes/state.json": "d209fefa4ced9cbc3c94e9513c3ca21a29aa1915ad3c580867b8eb2f90b9d186"
+      "history/v1/glzlaohuai/grand-fireworks.json": "1a1fd57f73492e7f3dea6b17bbe83d738b55988799087ae03836df0527cd6584",
+      "index/v1/index.json": "cc47e292b32a11b295c67b102cd5fa7aae476056ec0039c88a83bd3ea6cd6849",
+      "index/v2/index.json": "609a7d93498b6c96756f522d279994a23df72cbfa09d9d5e0f5fb6e0486c11d4",
+      "index/v2/index.json.sig": "da756138e59f1e4098a21f505fa92a5d5112cbdbcfb16810d09cee4e17a59ed0",
+      "published/glzlaohuai/grand-fireworks/manifest.json": "afcb9b0dfc3fa545235734324b10a53b52976f686b8cc012480c9be803f3a441",
+      "published/glzlaohuai/grand-fireworks/package.notchany.json": "4c9646c48f2ec9ef363115fc7cd15ebf3d4ca151daea63ce9b507741b51d76a2",
+      "published/glzlaohuai/grand-fireworks/screenshots/2.png": "52c23b3bebbb63d03ed54c42e4afca3da1a5137e701f148f85f62e1914a21a94",
+      "published/glzlaohuai/grand-fireworks/screenshots/zh-Hans/2.png": "52c23b3bebbb63d03ed54c42e4afca3da1a5137e701f148f85f62e1914a21a94",
+      "published/state.json": "633ee25c2b1345a9798ac4fdd8dde26d816eb65f3b00f80abe4bc5f10d4d8159"
     }
   },
-  "signature": "3f34433a728aa254c7903a02153660d52b6c1e74c5aa55d29c33caed2124b246"
+  "signature": "fcb8d9684374bf5d4b377098b806ce587f013f1118143b34871728495e1aee5e"
 }

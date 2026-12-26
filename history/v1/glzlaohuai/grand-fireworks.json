@@ -3,6 +3,32 @@
   "package_id": "glzlaohuai/grand-fireworks",
   "releases": [
     {
+      "version": "1.1.0",
+      "sha256": "4c9646c48f2ec9ef363115fc7cd15ebf3d4ca151daea63ce9b507741b51d76a2",
+      "source_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd",
+      "merged_at": "2026-12-26T12:43:34Z",
+      "published_at": "2026-12-26T12:43:33Z",
+      "pr": {
+        "number": 141,
+        "url": "https://github.com/NotchAny/notchany-registry/pull/141",
+        "title": "更新盛大烟花 Grand Fireworks 至 1.1.0",
+        "body": "更新 glzlaohuai/grand-fireworks 的 10 秒全屏烟花秀。22 发错峰升空，火星受阻力与重力影响，增加发光尾迹、碎星和烟尘，提前压轴连发以留出自然熄灭的时间。同步中英文说明和效果截图。动作 ID、触发脚本、输入权限和依赖不变。\n\n验证：NotchAny validate-package 通过；node scripts/check-pr.mjs 全量 23 个包通过；NotchAny 离屏预览、标准和低调模式渲染通过，10 秒结尾清空。",
+        "author": {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      },
+      "contributors": [
+        {
+          "github_user_id": "2596885",
+          "login": "glzlaohuai",
+          "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+        }
+      ],
+      "approved_by": []
+    },
+    {
       "version": "1.0.1",
       "sha256": "13ad2ae118be9ce37f213aafc910a41b21e25738ccad8a9e5c6a02e6a5feacda",
       "source_commit": "c100a6a634dc681ebd2290166911337da1c5224f",
