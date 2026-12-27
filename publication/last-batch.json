@@ -1,31 +1,32 @@
 {
   "payload": {
     "schema": 1,
-    "candidate_commit": "12a579831dd14c39c2dbeef5ff4cc2829e8cc9cd",
-    "decision_id": "c330d810-e390-41ba-ada3-83a2f62e62e0",
+    "candidate_commit": "d255a5d11046ef1337afd6bafa3e59546dc850f2",
+    "decision_id": "84d3ca68-8313-4098-beb6-e09a2cb61ba8",
     "requests": [
       {
         "repository": "NotchAny/notchany-registry",
-        "pr_number": 141,
-        "head_sha": "393a6020949313bb3952cbab5e6407539a7470d5",
-        "base_sha": "38d9c2c2928b703688a485dfab709ae25ca286c2",
-        "package_id": "glzlaohuai/grand-fireworks",
-        "operation": "update",
+        "pr_number": 143,
+        "head_sha": "62be05cc4d68bb5b1b62b3bb17c8355ae89e9a24",
+        "base_sha": "2c699362e1b857ede83ada1848b2192f527538d0",
+        "package_id": "glzlaohuai/wuchang-fallen-feathers",
+        "operation": "create",
         "actor_github_user_id": "2596885",
         "reviews": []
       }
     ],
     "artifacts": {
-      "history/v1/glzlaohuai/grand-fireworks.json": "1a1fd57f73492e7f3dea6b17bbe83d738b55988799087ae03836df0527cd6584",
-      "index/v1/index.json": "cc47e292b32a11b295c67b102cd5fa7aae476056ec0039c88a83bd3ea6cd6849",
-      "index/v2/index.json": "609a7d93498b6c96756f522d279994a23df72cbfa09d9d5e0f5fb6e0486c11d4",
-      "index/v2/index.json.sig": "da756138e59f1e4098a21f505fa92a5d5112cbdbcfb16810d09cee4e17a59ed0",
-      "published/glzlaohuai/grand-fireworks/manifest.json": "afcb9b0dfc3fa545235734324b10a53b52976f686b8cc012480c9be803f3a441",
-      "published/glzlaohuai/grand-fireworks/package.notchany.json": "4c9646c48f2ec9ef363115fc7cd15ebf3d4ca151daea63ce9b507741b51d76a2",
-      "published/glzlaohuai/grand-fireworks/screenshots/2.png": "52c23b3bebbb63d03ed54c42e4afca3da1a5137e701f148f85f62e1914a21a94",
-      "published/glzlaohuai/grand-fireworks/screenshots/zh-Hans/2.png": "52c23b3bebbb63d03ed54c42e4afca3da1a5137e701f148f85f62e1914a21a94",
-      "published/state.json": "633ee25c2b1345a9798ac4fdd8dde26d816eb65f3b00f80abe4bc5f10d4d8159"
+      "history/themes/v1/glzlaohuai/wuchang-fallen-feathers.json": "78ce51b18000c10da9b3f461ede66a162969f6989ade95afad81890df5a76044",
+      "index/themes/v1/index.json": "3b1630e60bcf1e3d56ecbf392d51fd72b185a3cae74410a908b3a0404a06b489",
+      "index/themes/v1/index.json.sig": "2abefa39155bab927d21af56a3f67d28de66853a3fd0b5d0a305396ddd8d1458",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/LICENSE": "8c810df485d0c00f7c5c421d056d158972314e2de4be5a67566bbd77be7d7617",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/icon.png": "daf57111664ea80173cf54ff290481c1344e889abf0dfb22031dc4ba4a3d5e78",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/manifest.json": "8d564f6903508de7010cae26e7e04bdda7160891775ce0b4559056ff9235a608",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/preview.gif": "4d110ca88bf49a7bf47a7180acc946f7d3ce5c417d07e443d04fe973af1e5af2",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/screenshots/1.png": "c775e92d5314ea149b6f2371a9d38182b1155fef8d0893c0fea6b67cbb1075ef",
+      "published-themes/glzlaohuai/wuchang-fallen-feathers/theme.notchany.json": "cc289ed38ada65aa0653ee25a9d95ad046c0250a0fb643de81bf307703715240",
+      "published-themes/state.json": "08b411bdbffece533cdfd5dd7b4dad4336ac289f9c99875ed13df81a7a808c7d"
     }
   },
-  "signature": "fcb8d9684374bf5d4b377098b806ce587f013f1118143b34871728495e1aee5e"
+  "signature": "06e2ce6273ff7493fd60454699970f7c07f1df46c277929e880d0f39844240c3"
 }
