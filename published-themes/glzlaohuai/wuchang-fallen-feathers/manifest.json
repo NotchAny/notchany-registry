@@ -1,0 +1,15 @@
+{
+  "default_locale" : "zh-Hans",
+  "license" : "MIT",
+  "manifest_version" : 1,
+  "min_app_version" : "1.0.33",
+  "names" : {
+    "en" : "WUCHANG: Fallen Feathers",
+    "zh-Hans" : "明末：渊虚之羽 · 羽化无常"
+  },
+  "summaries" : {
+    "en" : "Shu bronze & Red Mercury lamps, Shrine & blade, Wuchang slash & spirit bird.",
+    "zh-Hans" : "古蜀青铜羽灯与赤汞镇魔灯双悬，神龛长刀镇角，白无常须羽瞬斩携青羽玄鸟巡游漫天落羽"
+  },
+  "version" : "1.2.0"
+}

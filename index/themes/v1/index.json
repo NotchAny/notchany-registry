@@ -1,7 +1,7 @@
 {
   "index_schema": 1,
   "kind": "theme",
-  "generated_at": "2026-12-26T03:36:22Z",
+  "generated_at": "2026-12-27T02:25:46Z",
   "themes": [
     {
       "names": {
@@ -105,6 +105,41 @@
       ],
       "published_at": "2026-12-24T09:24:12Z",
       "updated_at": "2026-12-26T00:27:53Z"
+    },
+    {
+      "names": {
+        "en": "WUCHANG: Fallen Feathers",
+        "zh-Hans": "明末：渊虚之羽 · 羽化无常"
+      },
+      "summaries": {
+        "en": "Shu bronze & Red Mercury lamps, Shrine & blade, Wuchang slash & spirit bird.",
+        "zh-Hans": "古蜀青铜羽灯与赤汞镇魔灯双悬，神龛长刀镇角，白无常须羽瞬斩携青羽玄鸟巡游漫天落羽"
+      },
+      "default_locale": "zh-Hans",
+      "version": "1.2.0",
+      "tags": [],
+      "license": "MIT",
+      "min_app_version": "1.0.33",
+      "package_id": "glzlaohuai/wuchang-fallen-feathers",
+      "path": "published-themes/glzlaohuai/wuchang-fallen-feathers/theme.notchany.json",
+      "icon_path": "published-themes/glzlaohuai/wuchang-fallen-feathers/icon.png",
+      "gif_path": "published-themes/glzlaohuai/wuchang-fallen-feathers/preview.gif",
+      "history_path": "history/themes/v1/glzlaohuai/wuchang-fallen-feathers.json",
+      "id": "market.glzlaohuai.wuchang-fallen-feathers",
+      "kind": "theme",
+      "envelope_version": 7,
+      "sha256": "cc289ed38ada65aa0653ee25a9d95ad046c0250a0fb643de81bf307703715240",
+      "size_bytes": 1044184,
+      "weather": "off",
+      "has_canvas": true,
+      "decoration_count": 4,
+      "emitter_count": 6,
+      "actor_count": 2,
+      "screenshots": [
+        "published-themes/glzlaohuai/wuchang-fallen-feathers/screenshots/1.png"
+      ],
+      "published_at": "2026-12-27T02:25:46Z",
+      "updated_at": "2026-12-27T02:25:46Z"
     }
   ]
 }

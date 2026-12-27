@@ -96,6 +96,38 @@
         ],
         "approved_by": []
       }
+    },
+    "glzlaohuai/wuchang-fallen-feathers": {
+      "active": true,
+      "tree_hash": "5471ecc19f5fb1a809f9457196e8cb01f0d011d047bf06a8b60fc78ed9c4584b",
+      "source_commit": "d255a5d11046ef1337afd6bafa3e59546dc850f2",
+      "first_published_at": "2026-12-27T02:25:46Z",
+      "release": {
+        "version": "1.2.0",
+        "sha256": "cc289ed38ada65aa0653ee25a9d95ad046c0250a0fb643de81bf307703715240",
+        "source_commit": "d255a5d11046ef1337afd6bafa3e59546dc850f2",
+        "merged_at": "2026-12-27T02:25:47Z",
+        "published_at": "2026-12-27T02:25:46Z",
+        "pr": {
+          "number": 143,
+          "url": "https://github.com/NotchAny/notchany-registry/pull/143",
+          "title": "Add theme WUCHANG: Fallen Feathers",
+          "body": "",
+          "author": {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        },
+        "contributors": [
+          {
+            "github_user_id": "2596885",
+            "login": "glzlaohuai",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2596885?v=4"
+          }
+        ],
+        "approved_by": []
+      }
     }
   },
   "decisions": [
@@ -126,6 +158,10 @@
     {
       "id": "24a2aebf-d565-4fda-8aa4-f6234b89837c",
       "candidate_commit": "1d6b50be9a7c660171fe411f15feb14f332ae2b2"
+    },
+    {
+      "id": "84d3ca68-8313-4098-beb6-e09a2cb61ba8",
+      "candidate_commit": "d255a5d11046ef1337afd6bafa3e59546dc850f2"
     }
   ]
 }
